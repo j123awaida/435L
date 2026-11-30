@@ -8,6 +8,7 @@ from .models import StrictModel, Text, Severity
 PREFIX = '/Mohammad-Nasrallah'
 
 ThreatType = Literal['IP Address', 'Domain', 'File Hash', 'Malware Signature', 'Other']
+THREAT_TYPES = ThreatType.__args__
 LogSeverity = Literal['Information', 'Warning', 'Error', 'Critical']
 ThreatValue = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=512)]
 Source = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]

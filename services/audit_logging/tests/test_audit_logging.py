@@ -256,8 +256,8 @@ def test_rejected_callers_do_not_consume_budget(api, monkeypatch):
 
 @pytest.mark.parametrize('where, parameters, index', [
     ("created_at>=? AND created_at<date(?,'+1 day')", ('2026-11-29', '2026-11-29'), 'audit_logs_by_created'),
-    ('severity=?', ('Critical',), 'audit_logs_by_severity'),
-    ('related_service=?', ('Identity',), 'audit_logs_by_service'),
+    ("severity=? AND created_at>=? AND created_at<date(?,'+1 day')", ('Critical', '2026-11-29', '2026-11-29'),
+     'audit_logs_by_severity_created'),
 ])
 def test_search_predicates_use_the_sprint2_indexes(database, where, parameters, index):
     plan = query_plan(f'SELECT * FROM audit_logs WHERE {where} ORDER BY id DESC', parameters)

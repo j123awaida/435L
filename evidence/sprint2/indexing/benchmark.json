@@ -1,0 +1,148 @@
+{
+  "threat_rows": 50000,
+  "audit_rows": 200000,
+  "runs": 25,
+  "adopt_at_speedup": 1.5,
+  "results": [
+    {
+      "index": "threats_by_value",
+      "ddl": "CREATE INDEX threats_by_value ON threats(threat_value)",
+      "service": "Service 4",
+      "endpoint": "GET /threats/search?threat_value=10.0.42.7&match=exact",
+      "sql": "SELECT * FROM threats WHERE threat_value IN (?,?) ORDER BY id LIMIT ? OFFSET ?",
+      "before": {
+        "plan": "SCAN threats",
+        "rows": 1,
+        "median_ms": 13.193
+      },
+      "after": {
+        "plan": "SEARCH threats USING INDEX threats_by_value (threat_value=?) | USE TEMP B-TREE FOR ORDER BY",
+        "rows": 1,
+        "median_ms": 0.122
+      },
+      "speedup": 108.1,
+      "decision": "adopted",
+      "meets_threshold": true
+    },
+    {
+      "index": "audit_logs_by_created",
+      "ddl": "CREATE INDEX audit_logs_by_created ON audit_logs(created_at)",
+      "service": "Service 5",
+      "endpoint": "GET /logs/search?date_from=2026-10-15&date_to=2026-10-15",
+      "sql": "SELECT * FROM audit_logs WHERE created_at>=? AND created_at<date(?,'+1 day') ORDER BY id DESC LIMIT ? OFFSET ?",
+      "before": {
+        "plan": "SCAN audit_logs",
+        "rows": 100,
+        "median_ms": 21.105
+      },
+      "after": {
+        "plan": "SEARCH audit_logs USING INDEX audit_logs_by_created (created_at>? AND created_at<?) | USE TEMP B-TREE FOR ORDER BY",
+        "rows": 100,
+        "median_ms": 12.648
+      },
+      "speedup": 1.7,
+      "decision": "adopted",
+      "meets_threshold": true
+    },
+    {
+      "index": "audit_logs_by_severity_created",
+      "ddl": "CREATE INDEX audit_logs_by_severity_created ON audit_logs(severity, created_at)",
+      "service": "Service 5",
+      "endpoint": "GET /logs/search?severity=Critical&date_from=2026-10-15&date_to=2026-10-15",
+      "sql": "SELECT * FROM audit_logs WHERE severity=? AND created_at>=? AND created_at<date(?,'+1 day') ORDER BY id DESC LIMIT ? OFFSET ?",
+      "before": {
+        "plan": "SCAN audit_logs",
+        "rows": 100,
+        "median_ms": 43.989
+      },
+      "after": {
+        "plan": "SEARCH audit_logs USING INDEX audit_logs_by_severity_created (severity=? AND created_at>? AND created_at<?) | USE TEMP B-TREE FOR ORDER BY",
+        "rows": 100,
+        "median_ms": 4.144
+      },
+      "speedup": 10.6,
+      "decision": "adopted",
+      "meets_threshold": true
+    },
+    {
+      "index": "threats_by_severity",
+      "ddl": "CREATE INDEX threats_by_severity ON threats(severity)",
+      "service": "Service 4",
+      "endpoint": "GET /threats/search?severity=Critical",
+      "sql": "SELECT * FROM threats WHERE severity=? ORDER BY id LIMIT ? OFFSET ?",
+      "before": {
+        "plan": "SCAN threats",
+        "rows": 100,
+        "median_ms": 0.638
+      },
+      "after": {
+        "plan": "SEARCH threats USING INDEX threats_by_severity (severity=?)",
+        "rows": 100,
+        "median_ms": 0.525
+      },
+      "speedup": 1.2,
+      "decision": "rejected",
+      "meets_threshold": false
+    },
+    {
+      "index": "threats_by_source",
+      "ddl": "CREATE INDEX threats_by_source ON threats(source)",
+      "service": "Service 4",
+      "endpoint": "GET /threats/search?source=DNS logs",
+      "sql": "SELECT * FROM threats WHERE source=? ORDER BY id LIMIT ? OFFSET ?",
+      "before": {
+        "plan": "SCAN threats",
+        "rows": 100,
+        "median_ms": 0.603
+      },
+      "after": {
+        "plan": "SEARCH threats USING INDEX threats_by_source (source=?)",
+        "rows": 100,
+        "median_ms": 0.483
+      },
+      "speedup": 1.2,
+      "decision": "rejected",
+      "meets_threshold": false
+    },
+    {
+      "index": "audit_logs_by_severity",
+      "ddl": "CREATE INDEX audit_logs_by_severity ON audit_logs(severity)",
+      "service": "Service 5",
+      "endpoint": "GET /logs/search?severity=Critical",
+      "sql": "SELECT * FROM audit_logs WHERE severity=? ORDER BY id DESC LIMIT ? OFFSET ?",
+      "before": {
+        "plan": "SCAN audit_logs",
+        "rows": 100,
+        "median_ms": 0.467
+      },
+      "after": {
+        "plan": "SEARCH audit_logs USING INDEX audit_logs_by_severity (severity=?)",
+        "rows": 100,
+        "median_ms": 0.436
+      },
+      "speedup": 1.1,
+      "decision": "rejected",
+      "meets_threshold": false
+    },
+    {
+      "index": "audit_logs_by_service",
+      "ddl": "CREATE INDEX audit_logs_by_service ON audit_logs(related_service)",
+      "service": "Service 5",
+      "endpoint": "GET /logs/search?related_service=Identity",
+      "sql": "SELECT * FROM audit_logs WHERE related_service=? ORDER BY id DESC LIMIT ? OFFSET ?",
+      "before": {
+        "plan": "SCAN audit_logs",
+        "rows": 100,
+        "median_ms": 0.436
+      },
+      "after": {
+        "plan": "SEARCH audit_logs USING INDEX audit_logs_by_service (related_service=?)",
+        "rows": 100,
+        "median_ms": 0.865
+      },
+      "speedup": 0.5,
+      "decision": "rejected",
+      "meets_threshold": false
+    }
+  ]
+}

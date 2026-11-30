@@ -19,26 +19,36 @@ from pathlib import Path
 from app import db
 
 OUTPUT = Path('evidence/sprint2/indexing')
-SPRINT2_INDEXES = ['threats_by_severity', 'threats_by_source', 'threats_by_value', 'audit_logs_by_created',
-                   'audit_logs_by_severity', 'audit_logs_by_service']
 THREATS, LOGS, RUNS = 50_000, 200_000, 25
+ADOPT_AT = 1.5  # adopt a candidate index only if it makes its query at least 1.5x faster
 
-# (service, endpoint, SQL as issued by the service, parameters)
-QUERIES = [
-    ('Service 4', 'GET /threats/search?severity=Critical',
-     'SELECT * FROM threats WHERE severity=? ORDER BY id LIMIT 100 OFFSET 0', ('Critical',)),
-    ('Service 4', 'GET /threats/search?source=DNS logs',
-     'SELECT * FROM threats WHERE source=? ORDER BY id LIMIT 100 OFFSET 0', ('DNS logs',)),
-    ('Service 4', 'exact indicator lookup without a type',
-     'SELECT * FROM threats WHERE threat_value=?', ('10.0.42.7',)),
-    ('Service 5', 'GET /logs/search?date_from=2026-10-15&date_to=2026-10-15',
-     "SELECT * FROM audit_logs WHERE created_at>=? AND created_at<date(?,'+1 day') ORDER BY id DESC LIMIT 100 OFFSET 0",
-     ('2026-10-15', '2026-10-15')),
-    ('Service 5', 'GET /logs/search?severity=Critical',
-     'SELECT * FROM audit_logs WHERE severity=? ORDER BY id DESC LIMIT 100 OFFSET 0', ('Critical',)),
-    ('Service 5', 'GET /logs/search?related_service=Identity',
-     'SELECT * FROM audit_logs WHERE related_service=? ORDER BY id DESC LIMIT 100 OFFSET 0', ('Identity',)),
+# (index, DDL, service, endpoint, SQL exactly as issued by the service, parameters)
+CANDIDATES = [
+    ('threats_by_value', 'CREATE INDEX threats_by_value ON threats(threat_value)',
+     'Service 4', 'GET /threats/search?threat_value=10.0.42.7&match=exact',
+     'SELECT * FROM threats WHERE threat_value IN (?,?) ORDER BY id LIMIT ? OFFSET ?', ('10.0.42.7', '10.0.42.7 ', 100, 0)),
+    ('audit_logs_by_created', 'CREATE INDEX audit_logs_by_created ON audit_logs(created_at)',
+     'Service 5', 'GET /logs/search?date_from=2026-10-15&date_to=2026-10-15',
+     "SELECT * FROM audit_logs WHERE created_at>=? AND created_at<date(?,'+1 day') ORDER BY id DESC LIMIT ? OFFSET ?",
+     ('2026-10-15', '2026-10-15', 100, 0)),
+    ('audit_logs_by_severity_created', 'CREATE INDEX audit_logs_by_severity_created ON audit_logs(severity, created_at)',
+     'Service 5', 'GET /logs/search?severity=Critical&date_from=2026-10-15&date_to=2026-10-15',
+     "SELECT * FROM audit_logs WHERE severity=? AND created_at>=? AND created_at<date(?,'+1 day') "
+     "ORDER BY id DESC LIMIT ? OFFSET ?", ('Critical', '2026-10-15', '2026-10-15', 100, 0)),
+    ('threats_by_severity', 'CREATE INDEX threats_by_severity ON threats(severity)',
+     'Service 4', 'GET /threats/search?severity=Critical',
+     'SELECT * FROM threats WHERE severity=? ORDER BY id LIMIT ? OFFSET ?', ('Critical', 100, 0)),
+    ('threats_by_source', 'CREATE INDEX threats_by_source ON threats(source)',
+     'Service 4', 'GET /threats/search?source=DNS logs',
+     'SELECT * FROM threats WHERE source=? ORDER BY id LIMIT ? OFFSET ?', ('DNS logs', 100, 0)),
+    ('audit_logs_by_severity', 'CREATE INDEX audit_logs_by_severity ON audit_logs(severity)',
+     'Service 5', 'GET /logs/search?severity=Critical',
+     'SELECT * FROM audit_logs WHERE severity=? ORDER BY id DESC LIMIT ? OFFSET ?', ('Critical', 100, 0)),
+    ('audit_logs_by_service', 'CREATE INDEX audit_logs_by_service ON audit_logs(related_service)',
+     'Service 5', 'GET /logs/search?related_service=Identity',
+     'SELECT * FROM audit_logs WHERE related_service=? ORDER BY id DESC LIMIT ? OFFSET ?', ('Identity', 100, 0)),
 ]
+ADOPTED = {'threats_by_value', 'audit_logs_by_created', 'audit_logs_by_severity_created'}
 
 
 def populate(path):
@@ -74,33 +84,38 @@ def measure(conn, sql, parameters):
 
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    results = []
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / 'index-benchmark.sqlite3'
         populate(path)
         conn = sqlite3.connect(path)
-        for index in SPRINT2_INDEXES:
+        for index, *_ in CANDIDATES:  # start from the Sprint I indexes only
+            conn.execute(f'DROP INDEX IF EXISTS {index}')
+        for index, ddl, service, endpoint, sql, parameters in CANDIDATES:
+            before = measure(conn, sql, parameters)
+            conn.execute(ddl)
+            after = measure(conn, sql, parameters)
             conn.execute(f'DROP INDEX {index}')
-        before = [measure(conn, sql, p) for _, _, sql, p in QUERIES]
-        conn.executescript((Path('app') / 'sprint456_indexes.sql').read_text())
-        after = [measure(conn, sql, p) for _, _, sql, p in QUERIES]
-        sizes = {name: conn.execute("SELECT SUM(pgsize) FROM dbstat WHERE name=?", (name,)).fetchone()[0]
-                 for name in SPRINT2_INDEXES} if conn.execute("SELECT 1 FROM pragma_module_list WHERE name='dbstat'").fetchone() else {}
+            speedup = round(before['median_ms'] / after['median_ms'], 1)
+            results.append({'index': index, 'ddl': ddl, 'service': service, 'endpoint': endpoint, 'sql': sql,
+                            'before': before, 'after': after, 'speedup': speedup,
+                            'decision': 'adopted' if index in ADOPTED else 'rejected',
+                            'meets_threshold': speedup >= ADOPT_AT})
         conn.close()
-    results = [{'service': s, 'endpoint': e, 'sql': q, 'before': b, 'after': a,
-                'speedup': round(b['median_ms'] / a['median_ms'], 1) if a['median_ms'] else None}
-               for (s, e, q, _), b, a in zip(QUERIES, before, after)]
     (OUTPUT / 'benchmark.json').write_text(json.dumps({'threat_rows': THREATS, 'audit_rows': LOGS, 'runs': RUNS,
-                                                       'index_bytes': sizes, 'results': results}, indent=2))
-    lines = [f'Index benchmark: {THREATS:,} threats, {LOGS:,} audit records, median of {RUNS} runs', '']
+                                                       'adopt_at_speedup': ADOPT_AT, 'results': results}, indent=2))
+    lines = [f'Index benchmark: {THREATS:,} threats, {LOGS:,} audit records, median of {RUNS} runs, '
+             f'adopt when >= {ADOPT_AT}x faster', '']
     for r in results:
-        lines += [f'{r["service"]}  {r["endpoint"]}  ({r["before"]["rows"]} rows)',
-                  f'  before: {r["before"]["median_ms"]:>8.3f} ms   {r["before"]["plan"]}',
-                  f'  after : {r["after"]["median_ms"]:>8.3f} ms   {r["after"]["plan"]}',
+        lines += [f'{r["index"]}  [{r["decision"].upper()}]  {r["service"]}  {r["endpoint"]}  ({r["before"]["rows"]} rows)',
+                  f'  without: {r["before"]["median_ms"]:>8.3f} ms   {r["before"]["plan"]}',
+                  f'  with   : {r["after"]["median_ms"]:>8.3f} ms   {r["after"]["plan"]}',
                   f'  speed-up: {r["speedup"]}x', '']
-    if sizes:
-        lines.append('Index sizes: ' + ', '.join(f'{k} {v / 1024:.0f} KiB' for k, v in sizes.items() if v))
-    (OUTPUT / 'benchmark.txt').write_text('\n'.join(lines), encoding='utf-8')
-    print('\n'.join(lines))
+    (OUTPUT / 'benchmark.txt').write_text(chr(10).join(lines), encoding='utf-8')
+    print(chr(10).join(lines))
+    mismatched = [r['index'] for r in results if r['meets_threshold'] != (r['decision'] == 'adopted')]
+    if mismatched:
+        print('WARNING: measurement disagrees with the adoption decision for: ' + ', '.join(mismatched))
 
 
 if __name__ == '__main__':

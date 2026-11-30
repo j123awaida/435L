@@ -246,8 +246,24 @@ def test_client_supplied_request_id_is_echoed_when_safe(api):
 
 # ----------------------------------------------------------------------------- Sprint II indexing
 
-@pytest.mark.parametrize('column, index', [('severity', 'threats_by_severity'), ('source', 'threats_by_source'),
-                                           ('threat_value', 'threats_by_value')])
-def test_single_field_searches_use_their_index(database, column, index):
-    plan = query_plan(f'SELECT * FROM threats WHERE {column}=? ORDER BY id', ('x',))
-    assert f'USING INDEX {index}' in plan and 'SCAN threats' not in plan
+def test_exact_match_finds_only_the_indicator_in_any_spelling(api, stored, indicator):
+    api.post(URL, json=indicator(threat_value='198.51.100.240'), headers=bearer('admin'))
+    contains = api.get(URL + '/search', params={'threat_value': '198.51.100.24'}, headers=bearer('admin')).json()
+    exact = api.get(URL + '/search', params={'threat_value': '198.51.100.24', 'match': 'exact'}, headers=bearer('admin')).json()
+    assert len(contains) == 2 and [t['threat_value'] for t in exact] == ['198.51.100.24']
+    upper = api.get(URL + '/search', params={'threat_value': 'D41D8CD98F00B204E9800998ECF8427E', 'match': 'exact'},
+                    headers=bearer('admin')).json()
+    assert [t['threat_type'] for t in upper] == ['File Hash']
+    assert_error(api.get(URL + '/search', params={'threat_value': 'x', 'match': 'fuzzy'}, headers=bearer('admin')), 400)
+
+
+def test_exact_match_uses_the_value_index(database):
+    plan = query_plan('SELECT * FROM threats WHERE threat_value IN (?,?) ORDER BY id LIMIT ? OFFSET ?', ('a', 'b', 100, 0))
+    assert 'USING INDEX threats_by_value' in plan and 'SCAN threats' not in plan
+
+
+@pytest.mark.parametrize('index', ['threats_by_severity', 'threats_by_source'])
+def test_rejected_low_cardinality_indexes_are_absent(database, index):
+    from app import db
+    with db.connect() as conn:
+        assert conn.execute("SELECT 1 FROM sqlite_master WHERE type='index' AND name=?", (index,)).fetchone() is None
