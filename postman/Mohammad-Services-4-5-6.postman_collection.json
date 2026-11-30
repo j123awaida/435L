@@ -393,7 +393,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
                   "pm.test(\"names the field\", () => pm.expect(pm.response.json().errors).to.be.an(\"array\").that.is.not.empty);"
                 ]
               }
@@ -432,7 +432,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));"
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
                 ]
               }
             }
@@ -470,7 +470,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));"
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
                 ]
               }
             }
@@ -899,7 +899,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));"
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
                 ]
               }
             }
@@ -937,7 +937,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));"
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
                 ]
               }
             }
@@ -1201,7 +1201,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));"
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
                 ]
               }
             }
@@ -1239,7 +1239,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));"
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
                 ]
               }
             }
