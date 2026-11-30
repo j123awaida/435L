@@ -1,0 +1,7 @@
+# Sprint II engineering tools for Services 4-6 (Mohammad Nasrallah): build, coverage and profiling.
+pybuilder==0.13.25
+pytest-cov==7.1.0
+coverage==7.18.0
+line_profiler==5.1.0
+memory_profiler==0.61.0
+psutil==7.2.2

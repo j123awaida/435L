@@ -1,0 +1,4 @@
+# Runtime dependencies of Service 6: Security Reports (pinned for reproducible images).
+fastapi==0.143.5
+uvicorn==0.54.0
+httpx==0.28.1

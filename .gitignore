@@ -13,3 +13,9 @@ data/
 /docs/team/*.docx
 /docs/team/*.pdf
 /evidence/team/screenshots/*.png
+
+# Sprint II per-service build output (PyBuilder staging and target, coverage)
+/services/*/src/
+/services/*/target/
+/services/*/htmlcov/
+.coverage*
