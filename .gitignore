@@ -20,3 +20,6 @@ data/
 /services/*/htmlcov/
 .coverage*
 /evidence/sprint2/profiling/*/current/
+
+# Generated Sprint II report (rebuilt by scripts/sprint2/build_report.py)
+/docs/sprint2/*.docx
