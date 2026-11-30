@@ -7,6 +7,7 @@ Services 1–3 and 7–9 call so a delivery retry cannot record an event twice.
 """
 import hashlib
 import json
+from datetime import date
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response
 from .auth import allowed, now
 from .common import create_app
@@ -29,6 +30,19 @@ def fetch(db, id):
     if row is None:
         raise HTTPException(404, 'Log not found')
     return dict(row)
+
+
+def check_date_range(date_from, date_to):
+    """Reject impossible calendar dates and inverted ranges with 400 (Sprint II)."""
+    parsed = {}
+    for name, value in (('date_from', date_from), ('date_to', date_to)):
+        if value is not None:
+            try:
+                parsed[name] = date.fromisoformat(value)
+            except ValueError:
+                raise HTTPException(400, f'{name} must be a real calendar date in YYYY-MM-DD form')
+    if len(parsed) == 2 and parsed['date_from'] > parsed['date_to']:
+        raise HTTPException(400, 'date_from must not be after date_to')
 
 
 def suppress_modification_audit(request):
@@ -91,6 +105,7 @@ def search(user_id: int | None = Query(None, gt=0), action: str | None = Query(N
            date_from: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$', description='Inclusive UTC start date'),
            date_to: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$', description='Inclusive UTC end date'),
            user=Depends(read_one)):
+    check_date_range(date_from, date_to)
     clauses, values = [], []
     if user_id is not None:
         clauses.append('user_id=?')
@@ -104,12 +119,14 @@ def search(user_id: int | None = Query(None, gt=0), action: str | None = Query(N
     if related_service is not None:
         clauses.append('related_service=?')
         values.append(related_service)
-    # created_at holds ISO-8601 UTC timestamps, so a lexicographic date comparison is correct.
+    # created_at holds ISO-8601 UTC timestamps, so lexicographic comparison orders them correctly.
+    # Sprint II: compare the bare column (not substr(created_at,...)) so the audit_logs_by_created
+    # index can serve the range; date_to stays inclusive by stopping before the following day.
     if date_from is not None:
-        clauses.append('substr(created_at,1,10)>=?')
+        clauses.append('created_at>=?')
         values.append(date_from)
     if date_to is not None:
-        clauses.append('substr(created_at,1,10)<=?')
+        clauses.append("created_at<date(?,'+1 day')")
         values.append(date_to)
     where = ' AND '.join(clauses) or '1=1'
     with connect() as db:
