@@ -99,10 +99,12 @@ def vulnerabilities(data: Collection = Depends(collection)):
                     'login attempts, and the most frequently performed actions.',
         response_model=ActivityReport)
 def activity(data: Collection = Depends(collection)):
-    records = data.get('logs')
-    actions = Counter(record.get('action') or 'Unspecified' for record in records)
+    # Sprint II optimization: Service 5 counts actions in SQL (GET /logs/statistics) instead of this
+    # service downloading every audit record page by page to count them here.
+    statistics = data.log_statistics()
+    actions = Counter(statistics['actions'])
     ranked = sorted(actions.items(), key=lambda item: (-item[1], item[0]))
-    return {'total_activities': len(records),
+    return {'total_activities': statistics['total'],
             'login_attempts': actions['Login'] + actions['Login failed'],
             'failed_login_attempts': actions['Login failed'],
             'most_performed_actions': [{'action': name, 'count': count} for name, count in ranked],

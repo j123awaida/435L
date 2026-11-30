@@ -15,7 +15,7 @@ from .db import connect
 from .errors import install_error_handlers
 from .ratelimit import rate_limited
 from .models import Message
-from .sprint456_models import PREFIX, LogCreate, LogRecord, LogSeverity
+from .sprint456_models import PREFIX, LogCreate, LogRecord, LogSeverity, LogStatistics
 
 app = install_error_handlers(create_app('Service 5: Security Audit Logging', PREFIX), PREFIX)
 r = APIRouter(prefix=PREFIX + '/logs', tags=['Security Audit Logging'])
@@ -141,6 +141,17 @@ def search(user_id: int | None = Query(None, gt=0), action: str | None = Query(N
         # thousands of rows per call and spent 96% of their time materializing and validating them.
         return [dict(x) for x in db.execute(f'SELECT * FROM audit_logs WHERE {where} ORDER BY id DESC LIMIT ? OFFSET ?',
                                             (*values, limit, offset))]
+
+
+@r.get('/statistics', summary='Audit activity statistics',
+        description='Sprint II. Administrators and auditors receive the total number of audit records and the count '
+                    'per action, aggregated by the database. Service 6 uses this for its activity report instead of '
+                    'downloading every audit record.',
+        response_model=LogStatistics)
+def statistics(user=Depends(read_all)):
+    with connect() as db:
+        rows = db.execute('SELECT action, COUNT(*) AS count FROM audit_logs GROUP BY action').fetchall()
+    return {'total': sum(row['count'] for row in rows), 'actions': {row['action']: row['count'] for row in rows}}
 
 
 @r.get('/user/{user_id}', summary='Retrieve logs by user',

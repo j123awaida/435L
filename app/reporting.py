@@ -103,42 +103,78 @@ def fetch_pages(client, url, headers):
     raise SourceRejected('Pagination did not terminate')
 
 
-def degrade(name, url, reason, breaker):
+def fetch_object(client, url, headers):
+    """Fetch one JSON object (an aggregate such as /logs/statistics) with the same failure rules."""
+    try:
+        response = client.get(url, headers=headers)
+    except httpx.HTTPError as error:
+        raise SourceFailure(f'{type(error).__name__}: {error}'.strip(': ')) from error
+    if response.status_code >= 500:
+        raise SourceFailure(f'HTTP {response.status_code}')
+    if response.status_code != 200:
+        raise SourceRejected(f'HTTP {response.status_code}')
+    try:
+        body = response.json()
+    except ValueError as error:
+        raise SourceRejected('Response was not JSON') from error
+    if not isinstance(body, dict):
+        raise SourceRejected('Expected a JSON object')
+    return body
+
+
+def log_statistics_from_database():
+    with connect() as db:
+        rows = db.execute('SELECT action, COUNT(*) AS count FROM audit_logs GROUP BY action').fetchall()
+    return {'total': sum(row['count'] for row in rows), 'actions': {row['action']: row['count'] for row in rows}}
+
+
+def degrade(name, url, reason, breaker, fallback):
     """Serve one source from the shared database, or fail the report with 503."""
     retry_after = max(1, round(breaker.retry_after()) or 1)
     if not fallback_enabled():
         raise ServiceUnavailable(f'The {name} source is unavailable ({reason}) and the database fallback is disabled',
                                  retry_after=retry_after, dependency=name)
     try:
-        records = from_database(name)
+        data = fallback()
     except sqlite3.OperationalError as error:
         raise ServiceUnavailable(f'The {name} source is unavailable ({reason}) and the database fallback failed',
                                  retry_after=retry_after, dependency=name) from error
-    return records, SourceStatus(name=name, origin='database', circuit=breaker.state,
-                                 detail=f'{url} unavailable ({reason}); read from the shared database')
+    return data, SourceStatus(name=name, origin='database', circuit=breaker.state,
+                              detail=f'{url} unavailable ({reason}); read from the shared database')
+
+
+def guarded(name, url, authorization, fetch, fallback):
+    """Call one source through its circuit breaker; ``name`` selects the breaker (one per service)."""
+    breaker = BREAKERS[name]
+    if not breaker.allow_request():
+        return degrade(name, url, f'circuit {breaker.state}, next trial in {breaker.retry_after():.0f}s', breaker,
+                       fallback)
+    headers = {'Authorization': authorization} if authorization else {}
+    client = http_client()
+    try:
+        data = fetch(client, url, headers)
+    except SourceFailure as error:
+        breaker.record_failure(str(error))
+        return degrade(name, url, str(error), breaker, fallback)
+    except SourceRejected as error:
+        # The service is up (it answered), so this must not trip the breaker.
+        breaker.record_success()
+        return degrade(name, url, str(error), breaker, fallback)
+    finally:
+        client.close()
+    breaker.record_success()
+    return data, SourceStatus(name=name, origin='api', circuit=breaker.state, detail=url)
 
 
 def collect(name, authorization):
     """Return ``(records, SourceStatus)`` for one source, honouring its circuit breaker."""
-    url = base_url(name)
-    breaker = BREAKERS[name]
-    if not breaker.allow_request():
-        return degrade(name, url, f'circuit {breaker.state}, next trial in {breaker.retry_after():.0f}s', breaker)
-    headers = {'Authorization': authorization} if authorization else {}
-    client = http_client()
-    try:
-        records = fetch_pages(client, url, headers)
-    except SourceFailure as error:
-        breaker.record_failure(str(error))
-        return degrade(name, url, str(error), breaker)
-    except SourceRejected as error:
-        # The service is up (it answered), so this must not trip the breaker.
-        breaker.record_success()
-        return degrade(name, url, str(error), breaker)
-    finally:
-        client.close()
-    breaker.record_success()
-    return records, SourceStatus(name=name, origin='api', circuit=breaker.state, detail=url)
+    return guarded(name, base_url(name), authorization, fetch_pages, lambda: from_database(name))
+
+
+def collect_log_statistics(authorization):
+    """Sprint II optimization: Service 5 aggregates audit activity; only the counts cross the network."""
+    return guarded('logs', base_url('logs') + '/statistics', authorization, fetch_object,
+                   log_statistics_from_database)
 
 
 class Collection:
@@ -153,6 +189,11 @@ class Collection:
         if name not in self.records:
             self.records[name], self.sources[name] = collect(name, self.authorization)
         return self.records[name]
+
+    def log_statistics(self):
+        if 'log_statistics' not in self.records:
+            self.records['log_statistics'], self.sources['logs'] = collect_log_statistics(self.authorization)
+        return self.records['log_statistics']
 
     def status(self):
         return [self.sources[name] for name in sorted(self.sources)]

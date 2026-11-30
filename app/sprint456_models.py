@@ -104,6 +104,12 @@ class LogRecord(StrictModel):
     created_at: str
 
 
+class LogStatistics(StrictModel):
+    """Sprint II: audit activity aggregated by Service 5 (GET /logs/statistics)."""
+    total: int
+    actions: dict[str, int]
+
+
 class SourceStatus(StrictModel):
     """Records whether each report figure came from a teammate's API or the shared database."""
     name: str

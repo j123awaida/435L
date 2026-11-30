@@ -36,12 +36,19 @@ class Sources:
         self.down, self.status, self.calls = set(), {}, []
 
     def handler(self, request):
-        name = request.url.path.rstrip('/').rsplit('/', 1)[-1]
+        segments = request.url.path.rstrip('/').rsplit('/', 2)
+        aggregate = segments[-1] == 'statistics'
+        name = segments[-2] if aggregate else segments[-1]
         self.calls.append(name)
         if name in self.down:
             raise httpx.ConnectError('Connection refused', request=request)
         if name in self.status:
             return httpx.Response(self.status[name], json={'message': 'upstream says no'})
+        if aggregate:  # Service 5's GET /logs/statistics
+            actions = {}
+            for record in SOURCE_DATA[name]:
+                actions[record['action']] = actions.get(record['action'], 0) + 1
+            return httpx.Response(200, json={'total': len(SOURCE_DATA[name]), 'actions': actions})
         offset = int(request.url.params.get('offset', 0))
         return httpx.Response(200, json=SOURCE_DATA[name] if offset == 0 else [])
 
@@ -162,6 +169,23 @@ def test_reports_use_live_source_data(api):
     assert origins(threats) == {'threats': ('api', CLOSED)}
     activity = api.get(URL + '/activity', headers=bearer('auditor')).json()
     assert (activity['login_attempts'], activity['failed_login_attempts']) == (3, 1)
+
+
+def test_activity_report_uses_the_statistics_aggregate(api, sources):
+    activity = api.get(URL + '/activity', headers=bearer('admin')).json()
+    assert activity['total_activities'] == 3 and activity['most_performed_actions'][0] == {'action': 'Login', 'count': 2}
+    assert sources.calls == ['logs'], 'one aggregate request replaces paging through every audit record'
+
+
+def test_activity_falls_back_to_a_database_aggregate(api, sources, database):
+    from app import db
+    with db.connect() as conn:
+        conn.executemany("INSERT INTO audit_logs(user_id,action,description,severity,related_service,created_at)"
+                         " VALUES(1,?, 'd','Information','Identity','2026-11-30')", [('Login',), ('Login failed',)])
+    sources.down.add('logs')
+    activity = api.get(URL + '/activity', headers=bearer('admin')).json()
+    assert (activity['login_attempts'], activity['failed_login_attempts']) == (2, 1)
+    assert origins(activity)['logs'][0] == 'database'
 
 
 def test_summary_counts_only_open_incident_states(api):

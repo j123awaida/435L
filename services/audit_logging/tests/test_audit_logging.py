@@ -145,6 +145,12 @@ def test_logs_by_user_returns_404_for_unknown_user_and_empty_for_quiet_user(api,
     assert_error(api.get(URL + '/user/99', headers=bearer('admin')), 404, 'User not found')
 
 
+def test_statistics_counts_every_action(api, dated_logs):
+    body = api.get(URL + '/statistics', headers=bearer('auditor')).json()
+    assert body == {'total': 4, 'actions': {'Login': 1, 'Login failed': 1, 'Threat reviewed': 1, 'Report generated': 1}}
+    assert_error(api.get(URL + '/statistics', headers=bearer('analyst')), 403)
+
+
 @pytest.mark.parametrize('params, actions', [({'limit': 2}, ['Report generated', 'Threat reviewed']),
                                              ({'limit': 2, 'offset': 2}, ['Login failed', 'Login']),
                                              ({'offset': 4}, [])])
