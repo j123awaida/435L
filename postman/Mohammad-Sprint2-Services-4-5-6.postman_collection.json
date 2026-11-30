@@ -88,9 +88,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.collectionVariables.set(\"octet\", String(Math.floor(Math.random() * 200) + 20));",
+                  "pm.environment.set(\"octet\", String(Math.floor(Math.random() * 200) + 20));",
                   "pm.test(\"login 200\", () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set(\"admin_token\", \"Bearer \" + pm.response.json().access_token);",
+                  "pm.environment.set(\"admin_token\", \"Bearer \" + pm.response.json().access_token);",
                   "console.log(\"Logged in as admin (token stored, not printed)\");"
                 ]
               }
@@ -126,7 +126,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"login 200\", () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set(\"analyst_token\", \"Bearer \" + pm.response.json().access_token);",
+                  "pm.environment.set(\"analyst_token\", \"Bearer \" + pm.response.json().access_token);",
                   "console.log(\"Logged in as analyst (token stored, not printed)\");"
                 ]
               }
@@ -162,7 +162,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"login 200\", () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set(\"employee_token\", \"Bearer \" + pm.response.json().access_token);",
+                  "pm.environment.set(\"employee_token\", \"Bearer \" + pm.response.json().access_token);",
                   "console.log(\"Logged in as employee (token stored, not printed)\");"
                 ]
               }
@@ -198,7 +198,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"login 200\", () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set(\"auditor_token\", \"Bearer \" + pm.response.json().access_token);",
+                  "pm.environment.set(\"auditor_token\", \"Bearer \" + pm.response.json().access_token);",
                   "console.log(\"Logged in as auditor (token stored, not printed)\");"
                 ]
               }

@@ -74,9 +74,9 @@ def build():
                      'options': {'raw': {'language': 'json'}}}},
             'event': [script([
                 'pm.test("login 200", () => pm.response.to.have.status(200));',
-                f'pm.collectionVariables.set("{role}_token", "Bearer " + pm.response.json().access_token);',
+                f'pm.environment.set("{role}_token", "Bearer " + pm.response.json().access_token);',
                 f'console.log("Logged in as {role} (token stored, not printed)");'])]})
-    login[0]['event'][0]['script']['exec'].insert(0, 'pm.collectionVariables.set("octet", String(Math.floor(Math.random() * 200) + 20));')
+    login[0]['event'][0]['script']['exec'].insert(0, 'pm.environment.set("octet", String(Math.floor(Math.random() * 200) + 20));')
 
     s4 = [
         item('201 Create threat indicator', 'POST', '{{threats_url}}/threats', 'Valid indicator: 201 Created.', 201,
