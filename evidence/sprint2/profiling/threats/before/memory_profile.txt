@@ -1,0 +1,12 @@
+Filename: C:\Users\user\Desktop\EECE 435L\435L\app\threats.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    29    59.80 MiB    59.79 MiB          60   @r.get('', summary='Retrieve all threat indicators',
+    30                                                 description='Administrators, analysts and auditors list stored indicators with limit/offset pagination.',
+    31                                                 response_model=list[ThreatRecord])
+    32                                         def all_records(user=Depends(read), limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0)):
+    33    59.80 MiB     0.00 MiB         120       with connect() as db:
+    34    59.80 MiB     0.01 MiB        6180           return [dict(x) for x in db.execute('SELECT * FROM threats ORDER BY id LIMIT ? OFFSET ?', (limit, offset))]
+
+

@@ -1,0 +1,39 @@
+Filename: C:\Users\user\Desktop\EECE 435L\435L\app\reports.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    97    59.65 MiB   233.12 MiB           4   @r.get('/activity', summary='Generate activity report',
+    98                                                 description='Security activity statistics derived from audit records: total activities, total and failed '
+    99                                                             'login attempts, and the most frequently performed actions.',
+   100                                                 response_model=ActivityReport)
+   101                                         def activity(data: Collection = Depends(collection)):
+   102                                             # Sprint II optimization: Service 5 counts actions in SQL (GET /logs/statistics) instead of this
+   103                                             # service downloading every audit record page by page to count them here.
+   104    59.64 MiB    -3.39 MiB           4       statistics = data.log_statistics()
+   105    59.64 MiB    -3.37 MiB           4       actions = Counter(statistics['actions'])
+   106    59.64 MiB   -43.82 MiB          52       ranked = sorted(actions.items(), key=lambda item: (-item[1], item[0]))
+   107    59.64 MiB    -6.74 MiB           8       return {'total_activities': statistics['total'],
+   108    59.64 MiB    -3.37 MiB           4               'login_attempts': actions['Login'] + actions['Login failed'],
+   109    59.64 MiB    -3.37 MiB           4               'failed_login_attempts': actions['Login failed'],
+   110    59.64 MiB   -30.34 MiB          36               'most_performed_actions': [{'action': name, 'count': count} for name, count in ranked],
+   111    59.64 MiB    -3.37 MiB           4               'sources': data.status()}
+
+
+Filename: C:\Users\user\Desktop\EECE 435L\435L\app\reports.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    70    59.57 MiB   232.62 MiB           4   @r.get('/threats', summary='Generate threat report',
+    71                                                 description='Threat intelligence statistics: totals, distribution by severity and type, and the most '
+    72                                                             'recently added indicators.',
+    73                                                 response_model=ThreatReport)
+    74                                         def threats(data: Collection = Depends(collection)):
+    75    59.61 MiB    -5.02 MiB           4       records = data.get('threats')
+    76    59.65 MiB -53103.51 MiB       40004       recent = sorted(records, key=lambda t: (t.get('created_at') or '', t.get('id') or 0), reverse=True)
+    77    59.65 MiB   -10.89 MiB           8       return {'total_threats': len(records),
+    78    59.65 MiB    -5.45 MiB           4               'threats_by_severity': tally(records, 'severity'),
+    79    59.65 MiB    -5.45 MiB           4               'threats_by_type': tally(records, 'threat_type'),
+    80    59.65 MiB    -5.45 MiB           4               'recent_threats': recent[:RECENT_THREATS],
+    81    59.65 MiB    -5.45 MiB           4               'sources': data.status()}
+
+

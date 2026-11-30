@@ -1,0 +1,97 @@
+Timer unit: 0.001 s
+
+Total time: 17.8883 s
+File: C:\Users\user\Desktop\EECE 435L\435L\app\reporting.py
+Function: collect at line 121
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   121                                           def collect(name, authorization):
+   122                                               """Return ``(records, SourceStatus)`` for one source, honouring its circuit breaker."""
+   123        36          1.7      0.0      0.0      url = base_url(name)
+   124        36        129.6      3.6      0.7      breaker = BREAKERS[name]
+   125        36          0.4      0.0      0.0      if not breaker.allow_request():
+   126                                                   return degrade(name, url, f'circuit {breaker.state}, next trial in {breaker.retry_after():.0f}s', breaker)
+   127        36          0.1      0.0      0.0      headers = {'Authorization': authorization} if authorization else {}
+   128        36         16.5      0.5      0.1      client = http_client()
+   129        36          0.0      0.0      0.0      try:
+   130        36      17737.1    492.7     99.2          records = fetch_pages(client, url, headers)
+   131                                               except SourceFailure as error:
+   132                                                   breaker.record_failure(str(error))
+   133                                                   return degrade(name, url, str(error), breaker)
+   134                                               except SourceRejected as error:
+   135                                                   # The service is up (it answered), so this must not trip the breaker.
+   136                                                   breaker.record_success()
+   137                                                   return degrade(name, url, str(error), breaker)
+   138                                               finally:
+   139        36          0.6      0.0      0.0          client.close()
+   140        36          0.6      0.0      0.0      breaker.record_success()
+   141        36          1.8      0.0      0.0      return records, SourceStatus(name=name, origin='api', circuit=breaker.state, detail=url)
+
+Total time: 17.7328 s
+File: C:\Users\user\Desktop\EECE 435L\435L\app\reporting.py
+Function: fetch_pages at line 83
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    83                                           def fetch_pages(client, url, headers):
+    84        36          0.0      0.0      0.0      records = []
+    85       516          1.0      0.0      0.0      for page in range(MAX_PAGES):
+    86       516          0.2      0.0      0.0          try:
+    87       516      16495.0     32.0     93.0              response = client.get(url, params={'limit': PAGE_SIZE, 'offset': page * PAGE_SIZE}, headers=headers)
+    88                                                   except httpx.HTTPError as error:
+    89                                                       raise SourceFailure(f'{type(error).__name__}: {error}'.strip(': ')) from error
+    90       516          0.8      0.0      0.0          if response.status_code >= 500:
+    91                                                       raise SourceFailure(f'HTTP {response.status_code}')
+    92       516          0.5      0.0      0.0          if response.status_code != 200:
+    93                                                       raise SourceRejected(f'HTTP {response.status_code}')
+    94       516          0.2      0.0      0.0          try:
+    95       516       1224.6      2.4      6.9              batch = response.json()
+    96                                                   except ValueError as error:
+    97                                                       raise SourceRejected('Response was not JSON') from error
+    98       516          1.6      0.0      0.0          if not isinstance(batch, list):
+    99                                                       raise SourceRejected('Expected a JSON array')
+   100       516          7.3      0.0      0.0          records.extend(batch)
+   101       516          1.5      0.0      0.0          if len(batch) < PAGE_SIZE:
+   102        36          0.0      0.0      0.0              return records
+   103                                               raise SourceRejected('Pagination did not terminate')
+
+Total time: 1.60125 s
+File: C:\Users\user\Desktop\EECE 435L\435L\app\reports.py
+Function: threats at line 70
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    70                                           @r.get('/threats', summary='Generate threat report',
+    71                                                   description='Threat intelligence statistics: totals, distribution by severity and type, and the most '
+    72                                                               'recently added indicators.',
+    73                                                   response_model=ThreatReport)
+    74                                           def threats(data: Collection = Depends(collection)):
+    75         4       1468.2    367.1     91.7      records = data.get('threats')
+    76         4         53.7     13.4      3.4      recent = sorted(records, key=lambda t: (t.get('created_at') or '', t.get('id') or 0), reverse=True)
+    77         8          0.0      0.0      0.0      return {'total_threats': len(records),
+    78         4         40.7     10.2      2.5              'threats_by_severity': tally(records, 'severity'),
+    79         4         38.5      9.6      2.4              'threats_by_type': tally(records, 'threat_type'),
+    80         4          0.1      0.0      0.0              'recent_threats': recent[:RECENT_THREATS],
+    81         4          0.1      0.0      0.0              'sources': data.status()}
+
+Total time: 14.5612 s
+File: C:\Users\user\Desktop\EECE 435L\435L\app\reports.py
+Function: activity at line 97
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    97                                           @r.get('/activity', summary='Generate activity report',
+    98                                                   description='Security activity statistics derived from audit records: total activities, total and failed '
+    99                                                               'login attempts, and the most frequently performed actions.',
+   100                                                   response_model=ActivityReport)
+   101                                           def activity(data: Collection = Depends(collection)):
+   102         4      14274.6   3568.7     98.0      records = data.get('logs')
+   103         4        286.2     71.6      2.0      actions = Counter(record.get('action') or 'Unspecified' for record in records)
+   104         4          0.1      0.0      0.0      ranked = sorted(actions.items(), key=lambda item: (-item[1], item[0]))
+   105         8          0.0      0.0      0.0      return {'total_activities': len(records),
+   106         4          0.0      0.0      0.0              'login_attempts': actions['Login'] + actions['Login failed'],
+   107         4          0.0      0.0      0.0              'failed_login_attempts': actions['Login failed'],
+   108         4          0.1      0.0      0.0              'most_performed_actions': [{'action': name, 'count': count} for name, count in ranked],
+   109         4          0.1      0.0      0.0              'sources': data.status()}
+

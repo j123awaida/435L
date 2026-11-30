@@ -1,0 +1,47 @@
+Filename: C:\Users\user\Desktop\EECE 435L\435L\app\logs.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   103    30.36 MiB  -214.29 MiB         160   @r.get('/search', summary='Search logs',
+   104                                                 description='Administrators, analysts and auditors filter by user, action, severity, related service and an '
+   105                                                             'inclusive date range. Action matching is a literal case-insensitive substring; other filters are '
+   106                                                             'exact. Filters combine with AND and no matches return an empty array. Results are paginated '
+   107                                                             'with limit (default 100, maximum 500) and offset, newest first.',
+   108                                                 response_model=list[LogRecord])
+   109                                         def search(user_id: int | None = Query(None, gt=0), action: str | None = Query(None, min_length=1, max_length=200),
+   110                                                    severity: LogSeverity | None = None, related_service: str | None = Query(None, min_length=1, max_length=200),
+   111                                                    date_from: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$', description='Inclusive UTC start date'),
+   112                                                    date_to: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$', description='Inclusive UTC end date'),
+   113                                                    limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0),
+   114                                                    user=Depends(search_limited)):
+   115    30.36 MiB  -244.04 MiB         160       check_date_range(date_from, date_to)
+   116    30.36 MiB  -244.06 MiB         160       clauses, values = [], []
+   117    30.36 MiB  -244.06 MiB         160       if user_id is not None:
+   118                                                 clauses.append('user_id=?')
+   119                                                 values.append(user_id)
+   120    30.36 MiB  -244.06 MiB         160       if action is not None:
+   121    30.36 MiB   -56.76 MiB          40           clauses.append("action LIKE '%' || ? || '%' ESCAPE '\\'")
+   122    30.36 MiB   -56.73 MiB          40           values.append(action.strip().replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_'))
+   123    30.36 MiB  -244.04 MiB         160       if severity is not None:
+   124    30.36 MiB   -65.94 MiB          40           clauses.append('severity=?')
+   125    30.36 MiB   -65.82 MiB          40           values.append(severity)
+   126    30.36 MiB  -243.94 MiB         160       if related_service is not None:
+   127    30.36 MiB   -66.04 MiB          40           clauses.append('related_service=?')
+   128    30.36 MiB   -65.93 MiB          40           values.append(related_service)
+   129                                             # created_at holds ISO-8601 UTC timestamps, so lexicographic comparison orders them correctly.
+   130                                             # Sprint II: compare the bare column (not substr(created_at,...)) so the audit_logs_by_created
+   131                                             # index can serve the range; date_to stays inclusive by stopping before the following day.
+   132    30.36 MiB  -243.95 MiB         160       if date_from is not None:
+   133    30.36 MiB  -244.06 MiB         160           clauses.append('created_at>=?')
+   134    30.36 MiB  -244.06 MiB         160           values.append(date_from)
+   135    30.36 MiB  -244.06 MiB         160       if date_to is not None:
+   136    30.36 MiB  -178.11 MiB         120           clauses.append("created_at<date(?,'+1 day')")
+   137    30.36 MiB  -178.12 MiB         120           values.append(date_to)
+   138    30.36 MiB  -244.06 MiB         160       where = ' AND '.join(clauses) or '1=1'
+   139    30.36 MiB  -489.73 MiB         320       with connect() as db:
+   140                                                 # Sprint II optimization: results are paginated like GET /logs. Unbounded searches returned
+   141                                                 # thousands of rows per call and spent 96% of their time materializing and validating them.
+   142    30.36 MiB -24544.24 MiB       16640           return [dict(x) for x in db.execute(f'SELECT * FROM audit_logs WHERE {where} ORDER BY id DESC LIMIT ? OFFSET ?',
+   143    30.36 MiB  -244.06 MiB         160                                               (*values, limit, offset))]
+
+

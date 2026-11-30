@@ -1,0 +1,97 @@
+Timer unit: 0.001 s
+
+Total time: 4.87414 s
+File: C:\Users\user\Desktop\EECE 435L\435L\app\logs.py
+Function: search at line 103
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   103                                           @r.get('/search', summary='Search logs',
+   104                                                   description='Administrators, analysts and auditors filter by user, action, severity, related service and an '
+   105                                                               'inclusive date range. Action matching is a literal case-insensitive substring; other filters are '
+   106                                                               'exact. Filters combine with AND and no matches return an empty array.',
+   107                                                   response_model=list[LogRecord])
+   108                                           def search(user_id: int | None = Query(None, gt=0), action: str | None = Query(None, min_length=1, max_length=200),
+   109                                                      severity: LogSeverity | None = None, related_service: str | None = Query(None, min_length=1, max_length=200),
+   110                                                      date_from: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$', description='Inclusive UTC start date'),
+   111                                                      date_to: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$', description='Inclusive UTC end date'),
+   112                                                      user=Depends(search_limited)):
+   113       160          2.0      0.0      0.0      check_date_range(date_from, date_to)
+   114       160          0.1      0.0      0.0      clauses, values = [], []
+   115       160          0.0      0.0      0.0      if user_id is not None:
+   116                                                   clauses.append('user_id=?')
+   117                                                   values.append(user_id)
+   118       160          0.0      0.0      0.0      if action is not None:
+   119        40          0.1      0.0      0.0          clauses.append("action LIKE '%' || ? || '%' ESCAPE '\\'")
+   120        40          0.2      0.0      0.0          values.append(action.strip().replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_'))
+   121       160          0.0      0.0      0.0      if severity is not None:
+   122        40          0.0      0.0      0.0          clauses.append('severity=?')
+   123        40          0.0      0.0      0.0          values.append(severity)
+   124       160          0.0      0.0      0.0      if related_service is not None:
+   125        40          0.0      0.0      0.0          clauses.append('related_service=?')
+   126        40          0.0      0.0      0.0          values.append(related_service)
+   127                                               # created_at holds ISO-8601 UTC timestamps, so lexicographic comparison orders them correctly.
+   128                                               # Sprint II: compare the bare column (not substr(created_at,...)) so the audit_logs_by_created
+   129                                               # index can serve the range; date_to stays inclusive by stopping before the following day.
+   130       160          0.0      0.0      0.0      if date_from is not None:
+   131       160          0.1      0.0      0.0          clauses.append('created_at>=?')
+   132       160          0.1      0.0      0.0          values.append(date_from)
+   133       160          0.0      0.0      0.0      if date_to is not None:
+   134       120          0.1      0.0      0.0          clauses.append("created_at<date(?,'+1 day')")
+   135       120          0.1      0.0      0.0          values.append(date_to)
+   136       160          0.3      0.0      0.0      where = ' AND '.join(clauses) or '1=1'
+   137       320        185.8      0.6      3.8      with connect() as db:
+   138       160       4685.0     29.3     96.1          return [dict(x) for x in db.execute(f'SELECT * FROM audit_logs WHERE {where} ORDER BY id DESC', tuple(values))]
+
+Total time: 1.40709 s
+File: C:\Users\user\Desktop\EECE 435L\435L\app\logs.py
+Function: by_user at line 141
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   141                                           @r.get('/user/{user_id}', summary='Retrieve logs by user',
+   142                                                   description='Administrators and auditors retrieve every activity recorded for one user, newest first. '
+   143                                                               'A user with no recorded activity returns an empty array; an unknown user returns 404.',
+   144                                                   response_model=list[LogRecord])
+   145                                           def by_user(user_id: int, user=Depends(read_all), limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0)):
+   146       120         92.4      0.8      6.6      with connect() as db:
+   147        60         86.7      1.4      6.2          if db.execute('SELECT 1 FROM users WHERE id=?', (user_id,)).fetchone() is None:
+   148                                                       raise HTTPException(404, 'User not found')
+   149        60       1228.0     20.5     87.3          return [dict(x) for x in db.execute('SELECT * FROM audit_logs WHERE user_id=? ORDER BY id DESC LIMIT ? OFFSET ?', (user_id, limit, offset))]
+
+Total time: 0.325126 s
+File: C:\Users\user\Desktop\EECE 435L\435L\app\logs.py
+Function: create at line 63
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    63                                           @r.post('', status_code=201, summary='Create log record',
+    64                                                   description='Administrators and integrating services record a security activity. '
+    65                                                               'Supply an Idempotency-Key header to make delivery retries safe: replaying a key returns the '
+    66                                                               'original record with HTTP 200 instead of creating a second row. Reusing a key with a different '
+    67                                                               'payload returns 409.',
+    68                                                   response_model=LogRecord)
+    69                                           def create(body: LogCreate, request: Request, response: Response,
+    70                                                      idempotency_key: str | None = Header(default=None, alias='Idempotency-Key', max_length=200),
+    71                                                      user=Depends(ingest)):
+    72       150          3.5      0.0      1.1      payload = body.model_dump()
+    73       150          9.3      0.1      2.8      digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+    74       300        148.1      0.5     45.6      with connect() as db:
+    75       150         23.4      0.2      7.2          db.execute('BEGIN IMMEDIATE')
+    76       150          0.1      0.0      0.0          if idempotency_key:
+    77       150        129.7      0.9     39.9              receipt = db.execute('SELECT * FROM log_receipts WHERE idempotency_key=?', (idempotency_key,)).fetchone()
+    78       150          0.1      0.0      0.0              if receipt is not None:
+    79       150          0.3      0.0      0.1                  if receipt['payload_hash'] != digest:
+    80        30          0.5      0.0      0.1                      raise HTTPException(409, 'Idempotency-Key was already used for a different log payload')
+    81       120          1.6      0.0      0.5                  suppress_modification_audit(request)
+    82       120          0.1      0.0      0.0                  response.status_code = 200
+    83       120          8.4      0.1      2.6                  return fetch(db, receipt['log_id'])
+    84                                                   if payload['user_id'] is not None and db.execute('SELECT 1 FROM users WHERE id=?', (payload['user_id'],)).fetchone() is None:
+    85                                                       raise HTTPException(400, 'Referenced user does not exist')
+    86                                                   fields = payload | {'created_at': now()}
+    87                                                   cursor = db.execute(f'INSERT INTO audit_logs({",".join(fields)}) VALUES({",".join("?" for _ in fields)})', tuple(fields.values()))
+    88                                                   if idempotency_key:
+    89                                                       db.execute('INSERT INTO log_receipts VALUES(?,?,?,?)', (idempotency_key, cursor.lastrowid, digest, now()))
+    90                                                   suppress_modification_audit(request)
+    91                                                   return fetch(db, cursor.lastrowid)
+

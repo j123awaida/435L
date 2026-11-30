@@ -15,6 +15,8 @@ name: mohammad-sprint2
 
 x-database: &database
   DATABASE_PATH: /srv/data/security.sqlite3
+  # Seconds to wait on a locked database before answering 503 Service Unavailable.
+  DATABASE_BUSY_TIMEOUT: ${DATABASE_BUSY_TIMEOUT:-3}
 
 x-service: &service
   restart: unless-stopped

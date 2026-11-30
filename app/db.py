@@ -8,7 +8,8 @@ DB_PATH = os.getenv('DATABASE_PATH', 'data/security.sqlite3')
 @contextmanager
 def connect():
     Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(DB_PATH, timeout=15)
+    # Sprint II: how long to wait for a lock before SQLite reports 'database is locked' (503).
+    db = sqlite3.connect(DB_PATH, timeout=float(os.getenv('DATABASE_BUSY_TIMEOUT', '15')))
     db.row_factory = sqlite3.Row
     db.execute('PRAGMA foreign_keys=ON')
     try:

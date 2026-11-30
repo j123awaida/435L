@@ -1,0 +1,37 @@
+Filename: C:\Users\user\Desktop\EECE 435L\435L\app\reports.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    97    80.96 MiB   322.08 MiB           4   @r.get('/activity', summary='Generate activity report',
+    98                                                 description='Security activity statistics derived from audit records: total activities, total and failed '
+    99                                                             'login attempts, and the most frequently performed actions.',
+   100                                                 response_model=ActivityReport)
+   101                                         def activity(data: Collection = Depends(collection)):
+   102    85.00 MiB     8.93 MiB           4       records = data.get('logs')
+   103    85.00 MiB -901045.07 MiB      400012       actions = Counter(record.get('action') or 'Unspecified' for record in records)
+   104    84.98 MiB  -121.50 MiB          52       ranked = sorted(actions.items(), key=lambda item: (-item[1], item[0]))
+   105    84.98 MiB   -18.68 MiB           8       return {'total_activities': len(records),
+   106    84.98 MiB    -9.34 MiB           4               'login_attempts': actions['Login'] + actions['Login failed'],
+   107    84.98 MiB    -9.34 MiB           4               'failed_login_attempts': actions['Login failed'],
+   108    84.98 MiB   -84.06 MiB          36               'most_performed_actions': [{'action': name, 'count': count} for name, count in ranked],
+   109    84.98 MiB    -9.34 MiB           4               'sources': data.status()}
+
+
+Filename: C:\Users\user\Desktop\EECE 435L\435L\app\reports.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    70    80.55 MiB   320.46 MiB           4   @r.get('/threats', summary='Generate threat report',
+    71                                                 description='Threat intelligence statistics: totals, distribution by severity and type, and the most '
+    72                                                             'recently added indicators.',
+    73                                                 response_model=ThreatReport)
+    74                                         def threats(data: Collection = Depends(collection)):
+    75    80.89 MiB     1.33 MiB           4       records = data.get('threats')
+    76    80.96 MiB -4766.03 MiB       40004       recent = sorted(records, key=lambda t: (t.get('created_at') or '', t.get('id') or 0), reverse=True)
+    77    80.96 MiB    -0.95 MiB           8       return {'total_threats': len(records),
+    78    80.96 MiB    -0.48 MiB           4               'threats_by_severity': tally(records, 'severity'),
+    79    80.96 MiB    -0.48 MiB           4               'threats_by_type': tally(records, 'threat_type'),
+    80    80.96 MiB    -0.48 MiB           4               'recent_threats': recent[:RECENT_THREATS],
+    81    80.96 MiB    -0.48 MiB           4               'sources': data.status()}
+
+

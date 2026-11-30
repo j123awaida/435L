@@ -1,0 +1,38 @@
+         574762 function calls (572534 primitive calls) in 2.192 seconds
+
+   Ordered by: cumulative time
+   List reduced from 749 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    2.193    2.193 profile_services.py:199(reports_workload)
+       24    0.000    0.000    2.193    0.091 profile_services.py:74(get)
+       24    0.000    0.000    2.193    0.091 profile_services.py:71(request)
+       24    0.000    0.000    2.193    0.091 base_events.py:617(run_until_complete)
+       24    0.000    0.000    2.192    0.091 windows_events.py:317(run_forever)
+       24    0.001    0.000    2.190    0.091 base_events.py:593(run_forever)
+      432    0.004    0.000    2.189    0.005 base_events.py:1845(_run_once)
+      648    0.001    0.000    2.180    0.003 events.py:78(_run)
+      648    0.002    0.000    2.179    0.003 {method 'run' of '_contextvars.Context' objects}
+      360    0.001    0.000    2.089    0.006 _tasks.py:322(_run_coro)
+      360    0.001    0.000    2.087    0.006 base.py:144(coro)
+      120    0.000    0.000    2.070    0.017 exceptions.py:47(__call__)
+  240/120    0.000    0.000    2.070    0.017 _exception_handler.py:31(wrapped_app)
+      120    0.000    0.000    2.070    0.017 asyncexitstack.py:15(__call__)
+      120    0.000    0.000    2.069    0.017 routing.py:672(__call__)
+      120    0.001    0.000    2.069    0.017 routing.py:2789(app)
+      120    0.000    0.000    2.065    0.017 routing.py:1835(handle)
+      120    0.000    0.000    2.065    0.017 routing.py:2886(handle)
+      120    0.000    0.000    2.065    0.017 routing.py:1839(_handle_selected)
+      120    0.000    0.000    2.063    0.017 routing.py:1312(handle)
+      120    0.000    0.000    2.063    0.017 routing.py:142(app)
+      120    0.011    0.000    2.062    0.017 routing.py:145(app)
+       24    0.002    0.000    2.047    0.085 routing.py:428(app)
+      144    0.000    0.000    2.019    0.014 profile_services.py:53(run_inline)
+       24    0.000    0.000    1.961    0.082 routing.py:363(run_endpoint_function)
+       24    0.000    0.000    1.961    0.082 _api.py:240(_run_sync_endpoint)
+       36    0.001    0.000    1.889    0.052 reporting.py:146(guarded)
+      116    0.000    0.000    1.775    0.015 _client.py:1036(get)
+  232/116    0.002    0.000    1.775    0.015 _client.py:771(request)
+  232/116    0.002    0.000    1.688    0.015 _client.py:879(send)
+
+

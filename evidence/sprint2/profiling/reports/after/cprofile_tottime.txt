@@ -1,0 +1,38 @@
+         574762 function calls (572534 primitive calls) in 2.192 seconds
+
+   Ordered by: internal time
+   List reduced from 749 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      478    1.337    0.003    1.337    0.003 {method 'acquire' of '_thread.lock' objects}
+      116    0.095    0.001    0.095    0.001 decoder.py:343(raw_decode)
+      232    0.084    0.000    0.084    0.000 {method 'send' of '_socket.socket' objects}
+       48    0.029    0.001    0.029    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+    40028    0.016    0.000    0.021    0.000 reporting.py:204(<genexpr>)
+      168    0.015    0.000    0.015    0.000 {built-in method nt.stat}
+   107820    0.015    0.000    0.015    0.000 {method 'get' of 'dict' objects}
+      544    0.014    0.000    0.086    0.000 _urlparse.py:213(urlparse)
+    20000    0.014    0.000    0.019    0.000 reports.py:76(<lambda>)
+    16392    0.011    0.000    0.015    0.000 _urlparse.py:273(<genexpr>)
+      120    0.011    0.000    2.062    0.017 routing.py:145(app)
+    13580    0.011    0.000    0.017    0.000 _models.py:166(encoding)
+     1388    0.010    0.000    0.024    0.000 _models.py:144(__init__)
+       28    0.010    0.000    0.032    0.001 {built-in method _collections._count_elements}
+    12492    0.009    0.000    0.012    0.000 _urlparse.py:223(<genexpr>)
+       24    0.009    0.000    0.010    0.000 {built-in method _sqlite3.connect}
+30724/30212    0.009    0.000    0.015    0.000 {built-in method builtins.isinstance}
+    22532    0.008    0.000    0.008    0.000 {method 'decode' of 'bytes' objects}
+      216    0.008    0.000    0.026    0.000 {built-in method builtins.sorted}
+     2256    0.007    0.000    0.020    0.000 _models.py:284(__getitem__)
+  232/116    0.007    0.000    1.682    0.015 _client.py:1001(_send_single_request)
+     5124    0.007    0.000    0.010    0.000 reports.py:44(<genexpr>)
+      116    0.006    0.000    1.484    0.013 testclient.py:217(handle_request)
+      464    0.006    0.000    1.350    0.003 _base.py:428(result)
+     1668    0.006    0.000    0.034    0.000 {built-in method builtins.any}
+      720    0.006    0.000    0.009    0.000 <frozen importlib._bootstrap_external>:96(_path_join)
+       24    0.006    0.000    0.006    0.000 {built-in method nt.mkdir}
+     1564    0.006    0.000    0.019    0.000 _urlparse.py:497(quote)
+     2628    0.006    0.000    0.006    0.000 {method 'match' of 're.Pattern' objects}
+     2256    0.005    0.000    0.006    0.000 _models.py:293(<listcomp>)
+
+

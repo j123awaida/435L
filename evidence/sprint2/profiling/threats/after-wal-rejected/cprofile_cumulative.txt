@@ -1,0 +1,38 @@
+         2697324 function calls (2638857 primitive calls) in 11.489 seconds
+
+   Ordered by: cumulative time
+   List reduced from 756 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+19590/16923    0.056    0.000   10.247    0.001 {method 'run' of '_contextvars.Context' objects}
+      320    0.001    0.000    6.906    0.022 profile_services.py:74(get)
+     9800    0.019    0.000    6.656    0.001 _tasks.py:322(_run_coro)
+     8200    0.015    0.000    6.589    0.001 base.py:144(coro)
+     1930    0.008    0.000    6.399    0.003 profile_services.py:53(run_inline)
+6150/3150    0.010    0.000    5.387    0.002 _exception_handler.py:31(wrapped_app)
+     3000    0.006    0.000    5.359    0.002 exceptions.py:47(__call__)
+     3000    0.006    0.000    5.346    0.002 asyncexitstack.py:15(__call__)
+     3000    0.004    0.000    5.337    0.002 routing.py:672(__call__)
+     3000    0.014    0.000    5.333    0.002 routing.py:2789(app)
+     3000    0.003    0.000    5.250    0.002 routing.py:1835(handle)
+     3000    0.004    0.000    5.246    0.002 routing.py:2886(handle)
+     3000    0.007    0.000    5.242    0.002 routing.py:1839(_handle_selected)
+     3000    0.005    0.000    5.202    0.002 routing.py:1312(handle)
+     3000    0.005    0.000    5.196    0.002 routing.py:142(app)
+2600/2203    0.029    0.000    5.112    0.002 routing.py:145(app)
+      520    0.002    0.000    3.812    0.007 routing.py:363(run_endpoint_function)
+      520    0.007    0.000    3.808    0.007 _api.py:240(_run_sync_endpoint)
+     2180    0.026    0.000    3.256    0.001 db.py:8(connect)
+     6710    0.011    0.000    3.151    0.000 {built-in method builtins.next}
+     2330    2.701    0.001    2.701    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+ 2080/520    0.076    0.000    2.652    0.005 utils.py:586(solve_dependencies)
+     3170    0.015    0.000    2.205    0.001 contextlib.py:141(__exit__)
+      520    0.021    0.000    2.179    0.004 auth.py:30(identity)
+     3640    0.006    0.000    1.898    0.001 _client.py:1485(request)
+      160    0.005    0.000    1.850    0.012 threats.py:38(search)
+     8840    0.040    0.000    1.591    0.000 base.py:101(__call__)
+     3640    0.009    0.000    1.512    0.000 _client.py:1594(send)
+     3640    0.009    0.000    1.408    0.000 _client.py:1645(_send_handling_auth)
+     3640    0.006    0.000    1.393    0.000 _client.py:1679(_send_handling_redirects)
+
+

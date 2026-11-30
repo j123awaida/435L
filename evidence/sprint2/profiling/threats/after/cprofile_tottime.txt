@@ -1,0 +1,38 @@
+         2738637 function calls (2680170 primitive calls) in 8.196 seconds
+
+   Ordered by: internal time
+   List reduced from 756 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     2330    1.719    0.001    1.719    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      940    0.902    0.001    0.902    0.001 {method 'commit' of 'sqlite3.Connection' objects}
+     1090    0.502    0.000    0.539    0.000 {built-in method _sqlite3.connect}
+     4210    0.381    0.000    0.384    0.000 {built-in method nt.stat}
+     1090    0.272    0.000    0.285    0.000 {built-in method nt.mkdir}
+     1090    0.145    0.000    0.145    0.000 {method 'close' of 'sqlite3.Connection' objects}
+    15600    0.141    0.000    0.213    0.000 <frozen importlib._bootstrap_external>:96(_path_join)
+ 11560/14    0.129    0.000    0.023    0.002 base_events.py:1845(_run_once)
+      160    0.078    0.000    0.078    0.000 threats.py:71(<listcomp>)
+     1880    0.077    0.000    0.083    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+ 2080/520    0.073    0.000    1.712    0.003 utils.py:586(solve_dependencies)
+19590/16923    0.061    0.000    7.891    0.000 {method 'run' of '_contextvars.Context' objects}
+     3120    0.058    0.000    0.568    0.000 <frozen importlib._bootstrap_external>:1604(find_spec)
+194805/193765    0.051    0.000    0.073    0.000 {built-in method builtins.isinstance}
+    11760    0.048    0.000    0.083    0.000 windows_events.py:804(_poll)
+    19640    0.047    0.000    0.097    0.000 base_events.py:780(_call_soon)
+     5520    0.045    0.000    0.075    0.000 _asyncio.py:422(__enter__)
+   1120/3    0.045    0.000    0.002    0.001 routing.py:428(app)
+     8840    0.040    0.000    1.401    0.000 base.py:101(__call__)
+    19640    0.039    0.000    0.045    0.000 events.py:31(__init__)
+     1260    0.039    0.000    0.181    0.000 _urlparse.py:213(urlparse)
+     5520    0.036    0.000    0.079    0.000 _asyncio.py:453(__exit__)
+       60    0.034    0.001    0.034    0.001 threats.py:34(<listcomp>)
+ 19441/88    0.034    0.000    0.089    0.001 events.py:78(_run)
+    19640    0.033    0.000    0.136    0.000 base_events.py:751(call_soon)
+      370    0.029    0.000    0.029    0.000 {method 'to_json' of 'pydantic_core._pydantic_core.SchemaSerializer' objects}
+4800/3200    0.028    0.000    0.071    0.000 _asyncio.py:581(_deliver_cancellation)
+    38874    0.027    0.000    0.036    0.000 _urlparse.py:273(<genexpr>)
+     1840    0.027    0.000    0.146    0.000 _asyncio.py:862(_spawn)
+    18200    0.026    0.000    0.035    0.000 tasks.py:35(current_task)
+
+

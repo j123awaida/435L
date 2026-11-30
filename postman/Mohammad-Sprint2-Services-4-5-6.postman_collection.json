@@ -1,0 +1,1485 @@
+{
+  "info": {
+    "name": "Mohammad Nasrallah - Sprint II - Services 4-6",
+    "description": "Generate the Sprint II Postman collection and environment for Services 4-6 (Mohammad Nasrallah).\n\n    python -m scripts.sprint2.postman_sprint2\n\nThe collection targets the Docker Compose deployment (host ports 18000/18004/18005/18006).\nFolders 0-4 run in one pass. Folders 5-8 need a deployment condition first (described on each\nfolder) and are run one at a time by scripts/sprint2/demonstrate.py or manually in Postman.\n\nA collection-level test script prints every request (method, URL, body) and every response\n(status code, reason, body) to the Postman/Newman console, so a run shows the input, the\nexecution and the output. Login requests are excluded: their bodies hold passwords and tokens.\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.info.requestName.startsWith(\"Login\")) {",
+          "  console.log(\"REQUEST  \" + pm.request.method + \" \" + pm.request.url.toString());",
+          "  if (pm.request.body && pm.request.body.raw) console.log(\"BODY     \" + pm.request.body.raw.replace(/\\s+/g, \" \"));",
+          "  console.log(\"RESPONSE \" + pm.response.code + \" \" + pm.response.status);",
+          "  [\"Retry-After\", \"X-RateLimit-Limit\", \"X-RateLimit-Remaining\"].forEach(h => { if (pm.response.headers.has(h)) console.log(\"HEADER   \" + h + \": \" + pm.response.headers.get(h)); });",
+          "  console.log(\"BODY     \" + pm.response.text().substring(0, 700));",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "admin_token",
+      "value": ""
+    },
+    {
+      "key": "analyst_token",
+      "value": ""
+    },
+    {
+      "key": "employee_token",
+      "value": ""
+    },
+    {
+      "key": "auditor_token",
+      "value": ""
+    },
+    {
+      "key": "threat_id",
+      "value": ""
+    },
+    {
+      "key": "log_id",
+      "value": ""
+    },
+    {
+      "key": "octet",
+      "value": ""
+    },
+    {
+      "key": "throttle_count",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0 Authentication",
+      "description": "Log in each role (Service 1).",
+      "item": [
+        {
+          "name": "Login as admin",
+          "request": {
+            "method": "POST",
+            "url": "{{identity_url}}/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Authenticate admin against Service 1 and keep the token in a collection variable. Never screenshot this response: it contains the bearer token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"admin\", \"password\": \"{{admin_password}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"octet\", String(Math.floor(Math.random() * 200) + 20));",
+                  "pm.test(\"login 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"admin_token\", \"Bearer \" + pm.response.json().access_token);",
+                  "console.log(\"Logged in as admin (token stored, not printed)\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as analyst",
+          "request": {
+            "method": "POST",
+            "url": "{{identity_url}}/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Authenticate analyst against Service 1 and keep the token in a collection variable. Never screenshot this response: it contains the bearer token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"analyst\", \"password\": \"{{analyst_password}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"login 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"analyst_token\", \"Bearer \" + pm.response.json().access_token);",
+                  "console.log(\"Logged in as analyst (token stored, not printed)\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as employee",
+          "request": {
+            "method": "POST",
+            "url": "{{identity_url}}/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Authenticate employee against Service 1 and keep the token in a collection variable. Never screenshot this response: it contains the bearer token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"employee\", \"password\": \"{{employee_password}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"login 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"employee_token\", \"Bearer \" + pm.response.json().access_token);",
+                  "console.log(\"Logged in as employee (token stored, not printed)\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as auditor",
+          "request": {
+            "method": "POST",
+            "url": "{{identity_url}}/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Authenticate auditor against Service 1 and keep the token in a collection variable. Never screenshot this response: it contains the bearer token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"auditor\", \"password\": \"{{auditor_password}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"login 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"auditor_token\", \"Bearer \" + pm.response.json().access_token);",
+                  "console.log(\"Logged in as auditor (token stored, not printed)\");"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1 Service 4 status codes",
+      "description": "Threat Intelligence: 201/200/400/401/403/404/409.",
+      "item": [
+        {
+          "name": "201 Create threat indicator",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Valid indicator: 201 Created.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"threat_type\": \"IP Address\", \"threat_value\": \"198.51.100.{{octet}}\", \"description\": \"Sprint II demo indicator\", \"severity\": \"High\", \"source\": \"Postman demonstration\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"threat_id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 Retrieve threat indicator",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{threats_url}}/threats/{{threat_id}}",
+            "description": "Existing record."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Invalid IP address and severity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Schema validation fails: 400 with one entry per invalid field.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"threat_type\": \"IP Address\", \"threat_value\": \"999.1.1.1\", \"description\": \"Sprint II demo indicator\", \"severity\": \"Catastrophic\", \"source\": \"Postman demonstration\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));",
+                  "pm.test(\"names the fields\", () => pm.expect(e.errors.map(x => x.field)).to.include(\"severity\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Missing required fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Only the type is sent.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"threat_type\": \"Domain\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Malformed JSON body",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Truncated JSON document.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"threat_type\": \"Domain\", \"threat_value\": ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "401 Missing bearer token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{threats_url}}/threats",
+            "description": "No Authorization header."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 401\", () => pm.response.to.have.status(401));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "401 Invalid bearer token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer forged-token-value"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "A forged token."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 401\", () => pm.response.to.have.status(401));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 Analyst cannot create indicators",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Authenticated, but the analyst role may not add indicators.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"threat_type\": \"IP Address\", \"threat_value\": \"198.51.100.{{octet}}\", \"description\": \"Sprint II demo indicator\", \"severity\": \"High\", \"source\": \"Postman demonstration\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 Employee cannot read threat intelligence",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{employee_token}}"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Employees have no access to Service 4."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 Threat indicator does not exist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{threats_url}}/threats/999999",
+            "description": "Unknown id."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 Unknown route",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{threats_url}}/threat-feeds",
+            "description": "No such endpoint."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 Duplicate indicator",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Same type and value as the first request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"threat_type\": \"IP Address\", \"threat_value\": \"198.51.100.{{octet}}\", \"description\": \"Sprint II demo indicator\", \"severity\": \"High\", \"source\": \"Postman demonstration\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 409\", () => pm.response.to.have.status(409));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 Paginated search (Sprint II optimization)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{threats_url}}/threats/search?severity=High&limit=5",
+            "description": "Search results are bounded by limit/offset."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"at most 5 results\", () => pm.expect(pm.response.json().length).to.be.at.most(5));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 Service 5 status codes",
+      "description": "Audit Logging: 201/200/400/401/403/404/409.",
+      "item": [
+        {
+          "name": "201 Create audit log with Idempotency-Key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "sprint2-{{octet}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{logs_url}}/logs",
+            "description": "First delivery: 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\": 2, \"action\": \"Threat reviewed\", \"description\": \"Sprint II demo audit record\", \"severity\": \"Information\", \"related_service\": \"Service 4: Threat Intelligence\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"log_id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 Replayed Idempotency-Key returns the original",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "sprint2-{{octet}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{logs_url}}/logs",
+            "description": "Retry of the same delivery: 200 and the same id, no duplicate row.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\": 2, \"action\": \"Threat reviewed\", \"description\": \"Sprint II demo audit record\", \"severity\": \"Information\", \"related_service\": \"Service 4: Threat Intelligence\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"same id\", () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"log_id\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Referenced user does not exist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{logs_url}}/logs",
+            "description": "Business rule on the input.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\": 999999, \"action\": \"Threat reviewed\", \"description\": \"Sprint II demo audit record\", \"severity\": \"Information\", \"related_service\": \"Service 4: Threat Intelligence\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Impossible calendar date",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{logs_url}}/logs/search?date_from=2026-02-30",
+            "description": "30 February."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Inverted date range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{logs_url}}/logs/search?date_from=2026-12-01&date_to=2026-11-01",
+            "description": "date_from after date_to."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "401 Missing bearer token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{logs_url}}/logs",
+            "description": "No Authorization header."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 401\", () => pm.response.to.have.status(401));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 Employee cannot search audit logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{employee_token}}"
+              }
+            ],
+            "url": "{{logs_url}}/logs/search",
+            "description": "Role not permitted."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 Analyst cannot list all logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{analyst_token}}"
+              }
+            ],
+            "url": "{{logs_url}}/logs",
+            "description": "Analysts may search, not list all."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 Audit log does not exist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{logs_url}}/logs/999999",
+            "description": "Unknown id."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 Idempotency-Key reused for a different payload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "sprint2-{{octet}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{logs_url}}/logs",
+            "description": "Same key, different body.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\": 2, \"action\": \"Different action\", \"description\": \"Sprint II demo audit record\", \"severity\": \"Information\", \"related_service\": \"Service 4: Threat Intelligence\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 409\", () => pm.response.to.have.status(409));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 Audit statistics (Sprint II optimization)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auditor_token}}"
+              }
+            ],
+            "url": "{{logs_url}}/logs/statistics",
+            "description": "Counts per action, aggregated in SQL; used by Service 6."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 Service 6 status codes",
+      "description": "Security Reports: 200/401/403/404.",
+      "item": [
+        {
+          "name": "200 Summary report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{reports_url}}/reports/summary",
+            "description": "Admin generates a report."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"names each source and its circuit\", () => pm.response.json().sources.forEach(s => pm.expect(s.circuit).to.be.oneOf([\"closed\",\"open\",\"half_open\"])));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "401 Missing bearer token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_url}}/reports/summary",
+            "description": "No Authorization header."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 401\", () => pm.response.to.have.status(401));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 Analyst cannot generate reports",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{analyst_token}}"
+              }
+            ],
+            "url": "{{reports_url}}/reports/summary",
+            "description": "Role not permitted."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 Unknown report type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{reports_url}}/reports/payroll",
+            "description": "No such report."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 Circuit breaker status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auditor_token}}"
+              }
+            ],
+            "url": "{{reports_url}}/reports/circuits",
+            "description": "One breaker per source."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 Rate limiting",
+      "description": "Sprint II enhancement: 429 after the configured budget.",
+      "item": [
+        {
+          "name": "Report request until throttled",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auditor_token}}"
+              }
+            ],
+            "url": "{{reports_url}}/reports/threats",
+            "description": "Repeats itself (auditor budget: REPORT_RATE_LIMIT, default 10 per 60 s) until 429 is returned."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const n = Number(pm.collectionVariables.get(\"throttle_count\") || 0) + 1;",
+                  "pm.collectionVariables.set(\"throttle_count\", n);",
+                  "if (pm.response.code === 429) {",
+                  "  pm.test(\"429 after \" + (n - 1) + \" permitted requests\", () => pm.expect(n - 1).to.eql(Number(pm.response.headers.get(\"X-RateLimit-Limit\"))));",
+                  "  pm.test(\"Retry-After present\", () => pm.expect(Number(pm.response.headers.get(\"Retry-After\"))).to.be.above(0));",
+                  "  pm.collectionVariables.set(\"throttle_count\", 0);",
+                  "} else {",
+                  "  pm.test(\"request \" + n + \" permitted, remaining \" + pm.response.headers.get(\"X-RateLimit-Remaining\"), () => pm.response.to.have.status(200));",
+                  "  if (n < 30) pm.execution.setNextRequest(pm.info.requestName);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 Another user keeps their own budget",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{reports_url}}/reports/threats",
+            "description": "The admin is not affected by the auditor being throttled."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 Circuit breaker",
+      "description": "Run after: docker compose stop threat-intelligence. Repeat to see closed -> open; start it again and wait CIRCUIT_RECOVERY_SECONDS for half-open -> closed.",
+      "item": [
+        {
+          "name": "Threat report (shows source origin and circuit)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{reports_url}}/reports/threats",
+            "description": "With threat-intelligence stopped: database fallback, then circuit opens after 3 failures."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Circuit breaker status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{reports_url}}/reports/circuits",
+            "description": "State of every breaker."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 Internal server errors",
+      "description": "Run after starting the stack with ENABLE_FAULT_INJECTION=true.",
+      "item": [
+        {
+          "name": "500 Service 4 unexpected error",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{threats_url}}/diagnostics/fault",
+            "description": "Injected RuntimeError."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 500\", () => pm.response.to.have.status(500));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "500 Service 5 unexpected error",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{logs_url}}/diagnostics/fault",
+            "description": "Injected RuntimeError."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 500\", () => pm.response.to.have.status(500));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "500 Service 6 unexpected error",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{reports_url}}/diagnostics/fault",
+            "description": "Injected RuntimeError."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 500\", () => pm.response.to.have.status(500));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7 Database unavailable",
+      "description": "Run while scripts/sprint2/hold_database_lock.py holds the lock.",
+      "item": [
+        {
+          "name": "503 Service 4 write while database is locked",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "The shared database is held by an exclusive lock.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"threat_type\": \"IP Address\", \"threat_value\": \"203.0.113.{{octet}}\", \"description\": \"Sprint II demo indicator\", \"severity\": \"High\", \"source\": \"Postman demonstration\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 503\", () => pm.response.to.have.status(503));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));",
+                  "pm.test(\"Retry-After\", () => pm.expect(pm.response.headers.get(\"Retry-After\")).to.eql(\"5\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "503 Service 5 write while database is locked",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{logs_url}}/logs",
+            "description": "The shared database is held by an exclusive lock.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\": 2, \"action\": \"Threat reviewed\", \"description\": \"Sprint II demo audit record\", \"severity\": \"Information\", \"related_service\": \"Service 4: Threat Intelligence\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 503\", () => pm.response.to.have.status(503));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8 Report source unavailable",
+      "description": "Run with REPORT_DATABASE_FALLBACK=false and threat-intelligence stopped.",
+      "item": [
+        {
+          "name": "503 Report source unavailable, no fallback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{admin_token}}"
+              }
+            ],
+            "url": "{{reports_url}}/reports/threats",
+            "description": "threat-intelligence stopped and REPORT_DATABASE_FALLBACK=false."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 503\", () => pm.response.to.have.status(503));",
+                  "const e = pm.response.json();",
+                  "pm.test(\"consistent error body\", () => { pm.expect(e.status).to.eql(\"error\"); pm.expect(e.code).to.eql(pm.response.code); pm.expect(e.request_id).to.be.a(\"string\"); pm.expect(e.message).to.be.a(\"string\"); });",
+                  "pm.test(\"no internals leaked\", () => pm.expect(pm.response.text()).to.not.match(/Traceback|sqlite3\\.|File \\\"/));",
+                  "pm.test(\"Retry-After\", () => pm.expect(Number(pm.response.headers.get(\"Retry-After\"))).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

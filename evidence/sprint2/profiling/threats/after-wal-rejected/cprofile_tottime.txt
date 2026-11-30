@@ -1,0 +1,38 @@
+         2697324 function calls (2638857 primitive calls) in 11.489 seconds
+
+   Ordered by: internal time
+   List reduced from 756 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     2330    2.701    0.001    2.701    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+     1090    1.312    0.001    1.312    0.001 {method 'close' of 'sqlite3.Connection' objects}
+      940    0.860    0.001    0.860    0.001 {method 'commit' of 'sqlite3.Connection' objects}
+      160    0.762    0.005    0.762    0.005 threats.py:67(<listcomp>)
+     1090    0.496    0.000    0.535    0.000 {built-in method _sqlite3.connect}
+     1560    0.415    0.000    0.420    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+     4210    0.412    0.000    0.415    0.000 {built-in method nt.stat}
+     1090    0.265    0.000    0.279    0.000 {built-in method nt.mkdir}
+      370    0.159    0.000    0.159    0.000 {method 'to_json' of 'pydantic_core._pydantic_core.SchemaSerializer' objects}
+    15600    0.143    0.000    0.218    0.000 <frozen importlib._bootstrap_external>:96(_path_join)
+ 11560/14    0.108    0.000    0.009    0.001 base_events.py:1845(_run_once)
+ 2080/520    0.076    0.000    2.652    0.005 utils.py:586(solve_dependencies)
+   1120/3    0.062    0.000    0.001    0.000 routing.py:428(app)
+     3120    0.061    0.000    0.579    0.000 <frozen importlib._bootstrap_external>:1604(find_spec)
+19590/16923    0.056    0.000   10.247    0.001 {method 'run' of '_contextvars.Context' objects}
+185845/184805    0.053    0.000    0.075    0.000 {built-in method builtins.isinstance}
+    19640    0.045    0.000    0.089    0.000 base_events.py:780(_call_soon)
+    11760    0.045    0.000    0.078    0.000 windows_events.py:804(_poll)
+     8840    0.040    0.000    1.591    0.000 base.py:101(__call__)
+     5520    0.038    0.000    0.065    0.000 _asyncio.py:422(__enter__)
+       60    0.038    0.001    0.038    0.001 threats.py:34(<listcomp>)
+     1260    0.037    0.000    0.186    0.000 _urlparse.py:213(urlparse)
+    19640    0.034    0.000    0.039    0.000 events.py:31(__init__)
+    19640    0.032    0.000    0.127    0.000 base_events.py:751(call_soon)
+     5520    0.032    0.000    0.067    0.000 _asyncio.py:453(__exit__)
+ 19441/88    0.031    0.000    0.031    0.000 events.py:78(_run)
+    38874    0.030    0.000    0.040    0.000 _urlparse.py:273(<genexpr>)
+2600/2203    0.029    0.000    5.112    0.002 routing.py:145(app)
+     6760    0.027    0.000    0.176    0.000 memory.py:115(receive)
+     2180    0.026    0.000    3.256    0.001 db.py:8(connect)
+
+

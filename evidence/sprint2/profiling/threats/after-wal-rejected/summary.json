@@ -1,0 +1,31 @@
+{
+  "service": "threats",
+  "label": "after",
+  "environment": {
+    "python": "3.11.5",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+    "logical_cpus": 8,
+    "memory_gib": 7.7,
+    "threat_rows": 5000,
+    "audit_rows": 50000,
+    "seed": 435,
+    "measured_at": "2026-11-30T13:07:51.517792+00:00"
+  },
+  "workload_seconds": {
+    "runs": [
+      9.9741,
+      9.4783,
+      9.5671,
+      10.0837,
+      10.4679
+    ],
+    "median": 9.9741,
+    "min": 9.4783
+  },
+  "memory_mib": {
+    "baseline": 57.73,
+    "peak": 59.36,
+    "growth": 1.63
+  }
+}

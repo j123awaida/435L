@@ -1,0 +1,31 @@
+{
+  "service": "reports",
+  "label": "after",
+  "environment": {
+    "python": "3.11.5",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+    "logical_cpus": 8,
+    "memory_gib": 7.7,
+    "threat_rows": 5000,
+    "audit_rows": 50000,
+    "seed": 435,
+    "measured_at": "2026-11-30T13:14:59.024581+00:00"
+  },
+  "workload_seconds": {
+    "runs": [
+      2.4001,
+      1.9451,
+      2.3369,
+      2.0133,
+      1.6568
+    ],
+    "median": 2.0133,
+    "min": 1.6568
+  },
+  "memory_mib": {
+    "baseline": 55.87,
+    "peak": 61.58,
+    "growth": 5.71
+  }
+}

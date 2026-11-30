@@ -1,0 +1,38 @@
+         2738637 function calls (2680170 primitive calls) in 8.196 seconds
+
+   Ordered by: cumulative time
+   List reduced from 756 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+19590/16923    0.061    0.000    7.891    0.000 {method 'run' of '_contextvars.Context' objects}
+      320    0.001    0.000    3.761    0.012 profile_services.py:74(get)
+     9800    0.021    0.000    3.758    0.000 _tasks.py:322(_run_coro)
+     8200    0.015    0.000    3.681    0.000 base.py:144(coro)
+     1930    0.006    0.000    3.383    0.002 profile_services.py:53(run_inline)
+6150/3150    0.010    0.000    2.669    0.001 _exception_handler.py:31(wrapped_app)
+     3000    0.006    0.000    2.632    0.001 exceptions.py:47(__call__)
+     3000    0.007    0.000    2.619    0.001 asyncexitstack.py:15(__call__)
+     3000    0.004    0.000    2.611    0.001 routing.py:672(__call__)
+     3000    0.013    0.000    2.607    0.001 routing.py:2789(app)
+     3000    0.003    0.000    2.528    0.001 routing.py:1835(handle)
+     3000    0.004    0.000    2.525    0.001 routing.py:2886(handle)
+     3000    0.007    0.000    2.520    0.001 routing.py:1839(_handle_selected)
+     3000    0.005    0.000    2.483    0.001 routing.py:1312(handle)
+     3000    0.005    0.000    2.477    0.001 routing.py:142(app)
+2600/2203    0.015    0.000    2.386    0.001 routing.py:145(app)
+     2180    0.022    0.000    2.104    0.001 db.py:8(connect)
+     6710    0.009    0.000    2.088    0.000 {built-in method builtins.next}
+      520    0.002    0.000    2.050    0.004 routing.py:363(run_endpoint_function)
+      520    0.005    0.000    2.046    0.004 _api.py:240(_run_sync_endpoint)
+     3640    0.006    0.000    1.857    0.001 _client.py:1485(request)
+     2330    1.719    0.001    1.719    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+ 2080/520    0.073    0.000    1.712    0.003 utils.py:586(solve_dependencies)
+     3640    0.009    0.000    1.477    0.000 _client.py:1594(send)
+     8840    0.040    0.000    1.401    0.000 base.py:101(__call__)
+     3640    0.009    0.000    1.383    0.000 _client.py:1645(_send_handling_auth)
+     3640    0.006    0.000    1.368    0.000 _client.py:1679(_send_handling_redirects)
+     3640    0.020    0.000    1.359    0.000 _client.py:1717(_send_single_request)
+      520    0.017    0.000    1.266    0.002 auth.py:30(identity)
+     3640    0.018    0.000    1.144    0.000 asgi.py:99(handle_async_request)
+
+

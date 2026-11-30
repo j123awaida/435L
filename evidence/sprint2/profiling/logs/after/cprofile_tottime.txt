@@ -1,0 +1,38 @@
+         2791141 function calls (2717024 primitive calls) in 9.231 seconds
+
+   Ordered by: internal time
+   List reduced from 753 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     2330    3.241    0.001    3.241    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+     4000    0.397    0.000    0.401    0.000 {built-in method nt.stat}
+     1000    0.383    0.000    0.422    0.000 {built-in method _sqlite3.connect}
+     1000    0.273    0.000    0.287    0.000 {built-in method nt.mkdir}
+     1000    0.169    0.000    0.169    0.000 {method 'close' of 'sqlite3.Connection' objects}
+    15000    0.150    0.000    0.226    0.000 <frozen importlib._bootstrap_external>:96(_path_join)
+     2330    0.144    0.000    0.144    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+      160    0.137    0.001    0.137    0.001 logs.py:142(<listcomp>)
+ 10650/14    0.113    0.000    0.013    0.001 base_events.py:1845(_run_once)
+ 2310/500    0.090    0.000    1.997    0.004 utils.py:586(solve_dependencies)
+252073/251073    0.073    0.000    0.097    0.000 {built-in method builtins.isinstance}
+     3000    0.063    0.000    0.605    0.000 <frozen importlib._bootstrap_external>:1604(find_spec)
+      470    0.060    0.000    0.060    0.000 {method 'to_json' of 'pydantic_core._pydantic_core.SchemaSerializer' objects}
+ 17581/88    0.055    0.000    0.036    0.000 {method 'run' of '_contextvars.Context' objects}
+    17700    0.053    0.000    0.096    0.000 base_events.py:780(_call_soon)
+       60    0.051    0.001    0.051    0.001 logs.py:165(<listcomp>)
+    950/3    0.051    0.000    0.002    0.001 routing.py:428(app)
+     4800    0.049    0.000    0.077    0.000 _asyncio.py:422(__enter__)
+    10800    0.047    0.000    0.082    0.000 windows_events.py:804(_poll)
+     8500    0.042    0.000    0.762    0.000 base.py:101(__call__)
+     1250    0.039    0.000    0.201    0.000 _urlparse.py:213(urlparse)
+       30    0.035    0.001    0.035    0.001 logs.py:99(<listcomp>)
+    20360    0.034    0.000    0.050    0.000 typing.py:2412(get_origin)
+    42146    0.034    0.000    0.044    0.000 _urlparse.py:273(<genexpr>)
+11840/5200    0.034    0.000    0.159    0.000 shared.py:64(field_annotation_is_sequence)
+    17700    0.033    0.000    0.038    0.000 events.py:31(__init__)
+     9240    0.032    0.000    0.350    0.000 utils.py:780(request_params_to_args)
+     4800    0.032    0.000    0.063    0.000 _asyncio.py:453(__exit__)
+ 17550/33    0.032    0.000    0.012    0.000 events.py:78(_run)
+    17700    0.031    0.000    0.133    0.000 base_events.py:751(call_soon)
+
+

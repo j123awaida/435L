@@ -1,0 +1,74 @@
+Timer unit: 0.001 s
+
+Total time: 0.616277 s
+File: C:\Users\user\Desktop\EECE 435L\435L\app\threats.py
+Function: search at line 38
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    38                                           @r.get('/search', summary='Search threat indicators',
+    39                                                   description='Administrators and analysts filter by type, value, severity and source. Value matching is a literal case-insensitive substring; other filters are exact. Filters combine with AND and no matches return an empty array. '
+    40                                                               'Results are paginated with limit (default 100, maximum 500) and offset.',
+    41                                                   response_model=list[ThreatRecord])
+    42                                           def search(threat_type: ThreatType | None = None, threat_value: str | None = Query(None, min_length=1, max_length=512),
+    43                                                      severity: Severity | None = None, source: str | None = Query(None, min_length=1, max_length=200),
+    44                                                      limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0),
+    45                                                      user=Depends(search_roles)):
+    46       160          0.2      0.0      0.0      clauses, values = [], []
+    47       160          0.0      0.0      0.0      if threat_type is not None:
+    48        40          0.0      0.0      0.0          clauses.append('threat_type=?')
+    49        40          0.0      0.0      0.0          values.append(threat_type)
+    50       160          0.0      0.0      0.0      if threat_value is not None:
+    51                                                   # Canonicalize a complete indicator so a search for 192.000.002.001 finds 192.0.2.1,
+    52                                                   # while partial input still works as a substring.
+    53        80          0.1      0.0      0.0          probe = threat_value.strip()
+    54        80          0.0      0.0      0.0          if threat_type is not None:
+    55        40          0.0      0.0      0.0              try:
+    56        40          1.9      0.0      0.3                  probe = validate_threat_value(threat_type, probe)
+    57                                                       except ValueError:
+    58                                                           pass
+    59        80          0.1      0.0      0.0          clauses.append("threat_value LIKE '%' || ? || '%' ESCAPE '\\'")
+    60        80          0.2      0.0      0.0          values.append(probe.lower().replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_'))
+    61       160          0.0      0.0      0.0      if severity is not None:
+    62        40          0.0      0.0      0.0          clauses.append('severity=?')
+    63        40          0.0      0.0      0.0          values.append(severity)
+    64       160          0.0      0.0      0.0      if source is not None:
+    65        40          0.0      0.0      0.0          clauses.append('source=?')
+    66        40          0.0      0.0      0.0          values.append(source)
+    67       160          0.2      0.0      0.0      where = ' AND '.join(clauses) or '1=1'
+    68       320        128.0      0.4     20.8      with connect() as db:
+    69                                                   # Sprint II optimization: results are paginated like GET /threats. An unbounded search returned
+    70                                                   # every match (about 1,250 rows for one severity) and line 67 took 88% of the search time.
+    71       320        485.1      1.5     78.7          return [dict(x) for x in db.execute(f'SELECT * FROM threats WHERE {where} ORDER BY id LIMIT ? OFFSET ?',
+    72       160          0.2      0.0      0.0                                              (*values, limit, offset))]
+
+Total time: 0.252563 s
+File: C:\Users\user\Desktop\EECE 435L\435L\app\threats.py
+Function: all_records at line 29
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    29                                           @r.get('', summary='Retrieve all threat indicators',
+    30                                                   description='Administrators, analysts and auditors list stored indicators with limit/offset pagination.',
+    31                                                   response_model=list[ThreatRecord])
+    32                                           def all_records(user=Depends(read), limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0)):
+    33       120         80.2      0.7     31.8      with connect() as db:
+    34        60        172.3      2.9     68.2          return [dict(x) for x in db.execute('SELECT * FROM threats ORDER BY id LIMIT ? OFFSET ?', (limit, offset))]
+
+Total time: 0.577875 s
+File: C:\Users\user\Desktop\EECE 435L\435L\app\threats.py
+Function: update at line 83
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    83                                           @r.put('/{id}', summary='Update threat information',
+    84                                                   description='Administrator edits description, severity or source. Threat type and value are immutable, because changing them would bypass the duplicate-indicator constraint.',
+    85                                                   response_model=ThreatRecord)
+    86                                           def update(id: int, body: ThreatUpdate, user=Depends(allowed('admin'))):
+    87        50          1.2      0.0      0.2      fields = body.model_dump(exclude_unset=True)
+    88       100        480.9      4.8     83.2      with connect() as db:
+    89        50          6.9      0.1      1.2          db.execute('BEGIN IMMEDIATE')
+    90        50         40.6      0.8      7.0          get_record(db, 'threats', id)
+    91        50         46.5      0.9      8.1          db.execute(f'UPDATE threats SET {",".join(k + "=?" for k in fields)} WHERE id=?', (*fields.values(), id))
+    92        50          1.8      0.0      0.3          return get_record(db, 'threats', id)
+
