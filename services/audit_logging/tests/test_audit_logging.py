@@ -145,6 +145,19 @@ def test_logs_by_user_returns_404_for_unknown_user_and_empty_for_quiet_user(api,
     assert_error(api.get(URL + '/user/99', headers=bearer('admin')), 404, 'User not found')
 
 
+@pytest.mark.parametrize('params, actions', [({'limit': 2}, ['Report generated', 'Threat reviewed']),
+                                             ({'limit': 2, 'offset': 2}, ['Login failed', 'Login']),
+                                             ({'offset': 4}, [])])
+def test_search_results_are_paginated_newest_first(api, dated_logs, params, actions):
+    found = api.get(URL + '/search', params=params, headers=bearer('admin')).json()
+    assert [row['action'] for row in found] == actions
+
+
+@pytest.mark.parametrize('limit, status', [(1, 200), (500, 200), (0, 400), (501, 400)])
+def test_search_limit_boundaries(api, limit, status):
+    assert api.get(URL + '/search', params={'limit': limit}, headers=bearer('admin')).status_code == status
+
+
 # ----------------------------------------------------------------------------- API: status codes
 
 @pytest.mark.parametrize('params, message', [

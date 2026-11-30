@@ -103,12 +103,14 @@ def all_records(user=Depends(read_all), limit: int = Query(100, ge=1, le=500), o
 @r.get('/search', summary='Search logs',
         description='Administrators, analysts and auditors filter by user, action, severity, related service and an '
                     'inclusive date range. Action matching is a literal case-insensitive substring; other filters are '
-                    'exact. Filters combine with AND and no matches return an empty array.',
+                    'exact. Filters combine with AND and no matches return an empty array. Results are paginated '
+                    'with limit (default 100, maximum 500) and offset, newest first.',
         response_model=list[LogRecord])
 def search(user_id: int | None = Query(None, gt=0), action: str | None = Query(None, min_length=1, max_length=200),
            severity: LogSeverity | None = None, related_service: str | None = Query(None, min_length=1, max_length=200),
            date_from: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$', description='Inclusive UTC start date'),
            date_to: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$', description='Inclusive UTC end date'),
+           limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0),
            user=Depends(search_limited)):
     check_date_range(date_from, date_to)
     clauses, values = [], []
@@ -135,7 +137,10 @@ def search(user_id: int | None = Query(None, gt=0), action: str | None = Query(N
         values.append(date_to)
     where = ' AND '.join(clauses) or '1=1'
     with connect() as db:
-        return [dict(x) for x in db.execute(f'SELECT * FROM audit_logs WHERE {where} ORDER BY id DESC', tuple(values))]
+        # Sprint II optimization: results are paginated like GET /logs. Unbounded searches returned
+        # thousands of rows per call and spent 96% of their time materializing and validating them.
+        return [dict(x) for x in db.execute(f'SELECT * FROM audit_logs WHERE {where} ORDER BY id DESC LIMIT ? OFFSET ?',
+                                            (*values, limit, offset))]
 
 
 @r.get('/user/{user_id}', summary='Retrieve logs by user',

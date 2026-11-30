@@ -131,6 +131,15 @@ def test_search_filters_combine_with_and(api, stored):
     assert combined == []
 
 
+def test_search_results_are_paginated(api, indicator):
+    for n in range(5):
+        api.post(URL, json=indicator(threat_value=f'203.0.113.{n}', severity='Critical'), headers=bearer('admin'))
+    first = api.get(URL + '/search', params={'severity': 'Critical', 'limit': 2}, headers=bearer('admin')).json()
+    rest = api.get(URL + '/search', params={'severity': 'Critical', 'limit': 2, 'offset': 2}, headers=bearer('admin')).json()
+    assert len(first) == 2 and len(rest) == 2 and first[-1]['id'] < rest[0]['id']
+    assert_error(api.get(URL + '/search', params={'limit': 501}, headers=bearer('admin')), 400)
+
+
 def test_search_canonicalizes_a_complete_indicator(api, stored):
     found = api.get(URL + '/search', params={'threat_type': 'File Hash', 'threat_value': 'D41D8CD98F00B204E9800998ECF8427E'},
                     headers=bearer('admin')).json()

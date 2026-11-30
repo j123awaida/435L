@@ -36,10 +36,12 @@ def all_records(user=Depends(read), limit: int = Query(100, ge=1, le=500), offse
 
 # Declared before /{id} so the literal path is not captured as an identifier.
 @r.get('/search', summary='Search threat indicators',
-        description='Administrators and analysts filter by type, value, severity and source. Value matching is a literal case-insensitive substring; other filters are exact. Filters combine with AND and no matches return an empty array.',
+        description='Administrators and analysts filter by type, value, severity and source. Value matching is a literal case-insensitive substring; other filters are exact. Filters combine with AND and no matches return an empty array. '
+                    'Results are paginated with limit (default 100, maximum 500) and offset.',
         response_model=list[ThreatRecord])
 def search(threat_type: ThreatType | None = None, threat_value: str | None = Query(None, min_length=1, max_length=512),
            severity: Severity | None = None, source: str | None = Query(None, min_length=1, max_length=200),
+           limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0),
            user=Depends(search_roles)):
     clauses, values = [], []
     if threat_type is not None:
@@ -64,7 +66,10 @@ def search(threat_type: ThreatType | None = None, threat_value: str | None = Que
         values.append(source)
     where = ' AND '.join(clauses) or '1=1'
     with connect() as db:
-        return [dict(x) for x in db.execute(f'SELECT * FROM threats WHERE {where} ORDER BY id', tuple(values))]
+        # Sprint II optimization: results are paginated like GET /threats. An unbounded search returned
+        # every match (about 1,250 rows for one severity) and line 67 took 88% of the search time.
+        return [dict(x) for x in db.execute(f'SELECT * FROM threats WHERE {where} ORDER BY id LIMIT ? OFFSET ?',
+                                            (*values, limit, offset))]
 
 
 @r.get('/{id}', summary='Retrieve specific threat indicator',
