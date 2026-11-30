@@ -1,0 +1,17 @@
+# Keep build contexts small and free of local data, credentials and build output.
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+data
+*.sqlite3
+.env
+evidence
+docs
+postman
+tests
+services/*/target
+services/*/src
+services/*/htmlcov
+*.zip

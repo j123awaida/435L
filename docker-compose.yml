@@ -1,0 +1,166 @@
+# Sprint II deployment of Services 4-6 (Mohammad Nasrallah) and the services they depend on.
+#
+#   docker compose up -d --build                     Services 4, 5, 6 + identity (Service 1)
+#   docker compose --profile setup run --rm seed     create demo accounts and threat indicators
+#   docker compose --profile team up -d              also run Services 2, 3 and 7 (report sources)
+#   docker compose ps | logs | stop | start | down
+#
+# Every container joins the private "security-net" bridge network and reaches the others by
+# service name (Docker's embedded DNS). Host ports are 1xxxx so they never collide with services
+# started locally on 8000-8009; container ports keep each service's documented port.
+# Nothing secret is set here: tunables come from the environment or an optional .env file
+# (see .env.example) and demo passwords are generated at seed time, stored only as hashes.
+
+name: mohammad-sprint2
+
+x-database: &database
+  DATABASE_PATH: /srv/data/security.sqlite3
+
+x-service: &service
+  restart: unless-stopped
+  volumes:
+    - security-data:/srv/data
+  networks:
+    - security-net
+
+services:
+  identity:
+    <<: *service
+    build:
+      context: .
+      dockerfile: deploy/team-service.Dockerfile
+      args:
+        APP_MODULE: app.users:app
+        SERVICE_PORT: "8000"
+        HEALTH_PATH: /Hassan-Nasrallah/health
+    image: mohammad/team-service:2.0.0
+    environment:
+      <<: *database
+    ports:
+      - "${IDENTITY_HOST_PORT:-18000}:8000"
+
+  threat-intelligence:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/threat_intelligence/Dockerfile
+    image: mohammad/threat-intelligence:2.0.0
+    environment:
+      <<: *database
+      ENABLE_FAULT_INJECTION: ${ENABLE_FAULT_INJECTION:-false}
+    ports:
+      - "${THREATS_HOST_PORT:-18004}:8004"
+    depends_on:
+      identity:
+        condition: service_healthy
+
+  audit-logging:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/audit_logging/Dockerfile
+    image: mohammad/audit-logging:2.0.0
+    environment:
+      <<: *database
+      LOG_INGEST_RATE_LIMIT: ${LOG_INGEST_RATE_LIMIT:-120/60}
+      LOG_SEARCH_RATE_LIMIT: ${LOG_SEARCH_RATE_LIMIT:-30/60}
+      ENABLE_FAULT_INJECTION: ${ENABLE_FAULT_INJECTION:-false}
+    ports:
+      - "${LOGS_HOST_PORT:-18005}:8005"
+    depends_on:
+      identity:
+        condition: service_healthy
+
+  security-reports:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/security_reports/Dockerfile
+    image: mohammad/security-reports:2.0.0
+    environment:
+      <<: *database
+      # Source services are addressed by their Compose service names on security-net.
+      USERS_API_URL: http://identity:8000/Hassan-Nasrallah/users
+      ASSETS_API_URL: http://assets:8002/Hassan-Nasrallah/assets
+      INCIDENTS_API_URL: http://incidents:8003/Hassan-Nasrallah/incidents
+      THREATS_API_URL: http://threat-intelligence:8004/Mohammad-Nasrallah/threats
+      LOGS_API_URL: http://audit-logging:8005/Mohammad-Nasrallah/logs
+      VULNERABILITIES_API_URL: http://vulnerabilities:8007/Joseph-Awaida/vulnerabilities
+      REPORT_SOURCE_TIMEOUT: ${REPORT_SOURCE_TIMEOUT:-2}
+      REPORT_DATABASE_FALLBACK: ${REPORT_DATABASE_FALLBACK:-true}
+      CIRCUIT_FAILURE_THRESHOLD: ${CIRCUIT_FAILURE_THRESHOLD:-3}
+      CIRCUIT_RECOVERY_SECONDS: ${CIRCUIT_RECOVERY_SECONDS:-30}
+      REPORT_RATE_LIMIT: ${REPORT_RATE_LIMIT:-10/60}
+      ENABLE_FAULT_INJECTION: ${ENABLE_FAULT_INJECTION:-false}
+    ports:
+      - "${REPORTS_HOST_PORT:-18006}:8006"
+    depends_on:
+      identity:
+        condition: service_healthy
+      threat-intelligence:
+        condition: service_healthy
+      audit-logging:
+        condition: service_healthy
+
+  # One-off job: demo accounts (random passwords, stored hashed) and threat indicators.
+  seed:
+    profiles: ["setup"]
+    image: mohammad/team-service:2.0.0
+    environment:
+      <<: *database
+    volumes:
+      - security-data:/srv/data
+    networks:
+      - security-net
+    command: ["sh", "-c", "python -m scripts.seed_hassan && python -m scripts.seed_mohammad"]
+    depends_on:
+      identity:
+        condition: service_healthy
+
+  # Teammates' services that Service 6 reports on (optional; without them the breakers open
+  # and reports fall back to the shared database).
+  assets:
+    <<: *service
+    profiles: ["team"]
+    image: mohammad/team-service:2.0.0
+    environment:
+      <<: *database
+      APP_MODULE: app.assets:app
+      SERVICE_PORT: "8002"
+    depends_on:
+      identity:
+        condition: service_healthy
+
+  incidents:
+    <<: *service
+    profiles: ["team"]
+    image: mohammad/team-service:2.0.0
+    environment:
+      <<: *database
+      APP_MODULE: app.incidents:app
+      SERVICE_PORT: "8003"
+    depends_on:
+      identity:
+        condition: service_healthy
+
+  vulnerabilities:
+    <<: *service
+    profiles: ["team"]
+    image: mohammad/team-service:2.0.0
+    environment:
+      <<: *database
+      APP_MODULE: app.vulnerabilities:app
+      SERVICE_PORT: "8007"
+      HEALTH_PATH: /Joseph-Awaida/health
+    depends_on:
+      identity:
+        condition: service_healthy
+
+volumes:
+  security-data:
+    name: mohammad-security-data
+
+networks:
+  security-net:
+    name: mohammad-security-net
+    driver: bridge
