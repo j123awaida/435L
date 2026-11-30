@@ -240,7 +240,9 @@ def test_threat_retrieve_and_delete_missing(clients):
     record = make_threat(t)
     assert t.get(f'{P}/threats/{record["id"]}', headers=headers()).json()['threat_value'] == '198.51.100.24'
     missing = t.get(P + '/threats/4242', headers=headers())
-    assert missing.status_code == 404 and missing.json() == {'status': 'error', 'message': 'Threat not found'}
+    # Sprint II added code/error/path/request_id to the error body; status and message are unchanged.
+    assert missing.status_code == 404
+    assert {k: missing.json()[k] for k in ('status', 'message')} == {'status': 'error', 'message': 'Threat not found'}
     assert t.delete(f'{P}/threats/{record["id"]}', headers=headers()).status_code == 200
     assert t.get(f'{P}/threats/{record["id"]}', headers=headers()).status_code == 404
     assert t.delete(f'{P}/threats/{record["id"]}', headers=headers()).status_code == 404

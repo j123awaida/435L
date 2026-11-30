@@ -28,7 +28,7 @@ import re
 import sqlite3
 import uuid
 from http import HTTPStatus
-from fastapi import Depends, Request
+from fastapi import Depends, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -88,6 +88,9 @@ def install_error_handlers(app, prefix):
         response.headers[REQUEST_ID_HEADER] = request.state.request_id
         return response
 
+    # Registered for FastAPI's HTTPException as well: create_app() installs a handler for that
+    # subclass, and Starlette picks the most specific class first.
+    @app.exception_handler(HTTPException)
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, exc: StarletteHTTPException):
         message = exc.detail
@@ -104,6 +107,11 @@ def install_error_handlers(app, prefix):
             return error_response(request, 400, 'Malformed JSON request body')
         errors = [{'field': _field(problem['loc']), 'message': problem['msg']} for problem in problems]
         return error_response(request, 400, 'Invalid request', errors=errors)
+
+    @app.exception_handler(sqlite3.IntegrityError)
+    async def conflict(request: Request, exc: sqlite3.IntegrityError):
+        return error_response(request, 409, 'Database constraint conflict: the record duplicates or contradicts '
+                                            'existing data')
 
     @app.exception_handler(ServiceUnavailable)
     async def unavailable(request: Request, exc: ServiceUnavailable):
