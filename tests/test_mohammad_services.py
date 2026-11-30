@@ -11,7 +11,7 @@ from contextlib import ExitStack
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-from app import db, reporting
+from app import db, ratelimit, reporting
 from app.auth import hash_password, now
 from app.assets import app as assets_app
 from app.incidents import app as incidents_app
@@ -38,6 +38,8 @@ def encoded_password():
 
 @pytest.fixture
 def clients(tmp_path, monkeypatch, encoded_password):
+    # Sprint II rate limits are per process: start every test with fresh budgets.
+    ratelimit.reset_all()
     monkeypatch.setattr(db, 'DB_PATH', str(tmp_path / 'services.sqlite3'))
     db.initialize()
     with db.connect() as conn:

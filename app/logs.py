@@ -13,6 +13,7 @@ from .auth import allowed, now
 from .common import create_app
 from .db import connect
 from .errors import install_error_handlers
+from .ratelimit import rate_limited
 from .models import Message
 from .sprint456_models import PREFIX, LogCreate, LogRecord, LogSeverity
 
@@ -23,6 +24,10 @@ r = APIRouter(prefix=PREFIX + '/logs', tags=['Security Audit Logging'])
 # Analysts may read a specific record and search, but not list all or read by user.
 read_all = allowed('admin', 'auditor')
 read_one = allowed('admin', 'analyst', 'auditor')
+
+# Sprint II rate limits (requests per window per user), configurable per deployment.
+ingest = rate_limited('log ingestion', 'LOG_INGEST_RATE_LIMIT', '120/60', allowed('admin'))
+search_limited = rate_limited('log search', 'LOG_SEARCH_RATE_LIMIT', '30/60', read_one)
 
 
 def fetch(db, id):
@@ -63,7 +68,7 @@ def suppress_modification_audit(request):
         response_model=LogRecord)
 def create(body: LogCreate, request: Request, response: Response,
            idempotency_key: str | None = Header(default=None, alias='Idempotency-Key', max_length=200),
-           user=Depends(allowed('admin'))):
+           user=Depends(ingest)):
     payload = body.model_dump()
     digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
     with connect() as db:
@@ -104,7 +109,7 @@ def search(user_id: int | None = Query(None, gt=0), action: str | None = Query(N
            severity: LogSeverity | None = None, related_service: str | None = Query(None, min_length=1, max_length=200),
            date_from: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$', description='Inclusive UTC start date'),
            date_to: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$', description='Inclusive UTC end date'),
-           user=Depends(read_one)):
+           user=Depends(search_limited)):
     check_date_range(date_from, date_to)
     clauses, values = [], []
     if user_id is not None:

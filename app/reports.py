@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Header
 from .auth import allowed
 from .common import create_app
 from .errors import install_error_handlers
+from .ratelimit import rate_limited
 from .reporting import Collection, tally
 from .sprint456_models import (PREFIX, ActivityReport, AssetReport, IncidentReport, SummaryReport,
                                ThreatReport, VulnerabilityReport)
@@ -19,11 +20,14 @@ r = APIRouter(prefix=PREFIX + '/reports', tags=['Security Reports'])
 # Analysts have no report generation access; employees have no access at all.
 reporting_roles = allowed('admin', 'auditor')
 
+# Sprint II: report generation fans out to six services, so each user gets a bounded budget.
+report_budget = rate_limited('report generation', 'REPORT_RATE_LIMIT', '10/60', reporting_roles)
+
 OPEN_INCIDENT_STATES = ('Open', 'Under Investigation', 'Mitigated')
 RECENT_THREATS = 5
 
 
-def collection(authorization: str | None = Header(default=None, alias='Authorization'), user=Depends(reporting_roles)):
+def collection(authorization: str | None = Header(default=None, alias='Authorization'), user=Depends(report_budget)):
     """Forward the caller's own credentials to each source service."""
     return Collection(authorization)
 
@@ -103,6 +107,7 @@ def activity(data: Collection = Depends(collection)):
             'failed_login_attempts': actions['Login failed'],
             'most_performed_actions': [{'action': name, 'count': count} for name, count in ranked],
             'sources': data.status()}
+
 
 
 app.include_router(r)
