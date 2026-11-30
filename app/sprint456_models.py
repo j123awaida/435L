@@ -109,6 +109,7 @@ class SourceStatus(StrictModel):
     name: str
     origin: Literal['api', 'database']
     detail: str | None = None
+    circuit: Literal['closed', 'open', 'half_open'] | None = None  # Sprint II circuit breaker state
 
 
 class SummaryReport(StrictModel):
@@ -155,3 +156,15 @@ class ActivityReport(StrictModel):
     failed_login_attempts: int
     most_performed_actions: list[dict[str, int | str]]
     sources: list[SourceStatus]
+
+
+class CircuitStatus(StrictModel):
+    """Sprint II: one source's circuit breaker as reported by GET /reports/circuits."""
+    name: str
+    state: Literal['closed', 'open', 'half_open']
+    consecutive_failures: int
+    failure_threshold: int
+    recovery_timeout_seconds: float
+    retry_after_seconds: float
+    last_error: str | None
+    transitions: list[dict[str, str | float]]

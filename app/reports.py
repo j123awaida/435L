@@ -9,8 +9,8 @@ from .auth import allowed
 from .common import create_app
 from .errors import install_error_handlers
 from .ratelimit import rate_limited
-from .reporting import Collection, tally
-from .sprint456_models import (PREFIX, ActivityReport, AssetReport, IncidentReport, SummaryReport,
+from .reporting import BREAKERS, SOURCES, Collection, tally
+from .sprint456_models import (PREFIX, ActivityReport, AssetReport, CircuitStatus, IncidentReport, SummaryReport,
                                ThreatReport, VulnerabilityReport)
 
 app = install_error_handlers(create_app('Service 6: Security Reports', PREFIX), PREFIX)
@@ -108,6 +108,15 @@ def activity(data: Collection = Depends(collection)):
             'most_performed_actions': [{'action': name, 'count': count} for name, count in ranked],
             'sources': data.status()}
 
+
+
+@r.get('/circuits', summary='Inspect source circuit breakers',
+        description='Sprint II. Administrators and auditors see the circuit breaker protecting each source service: '
+                    'state (closed, open, half_open), consecutive failures, thresholds, seconds until the next trial '
+                    'call and recent state transitions. Not rate limited, so operators can always inspect it.',
+        response_model=list[CircuitStatus])
+def circuits(user=Depends(reporting_roles)):
+    return [BREAKERS[name].snapshot() for name in sorted(SOURCES)]
 
 
 app.include_router(r)

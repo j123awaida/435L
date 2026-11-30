@@ -8,16 +8,34 @@ every response states where its figures came from.
 The caller's own bearer token is forwarded rather than storing a service account: only
 administrators and auditors can reach Service 6, and both roles already hold read
 permission on every source.
+
+Sprint II: every source call goes through a per-source circuit breaker (``app.circuit``).
+While a breaker is open the HTTP call is skipped entirely and the fallback is used at once.
+When no fallback is possible (``REPORT_DATABASE_FALLBACK=false``, or the database itself is
+unavailable) the report fails with 503 Service Unavailable and a ``Retry-After`` header.
 """
 import os
+import sqlite3
 from collections import Counter
 import httpx
+from .circuit import BreakerRegistry
 from .db import connect
+from .errors import ServiceUnavailable
 from .sprint456_models import SourceStatus
 
 PAGE_SIZE = 500
 MAX_PAGES = 200  # Guards against a malformed upstream that never returns a short page.
-TIMEOUT = 5.0
+TIMEOUT = float(os.getenv('REPORT_SOURCE_TIMEOUT', '5'))
+
+BREAKERS = BreakerRegistry()
+
+
+class SourceFailure(Exception):
+    """The source service is unhealthy: unreachable, timed out or answering 5xx."""
+
+
+class SourceRejected(Exception):
+    """The source answered, but not with usable data (4xx or a malformed body)."""
 
 # Defaults match the documented local ports and route prefixes of each owning service.
 SOURCES = {
@@ -53,37 +71,74 @@ def http_client():
     return httpx.Client(timeout=TIMEOUT)
 
 
+def fallback_enabled():
+    return os.getenv('REPORT_DATABASE_FALLBACK', 'true').lower() not in ('0', 'false', 'no')
+
+
 def from_database(name):
     with connect() as db:
         return [dict(row) for row in db.execute(FALLBACKS[name])]
 
 
-def collect(name, authorization):
-    """Return ``(records, SourceStatus)`` for one source."""
-    url = base_url(name)
-    headers = {'Authorization': authorization} if authorization else {}
+def fetch_pages(client, url, headers):
     records = []
+    for page in range(MAX_PAGES):
+        try:
+            response = client.get(url, params={'limit': PAGE_SIZE, 'offset': page * PAGE_SIZE}, headers=headers)
+        except httpx.HTTPError as error:
+            raise SourceFailure(f'{type(error).__name__}: {error}'.strip(': ')) from error
+        if response.status_code >= 500:
+            raise SourceFailure(f'HTTP {response.status_code}')
+        if response.status_code != 200:
+            raise SourceRejected(f'HTTP {response.status_code}')
+        try:
+            batch = response.json()
+        except ValueError as error:
+            raise SourceRejected('Response was not JSON') from error
+        if not isinstance(batch, list):
+            raise SourceRejected('Expected a JSON array')
+        records.extend(batch)
+        if len(batch) < PAGE_SIZE:
+            return records
+    raise SourceRejected('Pagination did not terminate')
+
+
+def degrade(name, url, reason, breaker):
+    """Serve one source from the shared database, or fail the report with 503."""
+    retry_after = max(1, round(breaker.retry_after()) or 1)
+    if not fallback_enabled():
+        raise ServiceUnavailable(f'The {name} source is unavailable ({reason}) and the database fallback is disabled',
+                                 retry_after=retry_after, dependency=name)
+    try:
+        records = from_database(name)
+    except sqlite3.OperationalError as error:
+        raise ServiceUnavailable(f'The {name} source is unavailable ({reason}) and the database fallback failed',
+                                 retry_after=retry_after, dependency=name) from error
+    return records, SourceStatus(name=name, origin='database', circuit=breaker.state,
+                                 detail=f'{url} unavailable ({reason}); read from the shared database')
+
+
+def collect(name, authorization):
+    """Return ``(records, SourceStatus)`` for one source, honouring its circuit breaker."""
+    url = base_url(name)
+    breaker = BREAKERS[name]
+    if not breaker.allow_request():
+        return degrade(name, url, f'circuit {breaker.state}, next trial in {breaker.retry_after():.0f}s', breaker)
+    headers = {'Authorization': authorization} if authorization else {}
     client = http_client()
     try:
-        for page in range(MAX_PAGES):
-            response = client.get(url, params={'limit': PAGE_SIZE, 'offset': page * PAGE_SIZE}, headers=headers)
-            if response.status_code != 200:
-                raise RuntimeError(f'HTTP {response.status_code}')
-            batch = response.json()
-            if not isinstance(batch, list):
-                raise RuntimeError('Expected a JSON array')
-            records.extend(batch)
-            if len(batch) < PAGE_SIZE:
-                break
-        else:
-            raise RuntimeError('Pagination did not terminate')
-    except (httpx.HTTPError, RuntimeError, ValueError) as error:
-        reason = f'{type(error).__name__}: {error}'.strip(': ')
-        return from_database(name), SourceStatus(name=name, origin='database',
-                                                 detail=f'{url} unavailable ({reason}); read from the shared database')
+        records = fetch_pages(client, url, headers)
+    except SourceFailure as error:
+        breaker.record_failure(str(error))
+        return degrade(name, url, str(error), breaker)
+    except SourceRejected as error:
+        # The service is up (it answered), so this must not trip the breaker.
+        breaker.record_success()
+        return degrade(name, url, str(error), breaker)
     finally:
         client.close()
-    return records, SourceStatus(name=name, origin='api', detail=url)
+    breaker.record_success()
+    return records, SourceStatus(name=name, origin='api', circuit=breaker.state, detail=url)
 
 
 class Collection:

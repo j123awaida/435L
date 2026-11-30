@@ -38,7 +38,8 @@ def encoded_password():
 
 @pytest.fixture
 def clients(tmp_path, monkeypatch, encoded_password):
-    # Sprint II rate limits are per process: start every test with fresh budgets.
+    # Sprint II state is per process: start every test with closed circuits and fresh budgets.
+    reporting.BREAKERS.reset()
     ratelimit.reset_all()
     monkeypatch.setattr(db, 'DB_PATH', str(tmp_path / 'services.sqlite3'))
     db.initialize()
