@@ -122,8 +122,8 @@ def test_threat_creation_canonicalizes_and_stores(clients):
 def test_leading_zero_ipv4_is_rejected(clients):
     """Leading-zero octets are ambiguous (octal) and a known filter-bypass vector."""
     t, *_ = clients
-    assert t.post(P + '/threats', json=threat(threat_value='192.000.002.001'), headers=headers()).status_code == 422
-    assert t.post(P + '/threats', json=threat(threat_value='010.0.0.1'), headers=headers()).status_code == 422
+    assert t.post(P + '/threats', json=threat(threat_value='192.000.002.001'), headers=headers()).status_code == 400
+    assert t.post(P + '/threats', json=threat(threat_value='010.0.0.1'), headers=headers()).status_code == 400
 
 
 def test_duplicate_threat_indicator_rejected(clients):
@@ -150,17 +150,17 @@ def test_duplicate_threat_indicator_rejected(clients):
 def test_threat_value_validation_rejects_bad_formats(clients, threat_type, value):
     t, *_ = clients
     response = t.post(P + '/threats', json=threat(threat_type=threat_type, threat_value=value), headers=headers())
-    assert response.status_code == 422, f'{threat_type} {value!r} should be rejected'
+    assert response.status_code == 400, f'{threat_type} {value!r} should be rejected'
     assert response.json()['status'] == 'error' and response.json()['errors']
 
 
 def test_threat_rejects_bad_enums_blanks_and_unknown_keys(clients):
     t, *_ = clients
-    assert t.post(P + '/threats', json=threat(severity='Catastrophic'), headers=headers()).status_code == 422
-    assert t.post(P + '/threats', json=threat(threat_type='Rumour'), headers=headers()).status_code == 422
-    assert t.post(P + '/threats', json=threat(description='   '), headers=headers()).status_code == 422
-    assert t.post(P + '/threats', json=threat(extra='x'), headers=headers()).status_code == 422
-    assert t.post(P + '/threats', json={}, headers=headers()).status_code == 422
+    assert t.post(P + '/threats', json=threat(severity='Catastrophic'), headers=headers()).status_code == 400
+    assert t.post(P + '/threats', json=threat(threat_type='Rumour'), headers=headers()).status_code == 400
+    assert t.post(P + '/threats', json=threat(description='   '), headers=headers()).status_code == 400
+    assert t.post(P + '/threats', json=threat(extra='x'), headers=headers()).status_code == 400
+    assert t.post(P + '/threats', json={}, headers=headers()).status_code == 400
 
 
 def test_threat_role_permissions(clients):
@@ -225,10 +225,10 @@ def test_threat_update_and_immutable_identity(clients):
     assert updated.json()['severity'] == 'Critical' and updated.json()['source'] == 'Analyst review'
     assert updated.json()['threat_value'] == record['threat_value']
     # Type and value cannot be edited, so the uniqueness constraint cannot be bypassed.
-    assert t.put(f'{P}/threats/{record["id"]}', json={'threat_value': '203.0.113.9'}, headers=headers()).status_code == 422
-    assert t.put(f'{P}/threats/{record["id"]}', json={'threat_type': 'Domain'}, headers=headers()).status_code == 422
-    assert t.put(f'{P}/threats/{record["id"]}', json={}, headers=headers()).status_code == 422
-    assert t.put(f'{P}/threats/{record["id"]}', json={'severity': None}, headers=headers()).status_code == 422
+    assert t.put(f'{P}/threats/{record["id"]}', json={'threat_value': '203.0.113.9'}, headers=headers()).status_code == 400
+    assert t.put(f'{P}/threats/{record["id"]}', json={'threat_type': 'Domain'}, headers=headers()).status_code == 400
+    assert t.put(f'{P}/threats/{record["id"]}', json={}, headers=headers()).status_code == 400
+    assert t.put(f'{P}/threats/{record["id"]}', json={'severity': None}, headers=headers()).status_code == 400
     assert t.put(f'{P}/threats/999', json={'severity': 'Low'}, headers=headers()).status_code == 404
 
 
@@ -249,8 +249,8 @@ def test_threat_pagination(clients):
         make_threat(t, threat_value=f'203.0.113.{n}')
     assert len(t.get(P + '/threats', params={'limit': 2}, headers=headers()).json()) == 2
     assert len(t.get(P + '/threats', params={'limit': 2, 'offset': 4}, headers=headers()).json()) == 1
-    assert t.get(P + '/threats', params={'limit': 0}, headers=headers()).status_code == 422
-    assert t.get(P + '/threats', params={'offset': -1}, headers=headers()).status_code == 422
+    assert t.get(P + '/threats', params={'limit': 0}, headers=headers()).status_code == 400
+    assert t.get(P + '/threats', params={'offset': -1}, headers=headers()).status_code == 400
 
 
 # --------------------------------------------------------------------------- Service 5
@@ -296,11 +296,11 @@ def test_log_ingestion_without_key_allows_distinct_repeats(clients):
 
 def test_log_validation(clients):
     _, l, *_ = clients
-    assert l.post(P + '/logs', json=log(severity='Fatal'), headers=headers()).status_code == 422
-    assert l.post(P + '/logs', json=log(action=''), headers=headers()).status_code == 422
-    assert l.post(P + '/logs', json=log(extra='x'), headers=headers()).status_code == 422
-    assert l.post(P + '/logs', json={}, headers=headers()).status_code == 422
-    assert l.post(P + '/logs', json=log(user_id=999), headers=headers()).status_code == 422
+    assert l.post(P + '/logs', json=log(severity='Fatal'), headers=headers()).status_code == 400
+    assert l.post(P + '/logs', json=log(action=''), headers=headers()).status_code == 400
+    assert l.post(P + '/logs', json=log(extra='x'), headers=headers()).status_code == 400
+    assert l.post(P + '/logs', json={}, headers=headers()).status_code == 400
+    assert l.post(P + '/logs', json=log(user_id=999), headers=headers()).status_code == 400
     # A system event with no responsible user is permitted, matching failed-login records.
     assert l.post(P + '/logs', json=log(user_id=None), headers=headers()).status_code == 201
 
@@ -368,7 +368,7 @@ def test_log_search_filters(clients):
     assert len(search(date_from=today)) >= 3 and len(search(date_to=today)) >= 3
     assert search(date_from='2099-01-01') == []
     assert search(date_to='2000-01-01') == []
-    assert l.get(P + '/logs/search', params={'date_from': 'yesterday'}, headers=headers()).status_code == 422
+    assert l.get(P + '/logs/search', params={'date_from': 'yesterday'}, headers=headers()).status_code == 400
 
 
 def test_logs_by_user(clients):

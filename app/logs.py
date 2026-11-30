@@ -11,10 +11,11 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, R
 from .auth import allowed, now
 from .common import create_app
 from .db import connect
+from .errors import install_error_handlers
 from .models import Message
 from .sprint456_models import PREFIX, LogCreate, LogRecord, LogSeverity
 
-app = create_app('Service 5: Security Audit Logging', PREFIX)
+app = install_error_handlers(create_app('Service 5: Security Audit Logging', PREFIX), PREFIX)
 r = APIRouter(prefix=PREFIX + '/logs', tags=['Security Audit Logging'])
 
 # Service 5 authorization table. Employees have no access to audit logs.
@@ -62,7 +63,7 @@ def create(body: LogCreate, request: Request, response: Response,
                 response.status_code = 200
                 return fetch(db, receipt['log_id'])
         if payload['user_id'] is not None and db.execute('SELECT 1 FROM users WHERE id=?', (payload['user_id'],)).fetchone() is None:
-            raise HTTPException(422, 'Referenced user does not exist')
+            raise HTTPException(400, 'Referenced user does not exist')
         fields = payload | {'created_at': now()}
         cursor = db.execute(f'INSERT INTO audit_logs({",".join(fields)}) VALUES({",".join("?" for _ in fields)})', tuple(fields.values()))
         if idempotency_key:

@@ -3,10 +3,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from .auth import allowed, now
 from .common import create_app, get_record
 from .db import connect
+from .errors import install_error_handlers
 from .models import Message, Severity
 from .sprint456_models import PREFIX, ThreatCreate, ThreatRecord, ThreatType, ThreatUpdate, validate_threat_value
 
-app = create_app('Service 4: Threat Intelligence', PREFIX)
+app = install_error_handlers(create_app('Service 4: Threat Intelligence', PREFIX), PREFIX)
 r = APIRouter(prefix=PREFIX + '/threats', tags=['Threat Intelligence'])
 
 # Service 4 authorization table: employees have no access to threat intelligence.

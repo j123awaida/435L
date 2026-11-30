@@ -7,11 +7,12 @@ from collections import Counter
 from fastapi import APIRouter, Depends, Header
 from .auth import allowed
 from .common import create_app
+from .errors import install_error_handlers
 from .reporting import Collection, tally
 from .sprint456_models import (PREFIX, ActivityReport, AssetReport, IncidentReport, SummaryReport,
                                ThreatReport, VulnerabilityReport)
 
-app = create_app('Service 6: Security Reports', PREFIX)
+app = install_error_handlers(create_app('Service 6: Security Reports', PREFIX), PREFIX)
 r = APIRouter(prefix=PREFIX + '/reports', tags=['Security Reports'])
 
 # Service 6 authorization table: administrators and auditors only.
