@@ -2,7 +2,8 @@
 # Each shot really runs its command in a new console window and captures the window afterwards.
 #   .\scripts\sprint2\capture_all.ps1                 all groups
 #   .\scripts\sprint2\capture_all.ps1 -Only docker    one group: build, test, docker, profile, http, enhance, git
-param([string[]]$Only = @('build', 'test', 'docker', 'profile', 'http', 'enhance', 'git'))
+#   .\scripts\sprint2\capture_all.ps1 -Resume          skip screenshots that already exist
+param([string[]]$Only = @('build', 'test', 'docker', 'profile', 'http', 'enhance', 'git'), [switch]$Resume)
 $ErrorActionPreference = 'Continue'
 Set-Location (Resolve-Path (Join-Path $PSScriptRoot '..\..'))
 $py = '..\..\.venv\Scripts\python.exe'
@@ -13,6 +14,7 @@ $services = @(
     @{ id = 's6'; dir = 'services\security_reports'; profile = 'reports'; container = 'security-reports' }
 )
 function Shot($name, $command, $dir = '.', $lines = 46, $cols = 160) {
+    if ($Resume -and (Test-Path "evidence\sprint2\screenshots\$name.png")) { Write-Host "[skip] $name"; return }
     Write-Host "[capture] $name" -ForegroundColor Cyan
     & .\scripts\sprint2\shoot.ps1 -Name $name -Command $command -WorkDir $dir -Lines $lines -Cols $cols
 }
