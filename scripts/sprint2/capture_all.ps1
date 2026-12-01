@@ -43,7 +43,7 @@ if ($Only -contains 'docker') {
     Shot 'dk-01-compose-build' 'docker compose build --progress plain threat-intelligence 2>&1 | Select-Object -Last 40' '.' 44
     foreach ($s in $services) { Shot "$($s.id)-08-make-docker-build" 'make docker-build 2>&1 | Select-Object -Last 22' $s.dir 26 }
     Shot 'dk-02-images' 'docker images --filter "reference=mohammad/*" --format "table {{.Repository}}\t{{.Tag}}\t{{.ID}}\t{{.Size}}\t{{.CreatedSince}}"' '.' 12 130
-    Shot 'dk-03-up-and-ps' 'docker compose --profile team up -d 2>&1; docker compose ps --format "table {{.Service}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"' '.' 26 175
+    Shot 'dk-03-up-and-ps' 'cmd /c "docker compose --profile team up -d 2>&1"; docker compose ps --format "table {{.Service}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"' '.' 26 175
     Shot 'dk-04-network' ('docker network ls --filter name=mohammad; docker network inspect mohammad-security-net --format "{{range .Containers}}{{.Name}}  {{.IPv4Address}}{{println}}{{end}}"; ' +
         'docker compose exec security-reports python -c "import urllib.request as u; print(u.urlopen(''http://threat-intelligence:8004/Mohammad-Nasrallah/health'').read().decode())"') '.' 20 140
     Shot 'dk-05-volume' ('docker volume inspect mohammad-security-data; docker compose exec threat-intelligence ls -la /srv/data') '.' 28 130
@@ -52,11 +52,13 @@ if ($Only -contains 'docker') {
     Shot 'dk-07-environment' ('docker compose exec security-reports printenv | Select-String "API_URL|CIRCUIT|RATE_LIMIT|DATABASE|FALLBACK|TIMEOUT|FAULT"; ' +
         'docker image inspect mohammad/security-reports:2.0.0 --format "Image Env: {{json .Config.Env}}"') '.' 24 170
     Shot 'dk-08-logs' 'docker compose logs --tail 6 threat-intelligence audit-logging security-reports' '.' 24 175
-    Shot 'dk-09-stop-restart' ('docker compose stop audit-logging 2>&1; docker compose ps audit-logging -a --format "table {{.Service}}\t{{.Status}}"; ' +
-        'docker compose start audit-logging 2>&1; Start-Sleep 12; docker compose ps audit-logging --format "table {{.Service}}\t{{.Status}}\t{{.Ports}}"; ' +
-        'docker compose restart threat-intelligence 2>&1; Start-Sleep 12; docker compose ps threat-intelligence --format "table {{.Service}}\t{{.Status}}"') '.' 22 140
-    Shot 'dk-10-persistence' ('$count = { docker compose exec threat-intelligence python -c "import sqlite3; print(''threat rows:'', sqlite3.connect(''/srv/data/security.sqlite3'').execute(''SELECT COUNT(*) FROM threats'').fetchone()[0])" }; ' +
-        '& $count; docker compose rm -sf threat-intelligence 2>&1; docker compose up -d threat-intelligence 2>&1; Start-Sleep 12; & $count') '.' 18 140
+    # docker compose writes progress to stderr; cmd /c keeps PowerShell 5.1 from wrapping it as errors.
+    Shot 'dk-09-stop-restart' ('cmd /c "docker compose stop audit-logging 2>&1"; docker compose ps audit-logging -a --format "table {{.Service}}\t{{.Status}}"; ' +
+        'cmd /c "docker compose start audit-logging 2>&1"; Start-Sleep 12; docker compose ps audit-logging --format "table {{.Service}}\t{{.Status}}\t{{.Ports}}"; ' +
+        'cmd /c "docker compose restart threat-intelligence 2>&1"; Start-Sleep 12; docker compose ps threat-intelligence --format "table {{.Service}}\t{{.Status}}"') '.' 26 140
+    Shot 'dk-10-persistence' ('$count = { docker compose exec threat-intelligence python -c "import sqlite3; print(''threat rows on the volume:'', sqlite3.connect(''/srv/data/security.sqlite3'').execute(''SELECT COUNT(*) FROM threats'').fetchone()[0])" }; ' +
+        '& $count; cmd /c "docker compose rm -sf threat-intelligence 2>&1"; cmd /c "docker compose up -d threat-intelligence 2>&1"; Start-Sleep 12; ' +
+        'docker compose ps threat-intelligence --format "table {{.Name}}\t{{.Status}}\t{{.CreatedAt}}"; & $count') '.' 22 150
     Shot 'dk-11-compose-config' 'Get-Content docker-compose.yml | Select-Object -Skip 13 -First 44' '.' 46 120
 }
 if ($Only -contains 'profile') {

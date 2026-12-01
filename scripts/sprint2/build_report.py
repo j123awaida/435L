@@ -193,14 +193,12 @@ class Report:
         instruction.set(qn('xml:space'), 'preserve')
         instruction.text = 'TOC \\o "1-3" \\h \\z \\u'
         separate.set(qn('w:fldCharType'), 'separate')
-        text.text = 'Right-click and choose Update Field to build the table of contents.'
+        text.text = 'Table of contents: run scripts/sprint2/refresh_report.ps1, or right-click here and choose Update Field.'
         end.set(qn('w:fldCharType'), 'end')
         for element in (begin, instruction, separate, text, end):
             run._r.append(element)
-        settings = self.doc.settings.element
-        update = OxmlElement('w:updateFields')
-        update.set(qn('w:val'), 'true')
-        settings.append(update)
+        # The field is filled in by scripts/sprint2/refresh_report.ps1 (Word automation). An
+        # updateFields flag is deliberately not set: it makes Word open with a modal prompt.
 
     def page_break(self):
         self.doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
@@ -233,7 +231,11 @@ def title_page(r):
         run.font.size = Pt(size)
         run.bold = bold
     r.page_break()
-    r.heading('Table of Contents', 1)
+    contents = r.doc.add_paragraph()
+    run = contents.add_run('Table of Contents')
+    run.bold = True
+    run.font.size = Pt(16)
+    run.font.color.rgb = RGBColor(0x1F, 0x3A, 0x5F)
     r.toc()
     r.page_break()
 
