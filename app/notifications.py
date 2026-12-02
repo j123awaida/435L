@@ -4,11 +4,12 @@ from fastapi import APIRouter, Depends, Request, Query, Header, HTTPException
 from .integration import payload_digest
 from .common import create_app, PREFIX, get_record
 from .db import connect
+from .errors import install_error_handlers
 from .auth import allowed, deny, now
 from .models import NotificationCreate, Severity, NType
 from typing import Literal
 
-app = create_app('Service 8: Notification and Alert Management')
+app = install_error_handlers(create_app('Service 8: Notification and Alert Management'), PREFIX)
 r = APIRouter(prefix=PREFIX+'/notifications', tags=['Notifications'])
 read = allowed('admin','analyst','employee','auditor')
 

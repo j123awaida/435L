@@ -2,10 +2,11 @@ from .models import PlaybookRecord, PlaybookDetail, ActionRecord, Message
 from fastapi import APIRouter, Depends, HTTPException
 from .common import create_app, PREFIX, get_record, assignee
 from .db import connect
+from .errors import install_error_handlers
 from .auth import allowed, now
 from .models import PlaybookCreate, ActionCreate, ActionUpdate
 
-app=create_app('Service 9: Security Playbook and Response Automation')
+app=install_error_handlers(create_app('Service 9: Security Playbook and Response Automation'), PREFIX)
 r=APIRouter(prefix=PREFIX, tags=['Playbooks and actions'])
 read=allowed('admin','analyst','auditor')
 write=allowed('admin','analyst')
@@ -57,7 +58,7 @@ def update_action(id:int,body:ActionUpdate,user=Depends(write)):
             assignee(db,assigned)
         if body.status!='Pending':
             if assigned is None:
-                raise HTTPException(422,'Assign an active analyst or administrator before starting')
+                raise HTTPException(400,'Assign an active analyst or administrator before starting')
             earlier=db.execute("SELECT id FROM actions WHERE playbook_id=? AND step_number<? AND status!='Completed'",(old['playbook_id'],old['step_number'])).fetchone()
             if earlier:
                 raise HTTPException(409,'Complete earlier response steps first')

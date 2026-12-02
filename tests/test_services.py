@@ -31,7 +31,7 @@ def test_vulnerability_lifecycle_and_validation(clients):
     assert v.post(path,json=body).status_code==401
     assert v.post(path,json=body,headers=headers('analyst')).status_code==403
     for change in ({'cvss_score':11},{'severity':'Invalid'},{'cve_identifier':'bad'},{'title':'  '},{'extra':True}):
-        assert v.post(path,json=body|change,headers=headers()).status_code==422
+        assert v.post(path,json=body|change,headers=headers()).status_code==400
     assert v.post(path,json=body|{'asset_id':999},headers=headers()).status_code==404
     created=v.post(path,json=body,headers=headers())
     assert created.status_code==201
@@ -43,8 +43,8 @@ def test_vulnerability_lifecycle_and_validation(clients):
         result=v.put(f'{path}/{id}',json={'status':status},headers=headers('analyst'))
         assert result.status_code==200
     assert result.json()['resolution_date']
-    assert v.put(f'{path}/{id}',json={},headers=headers()).status_code==422
-    assert v.put(f'{path}/{id}',json={'severity':None},headers=headers()).status_code==422
+    assert v.put(f'{path}/{id}',json={},headers=headers()).status_code==400
+    assert v.put(f'{path}/{id}',json={'severity':None},headers=headers()).status_code==400
     assert v.delete(f'{path}/{id}',headers=headers('auditor')).status_code==403
     assert v.delete(f'{path}/{id}',headers=headers()).status_code==200
     assert v.get(f'{path}/{id}',headers=headers()).status_code==404

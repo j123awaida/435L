@@ -4598,7 +4598,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+                      "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
                       "pm.test(\"Consistent error envelope\", function () { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
                     ]
                   }
@@ -4637,7 +4637,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+                      "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
                       "pm.test(\"Consistent error envelope\", function () { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
                     ]
                   }

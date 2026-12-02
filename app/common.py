@@ -51,7 +51,7 @@ def get_record(db, table, id):
 def assignee(db, user_id):
     user = get_record(db, 'users', user_id)
     if user['role'] not in ('admin','analyst') or user['account_status'] != 'Active':
-        raise HTTPException(422, 'Assigned user must be an active administrator or analyst')
+        raise HTTPException(400, 'Assigned user must be an active administrator or analyst')
 
 app = create_app('Identity integration adapter (Service 1 boundary)')
 

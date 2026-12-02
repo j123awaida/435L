@@ -2,11 +2,12 @@ from .models import VulnerabilityRecord, Message
 from fastapi import APIRouter, Depends, HTTPException, Query
 from .common import create_app, PREFIX, get_record
 from .db import connect
+from .errors import install_error_handlers
 from .integration import enqueue_vulnerability_alert
 from .auth import allowed, now
 from .models import VulnerabilityCreate, VulnerabilityUpdate, Severity, VStatus
 
-app = create_app('Service 7: Vulnerability Management')
+app = install_error_handlers(create_app('Service 7: Vulnerability Management'), PREFIX)
 r = APIRouter(prefix=PREFIX + '/vulnerabilities', tags=['Vulnerabilities'])
 read = allowed('admin','analyst','auditor')
 
