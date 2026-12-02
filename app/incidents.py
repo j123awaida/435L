@@ -5,10 +5,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from .auth import allowed, deny, now
 from .common import create_app, get_record
 from .db import connect
+from .errors import install_error_handlers
 from .sprint123_models import (PREFIX, Assignment, IncidentCreate, IncidentDetail,
                                IncidentRecord, NoteCreate, NoteRecord, StatusChange)
 
-app = create_app('Service 3: Incident Management — Hassan Nasrallah', PREFIX)
+app = install_error_handlers(create_app('Service 3: Incident Management — Hassan Nasrallah', PREFIX), PREFIX)
 r = APIRouter(prefix=PREFIX + '/incidents', tags=['Incidents'])
 read = allowed('admin', 'analyst', 'employee', 'auditor')
 
@@ -31,7 +32,7 @@ def create(body: IncidentCreate, request: Request, user=Depends(allowed('admin',
     with connect() as db:
         reporter = get_record(db, 'users', body.reporter_id)
         if reporter['account_status'] != 'Active':
-            raise HTTPException(422, 'Reporter must have an active account')
+            raise HTTPException(400, 'Reporter must have an active account')
         get_record(db, 'assets', body.asset_id)
         fields = body.model_dump() | {'created_at': now()}
         cursor = db.execute('INSERT INTO incidents(' + ','.join(fields) + ') VALUES(' + ','.join('?' for _ in fields) + ')', tuple(fields.values()))
@@ -61,7 +62,7 @@ def assign(id: int, body: Assignment, user=Depends(allowed('admin'))):
         old = get_record(db, 'incidents', id)
         analyst = get_record(db, 'users', body.analyst_id)
         if analyst['role'] != 'analyst' or analyst['account_status'] != 'Active':
-            raise HTTPException(422, 'Assigned user must be an active security analyst')
+            raise HTTPException(400, 'Assigned user must be an active security analyst')
         if old['status'] == 'Closed':
             raise HTTPException(409, 'Closed incidents cannot be reassigned')
         if old['assigned_analyst_id'] != body.analyst_id:

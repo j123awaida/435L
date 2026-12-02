@@ -4,11 +4,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from .auth import allowed, deny, now
 from .common import create_app, get_record
 from .db import connect
+from .errors import install_error_handlers
 from .models import Message, Severity
 from .sprint123_models import (PREFIX, AssetCreate, AssetDetail, AssetRecord, AssetType,
                                AssetUpdate, HistoryRecord)
 
-app = create_app('Service 2: Asset Management — Hassan Nasrallah', PREFIX)
+app = install_error_handlers(create_app('Service 2: Asset Management — Hassan Nasrallah', PREFIX), PREFIX)
 r = APIRouter(prefix=PREFIX + '/assets', tags=['Assets'])
 ASSET_SELECT = '''SELECT a.id,a.name,a.owner_id,p.asset_type,p.ip_address,p.operating_system,
  p.department,p.location,p.criticality,p.status,p.created_at FROM assets a
@@ -27,7 +28,7 @@ def history(db, record, actor_id, action):
 def check_owner(db, owner_id):
     owner = get_record(db, 'users', owner_id)
     if owner['account_status'] != 'Active':
-        raise HTTPException(422, 'Asset owner must have an active account')
+        raise HTTPException(400, 'Asset owner must have an active account')
 
 @r.post('', status_code=201, response_model=AssetRecord, summary='Add organizational asset', description='Administrator only. Validates owner, IP address, type, criticality and status; records an immutable initial snapshot.')
 def create(body: AssetCreate, user=Depends(allowed('admin'))):
@@ -63,7 +64,7 @@ def search(name: str | None = Query(None, min_length=1, max_length=2000), asset_
         try:
             ip_address = str(parse_ip(ip_address))
         except ValueError:
-            raise HTTPException(422, 'Invalid IP address') from None
+            raise HTTPException(400, 'Invalid IP address') from None
     for column, value in {'asset_type': asset_type, 'ip_address': ip_address, 'department': department, 'criticality': criticality}.items():
         if value is not None:
             clauses.append('p.' + column + '=?')
@@ -104,7 +105,7 @@ def update(id: int, body: AssetUpdate, user=Depends(allowed('admin'))):
             try:
                 completed = AssetCreate(**candidate)
             except ValueError:
-                raise HTTPException(422, 'Legacy assets require asset_type, ip_address, department, location, criticality on first update') from None
+                raise HTTPException(400, 'Legacy assets require asset_type, ip_address, department, location, criticality on first update') from None
             profile = completed.model_dump(exclude={'name', 'owner_id'}) | {'asset_id': id, 'created_at': now()}
             db.execute('INSERT INTO asset_profiles(' + ','.join(profile) + ') VALUES(' + ','.join('?' for _ in profile) + ')', tuple(profile.values()))
         history(db, old, user['id'], 'Before update')

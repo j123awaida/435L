@@ -78,7 +78,7 @@ def test_registration_login_hash_email_and_duplicates(clients):
 @pytest.mark.parametrize('change', [{'email':'bad'}, {'full_name':' '}, {'password':'short'}, {'password':'abcdefghijkl'}, {'username':'bad/user'}, {'username':'session'}, {'extra':True}, {'role':'root'}])
 def test_registration_validation(clients, change):
     u, *_ = clients
-    assert u.post(P + '/users/register', json=registration(**change)).status_code == 422
+    assert u.post(P + '/users/register', json=registration(**change)).status_code == 400
 
 def test_registration_privilege_and_user_ownership(clients):
     u, *_ = clients
@@ -91,8 +91,8 @@ def test_registration_privilege_and_user_ownership(clients):
     assert u.get(P + '/users/admin', headers=headers('employee')).status_code == 403
     assert u.put(P + '/users/1', json={'full_name':'Changed'}, headers=headers('employee')).status_code == 403
     assert u.put(P + '/users/3', json={'email':'updated@example.test','department':'HR'}, headers=headers('employee')).status_code == 200
-    assert u.put(P + '/users/3', json={'role':'admin'}, headers=headers('employee')).status_code == 422
-    assert u.put(P + '/users/3', json={}, headers=headers()).status_code == 422
+    assert u.put(P + '/users/3', json={'role':'admin'}, headers=headers('employee')).status_code == 400
+    assert u.put(P + '/users/3', json={}, headers=headers()).status_code == 400
     assert u.get(P + '/users/missing', headers=headers()).status_code == 404
     assert u.get(P + '/users/3/roles', headers=headers('auditor')).json()['role'] == 'employee'
 
@@ -126,7 +126,7 @@ def test_assets_search_history_relationships_and_delete(clients):
     id = response.json()['id']
     assert a.get(P + '/assets/search?name=server&department=IT&criticality=High&asset_type=Server&ip_address=192.0.2.10', headers=headers('analyst')).json()[0]['id'] == id
     assert a.get(P + '/assets/search?name=%27%20OR%201=1--', headers=headers()).json() == []
-    assert a.get(P + '/assets/search?ip_address=bad', headers=headers()).status_code == 422
+    assert a.get(P + '/assets/search?ip_address=bad', headers=headers()).status_code == 400
     assert a.get(P + f'/assets/{id}', headers=headers('analyst')).status_code == 403
     assert a.get(P + f'/assets/{id}', headers=headers('auditor')).json()['incident_ids'] == []
     assert a.put(P + f'/assets/{id}', json={'status':'Under Maintenance','criticality':'Critical'}, headers=headers()).status_code == 200
@@ -145,7 +145,7 @@ def test_assets_search_history_relationships_and_delete(clients):
 @pytest.mark.parametrize('change', [{'ip_address':'300.1.1.1'}, {'criticality':'Extreme'}, {'asset_type':'Unknown'}, {'status':'Broken'}, {'name':' '}, {'owner_id':True}, {'owner_id':999}])
 def test_asset_validation(clients, change):
     _, a, *_ = clients
-    assert a.post(P + '/assets', json=asset(**change), headers=headers()).status_code == (404 if change == {'owner_id':999} else 422)
+    assert a.post(P + '/assets', json=asset(**change), headers=headers()).status_code == (404 if change == {'owner_id':999} else 400)
 
 def test_incident_lifecycle_ownership_assignment_and_notifications(clients):
     u, a, i, n, v = clients
@@ -156,7 +156,7 @@ def test_incident_lifecycle_ownership_assignment_and_notifications(clients):
     assert i.get(path, headers=headers('analyst')).status_code == 403
     assert i.get(P + '/incidents', headers=headers('analyst')).json() == []
     assert len(i.get(P + '/incidents', headers=headers('employee')).json()) == 1
-    assert i.put(path + '/assign', json={'analyst_id':3}, headers=headers()).status_code == 422
+    assert i.put(path + '/assign', json={'analyst_id':3}, headers=headers()).status_code == 400
     assert i.put(path + '/assign', json={'analyst_id':2}, headers=headers('analyst')).status_code == 403
     assert i.put(path + '/assign', json={'analyst_id':2}, headers=headers()).status_code == 200
     assert i.put(path + '/assign', json={'analyst_id':2}, headers=headers()).status_code == 200
@@ -203,12 +203,12 @@ def test_incident_input_and_nonexistent_records(clients):
     incident = make_incident(clients)
     body = {'title':'Report','description':'Review','category':'Malware','severity':'High','reporter_id':3,'asset_id':incident['asset_id']}
     for changes in ({'severity':'Extreme'}, {'title':' '}, {'assigned_analyst_id':2}, {'status':'Closed'}):
-        assert i.post(P + '/incidents', json=body | changes, headers=headers('employee')).status_code == 422
+        assert i.post(P + '/incidents', json=body | changes, headers=headers('employee')).status_code == 400
     assert i.post(P + '/incidents', json=body | {'reporter_id':6}, headers=headers('employee')).status_code == 403
     assert i.post(P + '/incidents', json=body | {'asset_id':999}, headers=headers('employee')).status_code == 404
     assert i.get(P + '/incidents/999', headers=headers()).status_code == 404
     assert a.get(P + '/assets/999', headers=headers()).status_code == 404
-    assert i.post(P + f'/incidents/{incident["id"]}/notes', json={'content':' '}, headers=headers()).status_code == 422
+    assert i.post(P + f'/incidents/{incident["id"]}/notes', json={'content':' '}, headers=headers()).status_code == 400
 
 @pytest.mark.parametrize('role', ['admin','analyst','employee','auditor'])
 def test_role_matrix_and_denials_are_audited(clients, role):
@@ -239,7 +239,7 @@ def test_legacy_database_remains_compatible_and_initialization_idempotent(client
         conn.execute("INSERT INTO assets VALUES(20,'Legacy reference server',1)")
     db.initialize()
     assert a.get(P + '/assets/20', headers=headers()).json()['asset_type'] is None
-    assert a.put(P + '/assets/20', json={'name':'New name'}, headers=headers()).status_code == 422
+    assert a.put(P + '/assets/20', json={'name':'New name'}, headers=headers()).status_code == 400
     assert a.put(P + '/assets/20', json=asset(), headers=headers()).status_code == 200
     assert a.get(P + '/assets/20', headers=headers()).json()['criticality'] == 'High'
 

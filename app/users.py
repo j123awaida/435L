@@ -8,11 +8,12 @@ from fastapi.security import HTTPAuthorizationCredentials
 from .auth import allowed, audit, bearer, deny, hash_password, identity, now, verify_password
 from .common import create_app
 from .db import connect
+from .errors import install_error_handlers
 from .models import Message
 from .sprint123_models import (PREFIX, AccountChange, Register, RoleChange, TokenRecord,
                                UserLogin, UserRecord, UserUpdate)
 
-app = create_app('Service 1: Users and Identity Management — Hassan Nasrallah', PREFIX)
+app = install_error_handlers(create_app('Service 1: Users and Identity Management — Hassan Nasrallah', PREFIX), PREFIX)
 r = APIRouter(prefix=PREFIX + '/users', tags=['Users and Identity'])
 USER_SELECT = '''SELECT u.id,u.full_name,u.username,u.role,u.account_status,
  p.email,p.department,p.created_at,p.last_login_at FROM users u
@@ -145,7 +146,7 @@ def update(id: int, body: UserUpdate, request: Request, user=Depends(allowed('ad
         if fields:
             if not db.execute('SELECT 1 FROM user_profiles WHERE user_id=?', (id,)).fetchone():
                 if 'email' not in fields or 'department' not in fields:
-                    raise HTTPException(422, 'Legacy users need email and department on their first profile update')
+                    raise HTTPException(400, 'Legacy users need email and department on their first profile update')
                 db.execute('INSERT INTO user_profiles(user_id,email,department,created_at) VALUES(?,?,?,?)',
                            (id, fields['email'], fields['department'], now()))
             else:
