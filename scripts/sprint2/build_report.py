@@ -593,8 +593,10 @@ def http_section(r):
     shots = [('http-s4-201-200', 'Service 4 (Threat Intelligence)', '201 Created and 200 OK',
               'A valid indicator is created (201) and read back (200): the success baseline the errors are compared with.'),
              ('http-s4-400-invalid-fields', 'Service 4 (Threat Intelligence)', '400 invalid field values',
-              'An invalid IP and an unknown severity: 400 with errors[] naming each invalid field. The request reached '
-              'the service, was authenticated and authorized, but its content is wrong - the client must fix the input.'),
+              'The body has an invalid IP and an unknown severity. The response is 400 and errors[] names the severity field '
+              'with the allowed values; the indicator-format check runs only once every field has a valid type, so the IP '
+              'would be reported next (unit-tested in test_invalid_indicator_values_raise). The request was authenticated '
+              'and authorized - only its content is wrong, so the client must fix the input.'),
              ('http-s4-400-missing-fields', 'Service 4 (Threat Intelligence)', '400 missing required fields',
               'Only threat_type sent: one error entry per missing field.'),
              ('http-s4-400-malformed-json', 'Service 4 (Threat Intelligence)', '400 malformed JSON',

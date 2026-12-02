@@ -33,6 +33,7 @@ Write-Host @'
 $Command
 '@ -ForegroundColor White
 $Command
+`$host.UI.RawUI.WindowTitle = '$title'   # tools such as npm may rename the console while running
 New-Item -ItemType File -Path '$marker' -Force | Out-Null
 "@
 $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($inner))
