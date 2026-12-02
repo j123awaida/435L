@@ -810,9 +810,15 @@ def git_history(r):
            'Each Sprint II change is a separate, described commit on top of sprint1-final.')
     r.shot('git-03-sprint2-diffstat', 'Services 4-6', 'Git history', 'files changed since Sprint I',
            'Files added or modified by Sprint II relative to the Sprint I tag.')
-    for name in ('github-sprint1-history', 'github-sprint2-history'):
+    github = {'github-sprint1-history': ('GitHub history of Sprint I (tag sprint1-final)',
+                                         'github.com/j123awaida/435L/commits/sprint1-final: the Sprint I commits ending '
+                                         'with the final team merge b9b4e83, which the sprint1-final tag points to.'),
+              'github-sprint2-history': ('GitHub history of Sprint II (branch sprint2)',
+                                         'github.com/j123awaida/435L/commits/sprint2: the Sprint II commits pushed on '
+                                         'top of sprint1-final, newest first. Browser tabs and toolbars were cropped out.')}
+    for name, (operation, explanation) in github.items():
         if (SHOTS / f'{name}.png').exists():
-            r.shot(name, 'Services 4-6', 'Git history', name.replace('-', ' '), 'Commit history as shown on GitHub.')
+            r.shot(name, 'Services 4-6', 'Git history', operation, explanation)
         else:
             r.para(f'[{name}.png: GitHub history screenshot, added after the Sprint II branch is pushed.]', italic=True)
 
