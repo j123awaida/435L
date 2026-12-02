@@ -1,5 +1,6 @@
 from .models import VulnerabilityRecord, Message
-from fastapi import APIRouter, Depends, HTTPException, Query
+from typing import Literal
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from .common import create_app, PREFIX, get_record
 from .db import connect
 from .errors import install_error_handlers
@@ -8,7 +9,9 @@ from .auth import allowed, now
 from .models import VulnerabilityCreate, VulnerabilityUpdate, Severity, VStatus
 
 app = install_error_handlers(create_app('Service 7: Vulnerability Management'), PREFIX)
-r = APIRouter(prefix=PREFIX + '/vulnerabilities', tags=['Vulnerabilities'])
+# Sprint II API versioning: the Sprint I routes become version 1. The same router is mounted at the
+# original unversioned path (kept for existing clients) and at /v1; /v2 is a new read API.
+r = APIRouter(tags=['Vulnerabilities v1 (deprecated)'])
 read = allowed('admin','analyst','auditor')
 
 @r.post('', status_code=201, summary='Create vulnerability', description='Administrator creates a vulnerability against an existing asset; queues an HTTP-delivered alert for the asset owner.', response_model=VulnerabilityRecord)
@@ -62,4 +65,68 @@ def delete(id: int, user=Depends(allowed('admin'))):
         db.execute('DELETE FROM vulnerabilities WHERE id=?',(id,))
     return {'message':'Vulnerability deleted'}
 
-app.include_router(r)
+# ------------------------------------------------------------------ Sprint II: API version 2
+
+V1_PATHS = (PREFIX + '/vulnerabilities', PREFIX + '/v1/vulnerabilities')
+V2_PATH = PREFIX + '/v2/vulnerabilities'
+SUNSET = 'Wed, 30 Jun 2027 23:59:59 GMT'
+v2 = APIRouter(prefix=V2_PATH, tags=['Vulnerabilities v2'])
+SORTS = {'id': 'id', '-id': 'id DESC', 'cvss': 'cvss_score', '-cvss': 'cvss_score DESC',
+         'created': 'created_at', '-created': 'created_at DESC'}
+
+
+def v2_record(row):
+    """Version 2 representation: grouped CVSS data, clearer names, computed risk band."""
+    score = row['cvss_score']
+    band = 'critical' if score >= 9 else 'high' if score >= 7 else 'medium' if score >= 4 else 'low'
+    return {'id': row['id'], 'title': row['title'], 'description': row['description'], 'cve': row['cve_identifier'],
+            'cvss': {'score': score, 'severity': row['severity'], 'risk_band': band},
+            'asset_id': row['asset_id'], 'status': row['status'], 'discovered_by': row['discovery_source'],
+            'created_at': row['created_at'], 'resolved_at': row['resolution_date']}
+
+
+@v2.get('', summary='List vulnerabilities (v2)',
+        description='Version 2. Filters, sorting and pagination in one call, returned in an envelope with the total '
+                    'count and the next page link. Records use the v2 representation (cve, cvss.score, '
+                    'cvss.risk_band, discovered_by, resolved_at).')
+def v2_list(request: Request, severity: Severity | None = None, status: VStatus | None = None,
+            asset_id: int | None = Query(None, gt=0), cve: str | None = Query(None, pattern=r'^CVE-\d{4}-\d{4,}$'),
+            sort: Literal['id', '-id', 'cvss', '-cvss', 'created', '-created'] = '-cvss',
+            limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0), user=Depends(read)):
+    filters = {'severity': severity, 'status': status, 'asset_id': asset_id, 'cve_identifier': cve}
+    filters = {k: value for k, value in filters.items() if value is not None}
+    where = ' AND '.join(f'{k}=?' for k in filters) or '1=1'
+    with connect() as db:
+        total = db.execute(f'SELECT COUNT(*) FROM vulnerabilities WHERE {where}', tuple(filters.values())).fetchone()[0]
+        rows = db.execute(f'SELECT * FROM vulnerabilities WHERE {where} ORDER BY {SORTS[sort]}, id LIMIT ? OFFSET ?',
+                          (*filters.values(), limit, offset)).fetchall()
+    following = offset + limit
+    next_link = (str(request.url.include_query_params(offset=following)) if following < total else None)
+    return {'api_version': '2', 'data': [v2_record(row) for row in rows],
+            'pagination': {'limit': limit, 'offset': offset, 'total': total, 'next': next_link}}
+
+
+@v2.get('/{id}', summary='Retrieve vulnerability (v2)', description='Version 2 representation of one record, or 404.')
+def v2_retrieve(id: int, user=Depends(read)):
+    with connect() as db:
+        return {'api_version': '2', 'data': v2_record(get_record(db, 'vulnerabilities', id))}
+
+
+@app.middleware('http')
+async def api_version_headers(request, call_next):
+    """Every response says which version answered; version 1 also announces its deprecation."""
+    response = await call_next(request)
+    path = request.url.path
+    if path.startswith(V2_PATH):
+        response.headers['API-Version'] = '2'
+    elif path.startswith(V1_PATHS):
+        response.headers['API-Version'] = '1'
+        response.headers['Deprecation'] = 'true'
+        response.headers['Sunset'] = SUNSET
+        response.headers['Link'] = f'<{V2_PATH}>; rel="successor-version"'
+    return response
+
+
+for mount in V1_PATHS:
+    app.include_router(r, prefix=mount)
+app.include_router(v2)

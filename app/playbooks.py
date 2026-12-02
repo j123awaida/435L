@@ -1,9 +1,10 @@
 from .models import PlaybookRecord, PlaybookDetail, ActionRecord, Message
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from .common import create_app, PREFIX, get_record, assignee
 from .db import connect
 from .errors import install_error_handlers
 from .auth import allowed, now
+from . import workflow_alerts
 from .models import PlaybookCreate, ActionCreate, ActionUpdate
 
 app=install_error_handlers(create_app('Service 9: Security Playbook and Response Automation'), PREFIX)
@@ -73,5 +74,24 @@ def delete(id:int,user=Depends(allowed('admin'))):
         get_record(db,'playbooks',id)
         db.execute('DELETE FROM playbooks WHERE id=?',(id,))
     return {'message':'Playbook and actions deleted; execution history preserved'}
+
+# ------------------------------------------------------------------ Sprint II: incomplete workflow alerts
+
+@r.post('/workflow-alerts/scan', summary='Detect stalled response actions',
+        description='Sprint II. Administrator scans for actions Pending or In Progress longer than '
+                    'WORKFLOW_STALE_MINUTES and notifies the assignee (or the playbook creator) through Service 8. '
+                    'A stall is alerted once: repeated scans report it as already_alerted.')
+def scan_workflows(user=Depends(allowed('admin'))):
+    return workflow_alerts.scan()
+
+
+@r.get('/workflow-alerts', summary='List workflow alerts',
+       description='Sprint II. Administrators and auditors see every alert; analysts see alerts addressed to them.')
+def list_workflow_alerts(user=Depends(read), limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0)):
+    clause, params = ('1=1', ()) if user['role'] in ('admin', 'auditor') else ('notified_user_id=?', (user['id'],))
+    with connect() as db:
+        return [dict(row) for row in db.execute(f'SELECT * FROM workflow_alerts WHERE {clause} ORDER BY id DESC '
+                                                'LIMIT ? OFFSET ?', (*params, limit, offset))]
+
 
 app.include_router(r)

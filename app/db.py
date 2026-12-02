@@ -28,3 +28,4 @@ def initialize():
         db.executescript(Path(__file__).with_name('sprint456_schema.sql').read_text())
         db.executescript(Path(__file__).with_name('sprint456_indexes.sql').read_text())
         db.executescript(Path(__file__).with_name('sprint2_hasan.sql').read_text())
+        db.executescript(Path(__file__).with_name('sprint2_joseph.sql').read_text())
