@@ -1,0 +1,34 @@
+# syntax=docker/dockerfile:1
+# Service 1: Users and Identity Management (Hasan Nasrallah, Sprint II)
+# Build from the repository root (the shared app package lives there):
+#   docker build -f services/identity/Dockerfile -t team435l/identity:2.0.0 .
+FROM python:3.11-slim
+
+# No secrets are baked into the image: every setting is a non-sensitive default that Compose or
+# `docker run -e` overrides, and the database lives on a mounted volume.
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    SERVICE_PORT=8000 \
+    DATABASE_PATH=/srv/data/security.sqlite3
+
+WORKDIR /srv
+
+# Dependencies first so code changes do not invalidate the cached dependency layer.
+COPY services/identity/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+ && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc \
+ && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+
+# Only the modules Service 1 imports, plus every schema file db.initialize() executes.
+COPY app/__init__.py app/auth.py app/common.py app/db.py app/errors.py app/models.py app/users.py app/sprint123_models.py app/health.py app/mfa.py /srv/app/
+COPY app/*.sql /srv/app/
+
+USER secsvc
+VOLUME ["/srv/data"]
+EXPOSE 8000
+
+# Sprint II readiness probe: the container is healthy only when its dependencies are usable.
+HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 \
+  CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/Hassan-Nasrallah/ready' % os.environ['SERVICE_PORT'], timeout=2)"
+
+CMD ["sh", "-c", "exec uvicorn app.users:app --host 0.0.0.0 --port ${SERVICE_PORT}"]

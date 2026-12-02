@@ -15,7 +15,8 @@ COPY services/security_reports/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
 
 # Only the modules Service 6 imports (the same list PyBuilder stages in build.py).
-COPY app/__init__.py app/auth.py app/common.py app/db.py app/errors.py app/models.py app/ratelimit.py app/sprint456_models.py app/reports.py app/reporting.py app/circuit.py app/schema.sql app/sprint123_schema.sql app/sprint456_schema.sql app/sprint456_indexes.sql /srv/app/
+COPY app/__init__.py app/auth.py app/common.py app/db.py app/errors.py app/models.py app/ratelimit.py app/sprint456_models.py app/reports.py app/reporting.py app/circuit.py /srv/app/
+COPY app/*.sql /srv/app/
 
 USER secsvc
 # Persistent SQLite database shared with the other services through a named volume.

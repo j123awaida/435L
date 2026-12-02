@@ -24,9 +24,10 @@ SERVICE_DIR = Path(__file__).resolve().parent
 REPOSITORY = SERVICE_DIR.parents[1]
 STAGED_PACKAGE = SERVICE_DIR / 'src' / 'main' / 'python' / 'app'
 
+# Every schema file db.initialize() loads is staged, so new schema files need no edit here.
 # Modules Service 6 imports at runtime, plus the schema files db.initialize() executes.
 PYTHON_MODULES = ['__init__.py', 'auth.py', 'common.py', 'db.py', 'errors.py', 'models.py', 'ratelimit.py', 'sprint456_models.py', 'reports.py', 'reporting.py', 'circuit.py']
-SCHEMA_FILES = ['schema.sql', 'sprint123_schema.sql', 'sprint456_schema.sql', 'sprint456_indexes.sql']
+SCHEMA_FILES = sorted(path.name for path in (REPOSITORY / 'app').glob('*.sql'))
 
 name = 'security-reports-service'
 version = '2.0.0'
