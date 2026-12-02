@@ -13,14 +13,14 @@
       "before": {
         "plan": "SCAN threats",
         "rows": 1,
-        "median_ms": 13.193
+        "median_ms": 9.892
       },
       "after": {
         "plan": "SEARCH threats USING INDEX threats_by_value (threat_value=?) | USE TEMP B-TREE FOR ORDER BY",
         "rows": 1,
-        "median_ms": 0.122
+        "median_ms": 0.083
       },
-      "speedup": 108.1,
+      "speedup": 119.2,
       "decision": "adopted",
       "meets_threshold": true
     },
@@ -33,14 +33,14 @@
       "before": {
         "plan": "SCAN audit_logs",
         "rows": 100,
-        "median_ms": 21.105
+        "median_ms": 17.142
       },
       "after": {
         "plan": "SEARCH audit_logs USING INDEX audit_logs_by_created (created_at>? AND created_at<?) | USE TEMP B-TREE FOR ORDER BY",
         "rows": 100,
-        "median_ms": 12.648
+        "median_ms": 5.298
       },
-      "speedup": 1.7,
+      "speedup": 3.2,
       "decision": "adopted",
       "meets_threshold": true
     },
@@ -53,14 +53,14 @@
       "before": {
         "plan": "SCAN audit_logs",
         "rows": 100,
-        "median_ms": 43.989
+        "median_ms": 25.633
       },
       "after": {
         "plan": "SEARCH audit_logs USING INDEX audit_logs_by_severity_created (severity=? AND created_at>? AND created_at<?) | USE TEMP B-TREE FOR ORDER BY",
         "rows": 100,
-        "median_ms": 4.144
+        "median_ms": 2.041
       },
-      "speedup": 10.6,
+      "speedup": 12.6,
       "decision": "adopted",
       "meets_threshold": true
     },
@@ -73,14 +73,14 @@
       "before": {
         "plan": "SCAN threats",
         "rows": 100,
-        "median_ms": 0.638
+        "median_ms": 0.293
       },
       "after": {
         "plan": "SEARCH threats USING INDEX threats_by_severity (severity=?)",
         "rows": 100,
-        "median_ms": 0.525
+        "median_ms": 0.384
       },
-      "speedup": 1.2,
+      "speedup": 0.8,
       "decision": "rejected",
       "meets_threshold": false
     },
@@ -93,14 +93,14 @@
       "before": {
         "plan": "SCAN threats",
         "rows": 100,
-        "median_ms": 0.603
+        "median_ms": 0.517
       },
       "after": {
         "plan": "SEARCH threats USING INDEX threats_by_source (source=?)",
         "rows": 100,
-        "median_ms": 0.483
+        "median_ms": 0.476
       },
-      "speedup": 1.2,
+      "speedup": 1.1,
       "decision": "rejected",
       "meets_threshold": false
     },
@@ -113,14 +113,14 @@
       "before": {
         "plan": "SCAN audit_logs",
         "rows": 100,
-        "median_ms": 0.467
+        "median_ms": 0.332
       },
       "after": {
         "plan": "SEARCH audit_logs USING INDEX audit_logs_by_severity (severity=?)",
         "rows": 100,
-        "median_ms": 0.436
+        "median_ms": 0.37
       },
-      "speedup": 1.1,
+      "speedup": 0.9,
       "decision": "rejected",
       "meets_threshold": false
     },
@@ -133,14 +133,14 @@
       "before": {
         "plan": "SCAN audit_logs",
         "rows": 100,
-        "median_ms": 0.436
+        "median_ms": 0.407
       },
       "after": {
         "plan": "SEARCH audit_logs USING INDEX audit_logs_by_service (related_service=?)",
         "rows": 100,
-        "median_ms": 0.865
+        "median_ms": 0.539
       },
-      "speedup": 0.5,
+      "speedup": 0.8,
       "decision": "rejected",
       "meets_threshold": false
     }

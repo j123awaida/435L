@@ -1,36 +1,36 @@
 Index benchmark: 50,000 threats, 200,000 audit records, median of 25 runs, adopt when >= 1.5x faster
 
 threats_by_value  [ADOPTED]  Service 4  GET /threats/search?threat_value=10.0.42.7&match=exact  (1 rows)
-  without:   13.193 ms   SCAN threats
-  with   :    0.122 ms   SEARCH threats USING INDEX threats_by_value (threat_value=?) | USE TEMP B-TREE FOR ORDER BY
-  speed-up: 108.1x
+  without:    9.892 ms   SCAN threats
+  with   :    0.083 ms   SEARCH threats USING INDEX threats_by_value (threat_value=?) | USE TEMP B-TREE FOR ORDER BY
+  speed-up: 119.2x
 
 audit_logs_by_created  [ADOPTED]  Service 5  GET /logs/search?date_from=2026-10-15&date_to=2026-10-15  (100 rows)
-  without:   21.105 ms   SCAN audit_logs
-  with   :   12.648 ms   SEARCH audit_logs USING INDEX audit_logs_by_created (created_at>? AND created_at<?) | USE TEMP B-TREE FOR ORDER BY
-  speed-up: 1.7x
+  without:   17.142 ms   SCAN audit_logs
+  with   :    5.298 ms   SEARCH audit_logs USING INDEX audit_logs_by_created (created_at>? AND created_at<?) | USE TEMP B-TREE FOR ORDER BY
+  speed-up: 3.2x
 
 audit_logs_by_severity_created  [ADOPTED]  Service 5  GET /logs/search?severity=Critical&date_from=2026-10-15&date_to=2026-10-15  (100 rows)
-  without:   43.989 ms   SCAN audit_logs
-  with   :    4.144 ms   SEARCH audit_logs USING INDEX audit_logs_by_severity_created (severity=? AND created_at>? AND created_at<?) | USE TEMP B-TREE FOR ORDER BY
-  speed-up: 10.6x
+  without:   25.633 ms   SCAN audit_logs
+  with   :    2.041 ms   SEARCH audit_logs USING INDEX audit_logs_by_severity_created (severity=? AND created_at>? AND created_at<?) | USE TEMP B-TREE FOR ORDER BY
+  speed-up: 12.6x
 
 threats_by_severity  [REJECTED]  Service 4  GET /threats/search?severity=Critical  (100 rows)
-  without:    0.638 ms   SCAN threats
-  with   :    0.525 ms   SEARCH threats USING INDEX threats_by_severity (severity=?)
-  speed-up: 1.2x
+  without:    0.293 ms   SCAN threats
+  with   :    0.384 ms   SEARCH threats USING INDEX threats_by_severity (severity=?)
+  speed-up: 0.8x
 
 threats_by_source  [REJECTED]  Service 4  GET /threats/search?source=DNS logs  (100 rows)
-  without:    0.603 ms   SCAN threats
-  with   :    0.483 ms   SEARCH threats USING INDEX threats_by_source (source=?)
-  speed-up: 1.2x
-
-audit_logs_by_severity  [REJECTED]  Service 5  GET /logs/search?severity=Critical  (100 rows)
-  without:    0.467 ms   SCAN audit_logs
-  with   :    0.436 ms   SEARCH audit_logs USING INDEX audit_logs_by_severity (severity=?)
+  without:    0.517 ms   SCAN threats
+  with   :    0.476 ms   SEARCH threats USING INDEX threats_by_source (source=?)
   speed-up: 1.1x
 
+audit_logs_by_severity  [REJECTED]  Service 5  GET /logs/search?severity=Critical  (100 rows)
+  without:    0.332 ms   SCAN audit_logs
+  with   :    0.370 ms   SEARCH audit_logs USING INDEX audit_logs_by_severity (severity=?)
+  speed-up: 0.9x
+
 audit_logs_by_service  [REJECTED]  Service 5  GET /logs/search?related_service=Identity  (100 rows)
-  without:    0.436 ms   SCAN audit_logs
-  with   :    0.865 ms   SEARCH audit_logs USING INDEX audit_logs_by_service (related_service=?)
-  speed-up: 0.5x
+  without:    0.407 ms   SCAN audit_logs
+  with   :    0.539 ms   SEARCH audit_logs USING INDEX audit_logs_by_service (related_service=?)
+  speed-up: 0.8x
