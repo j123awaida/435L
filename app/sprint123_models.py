@@ -85,6 +85,8 @@ class UserLogin(StrictModel):
     username: Text
     # Preserve password whitespace exactly as supplied at registration.
     password: Annotated[str, StringConstraints(min_length=1, max_length=128)]
+    # Sprint II: current authenticator code, required once MFA is enabled for the account.
+    otp: Annotated[str, StringConstraints(pattern=r'^\d{6}$')] | None = None
 
 class AssetFields(StrictModel):
     @field_validator('ip_address', check_fields=False)
@@ -177,3 +179,45 @@ class IncidentRecord(IncidentCreate):
 
 class IncidentDetail(IncidentRecord):
     investigation_notes: list[NoteRecord]
+
+
+# ---------------------------------------------------------------- Sprint II (Hasan Nasrallah)
+
+OtpCode = Annotated[str, StringConstraints(pattern=r'^\d{6}$')]
+
+
+class MfaEnrollment(StrictModel):
+    secret: str
+    otpauth_uri: str
+    digits: int
+    period_seconds: int
+    message: str
+
+
+class MfaActivate(StrictModel):
+    code: OtpCode
+
+
+class MfaStatus(StrictModel):
+    user_id: int
+    enrolled: bool
+    enabled: bool
+    required_for_role: bool
+
+
+class FavoriteCreate(StrictModel):
+    item_type: Literal['incident', 'asset']
+    item_id: int = Field(gt=0)
+    note: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)] | None = None
+
+
+class FavoriteRecord(StrictModel):
+    id: int
+    user_id: int
+    item_type: Literal['incident', 'asset']
+    item_id: int
+    note: str | None
+    created_at: str
+    title: str | None = None
+    status: str | None = None
+    severity: str | None = None

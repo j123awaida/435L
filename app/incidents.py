@@ -6,10 +6,14 @@ from .auth import allowed, deny, now
 from .common import create_app, get_record
 from .db import connect
 from .errors import install_error_handlers
-from .sprint123_models import (PREFIX, Assignment, IncidentCreate, IncidentDetail,
+from .health import install_health_checks, outbox_check
+from .models import Message
+from .sprint123_models import (PREFIX, Assignment, FavoriteCreate, FavoriteRecord, IncidentCreate, IncidentDetail,
                                IncidentRecord, NoteCreate, NoteRecord, StatusChange)
 
 app = install_error_handlers(create_app('Service 3: Incident Management — Hassan Nasrallah', PREFIX), PREFIX)
+install_health_checks(app, PREFIX, ['incidents', 'investigation_notes', 'assets', 'users', 'notification_outbox', 'favorites'],
+                      {'notification_outbox': outbox_check})
 r = APIRouter(prefix=PREFIX + '/incidents', tags=['Incidents'])
 read = allowed('admin', 'analyst', 'employee', 'auditor')
 
@@ -113,4 +117,73 @@ def notes(id: int, body: NoteCreate, request: Request, user=Depends(allowed('adm
         deny(user, request, 'Incident is no longer assigned to this analyst')
     return result
 
+# ---------------------------------------------------------------- Sprint II: saved investigations
+
+favorites = APIRouter(prefix=PREFIX + '/favorites', tags=['Saved investigations'])
+FAVORITE_SELECT = '''SELECT f.*,
+ CASE f.item_type WHEN 'incident' THEN i.title ELSE a.name END AS title,
+ CASE f.item_type WHEN 'incident' THEN i.status ELSE p.status END AS status,
+ CASE f.item_type WHEN 'incident' THEN i.severity ELSE p.criticality END AS severity
+ FROM favorites f
+ LEFT JOIN incidents i ON f.item_type='incident' AND i.id=f.item_id
+ LEFT JOIN assets a ON f.item_type='asset' AND a.id=f.item_id
+ LEFT JOIN asset_profiles p ON f.item_type='asset' AND p.asset_id=f.item_id'''
+
+
+def check_item_access(db, body, request, user):
+    """A user may only bookmark what they are allowed to see (the same rules as retrieval)."""
+    if body.item_type == 'incident':
+        record = get_record(db, 'incidents', body.item_id)
+        if not visible(record, user):
+            deny(user, request, 'You may only save incidents you reported or are assigned to')
+        return
+    get_record(db, 'assets', body.item_id)
+    if user['role'] == 'employee':
+        deny(user, request, 'Employees cannot save assets')
+    if user['role'] == 'analyst' and not db.execute('SELECT 1 FROM incidents WHERE asset_id=? AND assigned_analyst_id=?',
+                                                    (body.item_id, user['id'])).fetchone():
+        deny(user, request, 'Analysts may only save assets related to their assigned incidents')
+
+
+@favorites.post('', status_code=201, response_model=FavoriteRecord, summary='Save an incident or asset',
+                description='Sprint II. Bookmark an incident or asset for later review, with an optional note. The '
+                            'item must exist (404) and be visible to the caller (403). Saving it twice returns 409.')
+def add_favorite(body: FavoriteCreate, request: Request, user=Depends(read)):
+    with connect() as db:
+        check_item_access(db, body, request, user)
+        exists = db.execute('SELECT 1 FROM favorites WHERE user_id=? AND item_type=? AND item_id=?',
+                            (user['id'], body.item_type, body.item_id)).fetchone()
+        if exists:
+            raise HTTPException(409, 'This item is already in your saved investigations')
+        cursor = db.execute('INSERT INTO favorites(user_id,item_type,item_id,note,created_at) VALUES(?,?,?,?,?)',
+                            (user['id'], body.item_type, body.item_id, body.note, now()))
+        return dict(db.execute(FAVORITE_SELECT + ' WHERE f.id=?', (cursor.lastrowid,)).fetchone())
+
+
+@favorites.get('', response_model=list[FavoriteRecord], summary='List my saved investigations',
+               description='Sprint II. Only the caller\'s own bookmarks, newest first, with the current title, status '
+                           'and severity of each item. Filter by item_type.')
+def list_favorites(item_type: str | None = Query(None, pattern='^(incident|asset)$'), user=Depends(read),
+                   limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0)):
+    clause, params = ('f.user_id=?', [user['id']])
+    if item_type:
+        clause += ' AND f.item_type=?'
+        params.append(item_type)
+    with connect() as db:
+        return [dict(row) for row in db.execute(FAVORITE_SELECT + ' WHERE ' + clause + ' ORDER BY f.id DESC LIMIT ? OFFSET ?',
+                                                (*params, limit, offset))]
+
+
+@favorites.delete('/{id}', response_model=Message, summary='Remove a saved investigation',
+                  description='Sprint II. Only the owner may remove a bookmark (403 otherwise); unknown id returns 404.')
+def remove_favorite(id: int, request: Request, user=Depends(read)):
+    with connect() as db:
+        record = get_record(db, 'favorites', id)
+        if record['user_id'] != user['id']:
+            deny(user, request, 'You can only remove your own saved investigations')
+        db.execute('DELETE FROM favorites WHERE id=?', (id,))
+    return {'message': 'Saved investigation removed'}
+
+
 app.include_router(r)
+app.include_router(favorites)

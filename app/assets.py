@@ -5,11 +5,13 @@ from .auth import allowed, deny, now
 from .common import create_app, get_record
 from .db import connect
 from .errors import install_error_handlers
+from .health import install_health_checks
 from .models import Message, Severity
 from .sprint123_models import (PREFIX, AssetCreate, AssetDetail, AssetRecord, AssetType,
                                AssetUpdate, HistoryRecord)
 
 app = install_error_handlers(create_app('Service 2: Asset Management — Hassan Nasrallah', PREFIX), PREFIX)
+install_health_checks(app, PREFIX, ['assets', 'asset_profiles', 'asset_history', 'users', 'sessions'])
 r = APIRouter(prefix=PREFIX + '/assets', tags=['Assets'])
 ASSET_SELECT = '''SELECT a.id,a.name,a.owner_id,p.asset_type,p.ip_address,p.operating_system,
  p.department,p.location,p.criticality,p.status,p.created_at FROM assets a
