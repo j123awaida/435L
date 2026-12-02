@@ -82,6 +82,13 @@ def hot_line(service, label, function):
     return None
 
 
+def rejected_range():
+    """Speed-up range of the rejected candidate indexes, from the latest benchmark run."""
+    results = json.loads(Path('evidence/sprint2/indexing/benchmark.json').read_text())['results']
+    speedups = [r['speedup'] for r in results if r['decision'] == 'rejected']
+    return f'{min(speedups)}x-{max(speedups)}x'
+
+
 # --------------------------------------------------------------------------- document helpers
 
 class Report:
@@ -528,7 +535,7 @@ def profiling_section(r):
            'runs are reported); the Service 4 gain (-12%) is within that spread for the whole workload, while its '
            'search() function time halves. The profiling database is SQLite on a local disk; with a networked database '
            'the pagination gains would be larger. Profiling was run with an earlier index set that also contained the '
-           'four indexes later rejected in Section 11; their measured effect on these paginated queries was 0.9x-1.2x.',
+           f'four indexes later rejected in Section 11; their measured effect on these paginated queries was {rejected_range()}.',
            italic=True)
     r.teammate_placeholder('Profiling')
 
@@ -742,7 +749,7 @@ def enhancements(r):
                                           '\'+1 day\'), keeping date_to inclusive.'),
                ('Rejected: ', 'single-column indexes on severity, source and related_service. With only 4-5 distinct '
                               'values, a paginated query fills its page almost immediately by scanning in id order, so '
-                              'the index gave 0.9x-1.2x while adding write cost and space.')])
+                              f'the index gave {rejected_range()} while adding write cost and space.')])
     r.heading('Demonstration', 2)
     r.shot('ix-01-benchmark', 'Services 4 and 5', 'Enhancement 3 Database indexing', 'query plans and timings',
            'For every candidate: rows returned, plan and median time without and with the index, speed-up and decision. '

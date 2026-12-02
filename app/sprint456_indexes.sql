@@ -24,7 +24,7 @@ CREATE INDEX IF NOT EXISTS audit_logs_by_severity_created ON audit_logs(severity
 -- Rejected after measurement: single-column indexes on threats(severity), threats(source),
 -- audit_logs(severity) and audit_logs(related_service). Those columns have only 4-5 distinct
 -- values, so a paginated query (LIMIT 100, ORDER BY id) fills its page almost immediately by
--- scanning in id order; the index gave 0.9x-1.2x and would only add write cost and space.
+-- scanning in id order; the index gave about 1x (0.8x-1.2x across benchmark runs) and would only add write cost and space.
 -- An earlier Sprint II revision created them, so they are removed here.
 DROP INDEX IF EXISTS threats_by_severity;
 DROP INDEX IF EXISTS threats_by_source;
