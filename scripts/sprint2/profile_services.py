@@ -1,4 +1,4 @@
-"""Sprint II profiling harness for Services 4-6 (Mohammad Nasrallah).
+"""Sprint II profiling harness for Services 4-6 (Mohamad Nasrallah).
 
 Runs a fixed, repeatable workload through each service's real FastAPI application and
 records CPU (cProfile), line-level (line_profiler) and memory (memory_profiler) measurements.

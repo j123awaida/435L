@@ -1,4 +1,4 @@
-"""Sprint II Pytest suite for Service 4: Threat Intelligence (Mohammad Nasrallah).
+"""Sprint II Pytest suite for Service 4: Threat Intelligence (Mohamad Nasrallah).
 
 Layers:
 * unit tests of the indicator validation rules (``validate_threat_value``) and the request

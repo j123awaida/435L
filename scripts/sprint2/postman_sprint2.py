@@ -1,4 +1,4 @@
-"""Generate the Sprint II Postman collection and environment for Services 4-6 (Mohammad Nasrallah).
+"""Generate the Sprint II Postman collection and environment for Services 4-6 (Mohamad Nasrallah).
 
     python -m scripts.sprint2.postman_sprint2
 
@@ -185,7 +185,7 @@ def build():
              tests=['pm.test("Retry-After", () => pm.expect(Number(pm.response.headers.get("Retry-After"))).to.be.above(0));']),
     ]
     collection = {
-        'info': {'name': 'Mohammad Nasrallah - Sprint II - Services 4-6',
+        'info': {'name': 'Mohamad Nasrallah - Sprint II - Services 4-6',
                  'description': __doc__,
                  'schema': 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json'},
         'event': [script(LOG_EXCHANGE)],
@@ -205,7 +205,7 @@ def build():
                    source_down),
         ],
     }
-    environment = {'name': 'Mohammad Sprint II - Docker', 'values': [
+    environment = {'name': 'Mohamad Sprint II - Docker', 'values': [
         {'key': 'identity_url', 'value': 'http://127.0.0.1:18000/Hassan-Nasrallah', 'enabled': True},
         {'key': 'threats_url', 'value': 'http://127.0.0.1:18004/Mohammad-Nasrallah', 'enabled': True},
         {'key': 'logs_url', 'value': 'http://127.0.0.1:18005/Mohammad-Nasrallah', 'enabled': True},

@@ -1,4 +1,4 @@
-# Capture every Sprint II evidence screenshot for Services 4-6 (Mohammad Nasrallah).
+# Capture every Sprint II evidence screenshot for Services 4-6 (Mohamad Nasrallah).
 # Each shot really runs its command in a new console window and captures the window afterwards.
 #   .\scripts\sprint2\capture_all.ps1                 all groups
 #   .\scripts\sprint2\capture_all.ps1 -Only docker    one group: build, test, docker, profile, http, enhance, git

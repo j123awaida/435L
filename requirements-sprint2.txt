@@ -1,4 +1,4 @@
-# Sprint II engineering tools for Services 4-6 (Mohammad Nasrallah): build, coverage and profiling.
+# Sprint II engineering tools for Services 4-6 (Mohamad Nasrallah): build, coverage and profiling.
 pybuilder==0.13.25
 pytest-cov==7.1.0
 coverage==7.18.0

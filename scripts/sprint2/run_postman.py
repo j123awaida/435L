@@ -1,4 +1,4 @@
-"""Run selected requests of the Sprint II Postman collection with Newman (Mohammad Nasrallah).
+"""Run selected requests of the Sprint II Postman collection with Newman (Mohamad Nasrallah).
 
     python -m scripts.sprint2.run_postman "1 Service 4 status codes" "400 Malformed JSON body"
     python -m scripts.sprint2.run_postman "1 Service 4 status codes" "201 Create threat indicator" "409 Duplicate indicator"

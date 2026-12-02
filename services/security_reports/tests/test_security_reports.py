@@ -1,4 +1,4 @@
-"""Sprint II Pytest suite for Service 6: Security Reports (Mohammad Nasrallah).
+"""Sprint II Pytest suite for Service 6: Security Reports (Mohamad Nasrallah).
 
 Source services are simulated with ``httpx.MockTransport`` so each test controls exactly which
 sources are up, slow, failing or returning bad data, without opening a network socket. The

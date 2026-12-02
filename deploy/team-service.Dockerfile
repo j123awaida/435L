@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Dependency image for the teammates' services that Services 4-6 rely on (Mohammad Nasrallah, Sprint II).
+# Dependency image for the teammates' services that Services 4-6 rely on (Mohamad Nasrallah, Sprint II).
 # Service 1 (identity: login and sessions) is required by all three services; Services 2, 3 and 7
 # are sources for Service 6 reports. Their code is unchanged; this only packages it.
 #   docker build -f deploy/team-service.Dockerfile --build-arg APP_MODULE=app.users:app .

@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Mohammad Nasrallah - Sprint II - Services 4-6",
-    "description": "Generate the Sprint II Postman collection and environment for Services 4-6 (Mohammad Nasrallah).\n\n    python -m scripts.sprint2.postman_sprint2\n\nThe collection targets the Docker Compose deployment (host ports 18000/18004/18005/18006).\nFolders 0-4 run in one pass. Folders 5-8 need a deployment condition first (described on each\nfolder) and are run one at a time by scripts/sprint2/demonstrate.py or manually in Postman.\n\nA collection-level test script prints every request (method, URL, body) and every response\n(status code, reason, body) to the Postman/Newman console, so a run shows the input, the\nexecution and the output. Login requests are excluded: their bodies hold passwords and tokens.\n",
+    "name": "Mohamad Nasrallah - Sprint II - Services 4-6",
+    "description": "Generate the Sprint II Postman collection and environment for Services 4-6 (Mohamad Nasrallah).\n\n    python -m scripts.sprint2.postman_sprint2\n\nThe collection targets the Docker Compose deployment (host ports 18000/18004/18005/18006).\nFolders 0-4 run in one pass. Folders 5-8 need a deployment condition first (described on each\nfolder) and are run one at a time by scripts/sprint2/demonstrate.py or manually in Postman.\n\nA collection-level test script prints every request (method, URL, body) and every response\n(status code, reason, body) to the Postman/Newman console, so a run shows the input, the\nexecution and the output. Login requests are excluded: their bodies hold passwords and tokens.\n",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "event": [

@@ -1,4 +1,4 @@
-"""Justify the Sprint II indexes with query plans and timings (Mohammad Nasrallah).
+"""Justify the Sprint II indexes with query plans and timings (Mohamad Nasrallah).
 
     python -m scripts.sprint2.index_benchmark
 

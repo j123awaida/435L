@@ -1,4 +1,4 @@
-"""Print the before/after profiling comparison for one service or all (Mohammad Nasrallah, Sprint II).
+"""Print the before/after profiling comparison for one service or all (Mohamad Nasrallah, Sprint II).
 
     python -m scripts.sprint2.compare_profiles threats
     python -m scripts.sprint2.compare_profiles all

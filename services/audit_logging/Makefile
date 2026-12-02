@@ -1,4 +1,4 @@
-# Makefile for Service 5: Security Audit Logging (Mohammad Nasrallah, Sprint II).
+# Makefile for Service 5: Security Audit Logging (Mohamad Nasrallah, Sprint II).
 # Run every target from this directory: services/audit_logging
 #
 #   make install       install runtime, build and profiling dependencies into the project venv

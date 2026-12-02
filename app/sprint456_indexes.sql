@@ -1,4 +1,4 @@
--- Sprint II enhancement: database indexing for Services 4 and 5 (Mohammad Nasrallah).
+-- Sprint II enhancement: database indexing for Services 4 and 5 (Mohamad Nasrallah).
 -- Loaded after sprint456_schema.sql. Every statement is idempotent.
 --
 -- Sprint I already had two composite indexes:

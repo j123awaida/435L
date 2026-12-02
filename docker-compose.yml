@@ -1,4 +1,4 @@
-# Sprint II deployment of Services 4-6 (Mohammad Nasrallah) and the services they depend on.
+# Sprint II deployment of Services 4-6 (Mohamad Nasrallah) and the services they depend on.
 #
 #   docker compose up -d --build                     Services 4, 5, 6 + identity (Service 1)
 #   docker compose --profile setup run --rm seed     create demo accounts and threat indicators

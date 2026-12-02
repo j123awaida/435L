@@ -1,4 +1,4 @@
-# Makefile for Service 6: Security Reports (Mohammad Nasrallah, Sprint II).
+# Makefile for Service 6: Security Reports (Mohamad Nasrallah, Sprint II).
 # Run every target from this directory: services/security_reports
 #
 #   make install       install runtime, build and profiling dependencies into the project venv

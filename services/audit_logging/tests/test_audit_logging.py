@@ -1,4 +1,4 @@
-"""Sprint II Pytest suite for Service 5: Security Audit Logging (Mohammad Nasrallah).
+"""Sprint II Pytest suite for Service 5: Security Audit Logging (Mohamad Nasrallah).
 
 Covers the log model rules, idempotent ingestion, immutability enforced by the database,
 date-range boundaries, the Sprint II rate limiter (unit and API level), every Sprint II status

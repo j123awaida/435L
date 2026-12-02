@@ -1,4 +1,4 @@
-"""Sprint II enhancement: rate limiting and throttling (Mohammad Nasrallah).
+"""Sprint II enhancement: rate limiting and throttling (Mohamad Nasrallah).
 
 Protected endpoints and why:
 

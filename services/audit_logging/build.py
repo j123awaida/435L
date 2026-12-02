@@ -1,4 +1,4 @@
-"""PyBuilder build for Service 5: Security Audit Logging (Mohammad Nasrallah, Sprint II).
+"""PyBuilder build for Service 5: Security Audit Logging (Mohamad Nasrallah, Sprint II).
 
 Run from this directory (services/audit_logging):
 
@@ -32,7 +32,7 @@ name = 'audit-logging-service'
 version = '2.0.0'
 summary = 'Service 5: Security Audit Logging - Security Incident Detection and Response backend'
 description = 'Immutable audit trail with idempotent ingestion, search, retention tombstones and rate limiting.'
-authors = [Author('Mohammad Nasrallah', '')]
+authors = [Author('Mohamad Nasrallah', '')]
 license = 'Coursework - EECE 435L Software Tools Lab, American University of Beirut'
 url = 'https://github.com/j123awaida/435L'
 requires_python = '>=3.11'

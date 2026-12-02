@@ -1,4 +1,4 @@
-# Makefile for Service 4: Threat Intelligence (Mohammad Nasrallah, Sprint II).
+# Makefile for Service 4: Threat Intelligence (Mohamad Nasrallah, Sprint II).
 # Run every target from this directory: services/threat_intelligence
 #
 #   make install       install runtime, build and profiling dependencies into the project venv

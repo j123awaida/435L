@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Service 4: Threat Intelligence (Mohammad Nasrallah, Sprint II)
+# Service 4: Threat Intelligence (Mohamad Nasrallah, Sprint II)
 # Build from the repository root (the shared app package lives there):
 #   docker build -f services/threat_intelligence/Dockerfile -t mohammad/threat-intelligence:2.0.0 .
 FROM python:3.11-slim

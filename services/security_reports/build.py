@@ -1,4 +1,4 @@
-"""PyBuilder build for Service 6: Security Reports (Mohammad Nasrallah, Sprint II).
+"""PyBuilder build for Service 6: Security Reports (Mohamad Nasrallah, Sprint II).
 
 Run from this directory (services/security_reports):
 
@@ -32,7 +32,7 @@ name = 'security-reports-service'
 version = '2.0.0'
 summary = 'Service 6: Security Reports - Security Incident Detection and Response backend'
 description = 'Aggregates live data from six services into security reports behind per-source circuit breakers.'
-authors = [Author('Mohammad Nasrallah', '')]
+authors = [Author('Mohamad Nasrallah', '')]
 license = 'Coursework - EECE 435L Software Tools Lab, American University of Beirut'
 url = 'https://github.com/j123awaida/435L'
 requires_python = '>=3.11'

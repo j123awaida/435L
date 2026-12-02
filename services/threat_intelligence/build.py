@@ -1,4 +1,4 @@
-"""PyBuilder build for Service 4: Threat Intelligence (Mohammad Nasrallah, Sprint II).
+"""PyBuilder build for Service 4: Threat Intelligence (Mohamad Nasrallah, Sprint II).
 
 Run from this directory (services/threat_intelligence):
 
@@ -32,7 +32,7 @@ name = 'threat-intelligence-service'
 version = '2.0.0'
 summary = 'Service 4: Threat Intelligence - Security Incident Detection and Response backend'
 description = 'Stores, validates, canonicalises and searches threat indicators (IPs, domains, file hashes, signatures).'
-authors = [Author('Mohammad Nasrallah', '')]
+authors = [Author('Mohamad Nasrallah', '')]
 license = 'Coursework - EECE 435L Software Tools Lab, American University of Beirut'
 url = 'https://github.com/j123awaida/435L'
 requires_python = '>=3.11'

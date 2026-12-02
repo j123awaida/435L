@@ -1,4 +1,4 @@
-# Circuit breaker demonstration against the Docker deployment (Mohammad Nasrallah, Sprint II).
+# Circuit breaker demonstration against the Docker deployment (Mohamad Nasrallah, Sprint II).
 #   .\scripts\sprint2\demo_circuit.ps1 -Phase open      stop Service 4 and watch closed -> open
 #   .\scripts\sprint2\demo_circuit.ps1 -Phase recover   start Service 4 and watch open -> half_open -> closed
 # The admin password is read from the git-ignored private environment and is never printed.

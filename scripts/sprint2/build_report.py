@@ -1,11 +1,11 @@
-"""Build the Sprint II Word report (Mohammad Nasrallah's sections, team skeleton for the others).
+"""Build the Sprint II Word report (Mohamad Nasrallah's sections, team skeleton for the others).
 
     python -m scripts.sprint2.build_report
 
 Every figure is a screenshot captured from a real console window by scripts/sprint2/capture_all.ps1
 and every number in the text is read from a file the tools generated (JUnit XML, coverage XML,
 profiling summaries, the index benchmark), so the report cannot drift from the evidence.
-Output: docs/sprint2/Hassan Nasrallah-Mohammad Nasrallah-Joseph Awaida-Sprint2.docx
+Output: docs/sprint2/Hasan Nasrallah-Mohamad Nasrallah-Joseph Awaida-Sprint2.docx
 """
 import json
 import re
@@ -21,8 +21,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-ME = 'Mohammad Nasrallah'
-TEAM = ['Hassan Nasrallah', 'Mohammad Nasrallah', 'Joseph Awaida']
+ME = 'Mohamad Nasrallah'
+TEAM = ['Hasan Nasrallah', 'Mohamad Nasrallah', 'Joseph Awaida']
 SHOTS = Path('evidence/sprint2/screenshots')
 PROFILES = Path('evidence/sprint2/profiling')
 OUTPUT = Path('docs/sprint2') / ('-'.join(TEAM) + '-Sprint2.docx')
@@ -204,7 +204,7 @@ class Report:
         self.doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
     def teammate_placeholder(self, section):
-        for name, services in (('Hassan Nasrallah', 'Services 1-3'), ('Joseph Awaida', 'Services 7-9')):
+        for name, services in (('Hasan Nasrallah', 'Services 1-3'), ('Joseph Awaida', 'Services 7-9')):
             self.heading(f'{section} - {services} ({name})', 2)
             self.para(f'[{name} inserts the {section.lower()} evidence for {services} here.]', italic=True)
 
@@ -219,8 +219,8 @@ def title_page(r):
                              ('Security Incident Detection and Response Management System', 22, True),
                              ('Final Project - Sprint II', 18, True),
                              ('Professional Engineering Enhancements', 14, False), ('', 10, False),
-                             ('Hassan Nasrallah - Services 1-3', 12, False),
-                             ('Mohammad Nasrallah - Services 4-6 (Threat Intelligence, Security Audit Logging, Security Reports)', 12, False),
+                             ('Hasan Nasrallah - Services 1-3', 12, False),
+                             ('Mohamad Nasrallah - Services 4-6 (Threat Intelligence, Security Audit Logging, Security Reports)', 12, False),
                              ('Joseph Awaida - Services 7-9', 12, False), ('', 10, False),
                              (f'GitHub repository: {REPO_URL}', 10, False),
                              ('Sprint I baseline: tag sprint1-final; Sprint II work: branch sprint2', 10, False),
@@ -684,7 +684,7 @@ def enhancements(r):
            'breaker); the database fallback couples Service 6 to the other services\' tables and can be disabled.',
            italic=True)
     r.heading('Other students\' Enhancement 1', 2)
-    r.para('[Hassan Nasrallah and Joseph Awaida insert their first enhancement here.]', italic=True)
+    r.para('[Hasan Nasrallah and Joseph Awaida insert their first enhancement here.]', italic=True)
 
     r.heading('10. Professional Enhancement 2 - Rate Limiting and Throttling', 1)
     r.para(f'Owner: {ME}. Targets: Service 6 report generation; Service 5 log ingestion (POST /logs) and log search.')
@@ -714,7 +714,7 @@ def enhancements(r):
     r.para('Limitations: counters are in process memory, so each replica enforces its own budget; a shared store such '
            'as Redis would be needed for one global budget across horizontally scaled instances.', italic=True)
     r.heading('Other students\' Enhancement 2', 2)
-    r.para('[Hassan Nasrallah and Joseph Awaida insert their second enhancement here.]', italic=True)
+    r.para('[Hasan Nasrallah and Joseph Awaida insert their second enhancement here.]', italic=True)
 
     r.heading('11. Professional Enhancement 3 - Database Indexing', 1)
     r.para(f'Owner: {ME}. Targets: Service 4 (threats table) and Service 5 (audit_logs table).')
@@ -752,7 +752,7 @@ def enhancements(r):
            'entries); ANALYZE is deliberately not run at start-up so statistics from an empty table cannot mislead the '
            'planner later.', italic=True)
     r.heading('Other students\' Enhancement 3', 2)
-    r.para('[Hassan Nasrallah and Joseph Awaida insert their third enhancement here.]', italic=True)
+    r.para('[Hasan Nasrallah and Joseph Awaida insert their third enhancement here.]', italic=True)
 
 
 def closing(r):
@@ -794,7 +794,7 @@ def closing(r):
 def git_history(r):
     r.heading('Appendix - Git history (Sprint I baseline and Sprint II work)', 1)
     r.para('As requested, the Sprint I submission is tagged sprint1-final; Sprint II work starts from that tag on branch '
-           'sprint2 (Mohammad Nasrallah\'s work on mohammad/sprint-2-services-4-6), with one commit per engineering change.')
+           'sprint2 (Mohamad Nasrallah\'s work on mohammad/sprint-2-services-4-6), with one commit per engineering change.')
     r.shot('git-01-tag-and-branches', 'Services 4-6', 'Git history', 'sprint1-final tag and Sprint II branches',
            'The annotated tag marks the final Sprint I commit; the sprint2 branches start from it.')
     r.shot('git-02-sprint2-history', 'Services 4-6', 'Git history', 'Sprint II commits',

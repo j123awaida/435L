@@ -1,4 +1,4 @@
-"""Shared pytest fixtures for the Sprint II per-service suites (Mohammad Nasrallah).
+"""Shared pytest fixtures for the Sprint II per-service suites (Mohamad Nasrallah).
 
 Every test gets its own throwaway SQLite file under pytest's ``tmp_path``. The demonstration
 database in ``data/`` is never opened, so running the suites cannot corrupt demo data.

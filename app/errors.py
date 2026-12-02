@@ -1,4 +1,4 @@
-"""Sprint II: consistent HTTP status codes and error bodies for Services 4–6 (Mohammad Nasrallah).
+"""Sprint II: consistent HTTP status codes and error bodies for Services 4–6 (Mohamad Nasrallah).
 
 Every error leaving Services 4, 5 and 6 has the same JSON shape::
 
@@ -19,7 +19,7 @@ Status code policy (the Sprint II brief's table):
 * **503** – a required dependency is temporarily unavailable: the shared database is locked or
   cannot be opened, or (Service 6) a source service is down and no fallback is possible.
 
-The handlers are installed only on Mohammad's three applications so the behaviour of the
+The handlers are installed only on Mohamad's three applications so the behaviour of the
 teammates' services is unchanged.
 """
 import logging

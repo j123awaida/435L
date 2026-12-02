@@ -1,4 +1,4 @@
-"""Sprint II enhancement: circuit breaker for Service 6's source calls (Mohammad Nasrallah).
+"""Sprint II enhancement: circuit breaker for Service 6's source calls (Mohamad Nasrallah).
 
 Service 6 builds every report by calling up to six other services. Without a breaker, a
 service that is down costs every report request a full connection timeout per page. With it:

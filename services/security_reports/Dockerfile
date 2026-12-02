@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Service 6: Security Reports (Mohammad Nasrallah, Sprint II)
+# Service 6: Security Reports (Mohamad Nasrallah, Sprint II)
 # Build from the repository root (the shared app package lives there):
 #   docker build -f services/security_reports/Dockerfile -t mohammad/security-reports:2.0.0 .
 FROM python:3.11-slim

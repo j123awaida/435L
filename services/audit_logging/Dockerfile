@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Service 5: Security Audit Logging (Mohammad Nasrallah, Sprint II)
+# Service 5: Security Audit Logging (Mohamad Nasrallah, Sprint II)
 # Build from the repository root (the shared app package lives there):
 #   docker build -f services/audit_logging/Dockerfile -t mohammad/audit-logging:2.0.0 .
 FROM python:3.11-slim

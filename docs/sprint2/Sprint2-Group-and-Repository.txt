@@ -2,8 +2,8 @@ Security Incident Detection and Response Management System - Sprint II
 EECE 435L Software Tools Lab, Fall 2026-2027
 
 Students:
-  Hassan Nasrallah (Services 1-3)
-  Mohammad Nasrallah (Services 4-6)
+  Hasan Nasrallah (Services 1-3)
+  Mohamad Nasrallah (Services 4-6)
   Joseph Awaida (Services 7-9)
 
 GitHub repository: https://github.com/j123awaida/435L

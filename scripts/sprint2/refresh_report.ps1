@@ -1,6 +1,6 @@
 # Fill in the report's automatic table of contents with Word and export a PDF copy for review.
 #   .\scripts\sprint2\refresh_report.ps1
-param([string]$Report = 'docs\sprint2\Hassan Nasrallah-Mohammad Nasrallah-Joseph Awaida-Sprint2.docx')
+param([string]$Report = 'docs\sprint2\Hasan Nasrallah-Mohamad Nasrallah-Joseph Awaida-Sprint2.docx')
 $ErrorActionPreference = 'Stop'
 $path = (Resolve-Path $Report).Path
 $pdf = [IO.Path]::ChangeExtension($path, '.pdf')
