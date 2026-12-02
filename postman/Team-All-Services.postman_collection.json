@@ -338,7 +338,7 @@
                   }
                 ],
                 "url": "{{h_identity_url}}/Hassan-Nasrallah/users/register",
-                "description": "Hassan Nasrallah \u2014 Reject invalid email. Expected HTTP 422. Public endpoint. Run folders in order against the local development database. Full request/response schemas and errors are documented in docs/hassan/*.openapi.json and /docs on each service.",
+                "description": "Hassan Nasrallah \u2014 Reject invalid email. Expected HTTP 400. Public endpoint. Run folders in order against the local development database. Full request/response schemas and errors are documented in docs/hassan/*.openapi.json and /docs on each service.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"full_name\": \"Postman Demo Employee\",\n  \"username\": \"employee_{{h_run_id}}\",\n  \"email\": \"bad\",\n  \"password\": \"{{h_demo_password}}\",\n  \"department\": \"IT\",\n  \"role\": \"employee\"\n}",
@@ -355,7 +355,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));"
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
                     ]
                   }
                 }
@@ -932,7 +932,7 @@
                   }
                 ],
                 "url": "{{h_assets_url}}/Hassan-Nasrallah/assets",
-                "description": "Hassan Nasrallah \u2014 Reject invalid IP. Expected HTTP 422. Authenticate using the named role token. Run folders in order against the local development database. Full request/response schemas and errors are documented in docs/hassan/*.openapi.json and /docs on each service.",
+                "description": "Hassan Nasrallah \u2014 Reject invalid IP. Expected HTTP 400. Authenticate using the named role token. Run folders in order against the local development database. Full request/response schemas and errors are documented in docs/hassan/*.openapi.json and /docs on each service.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"name\": \"Server {{h_run_id}}\",\n  \"asset_type\": \"Server\",\n  \"ip_address\": \"999.0.0.1\",\n  \"department\": \"IT\",\n  \"owner_id\": {{h_employee_id}},\n  \"location\": \"Lab\",\n  \"criticality\": \"Critical\",\n  \"status\": \"Active\"\n}",
@@ -949,7 +949,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));"
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
                     ]
                   }
                 }
@@ -1371,7 +1371,7 @@
                   }
                 ],
                 "url": "{{h_incidents_url}}/Hassan-Nasrallah/incidents",
-                "description": "Hassan Nasrallah \u2014 Reject invalid severity. Expected HTTP 422. Authenticate using the named role token. Run folders in order against the local development database. Full request/response schemas and errors are documented in docs/hassan/*.openapi.json and /docs on each service.",
+                "description": "Hassan Nasrallah \u2014 Reject invalid severity. Expected HTTP 400. Authenticate using the named role token. Run folders in order against the local development database. Full request/response schemas and errors are documented in docs/hassan/*.openapi.json and /docs on each service.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"title\": \"Suspicious login {{h_run_id}}\",\n  \"description\": \"Review access logs\",\n  \"category\": \"Unauthorized access\",\n  \"severity\": \"Extreme\",\n  \"reporter_id\": {{h_employee_id}},\n  \"asset_id\": {{h_asset_id}}\n}",
@@ -1388,7 +1388,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));"
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
                     ]
                   }
                 }
@@ -1563,7 +1563,7 @@
                   }
                 ],
                 "url": "{{h_incidents_url}}/Hassan-Nasrallah/incidents/{{h_incident_id}}/assign",
-                "description": "Hassan Nasrallah \u2014 Reject non-analyst assignee. Expected HTTP 422. Authenticate using the named role token. Run folders in order against the local development database. Full request/response schemas and errors are documented in docs/hassan/*.openapi.json and /docs on each service.",
+                "description": "Hassan Nasrallah \u2014 Reject non-analyst assignee. Expected HTTP 400. Authenticate using the named role token. Run folders in order against the local development database. Full request/response schemas and errors are documented in docs/hassan/*.openapi.json and /docs on each service.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"analyst_id\": {{h_employee_id}}\n}",
@@ -1580,7 +1580,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));"
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
                     ]
                   }
                 }
