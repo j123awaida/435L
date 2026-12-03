@@ -38,7 +38,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--lock-database', type=float, metavar='SECONDS',
                         help='hold an exclusive database lock (inside Docker) after login for SECONDS')
-    parser.add_argument('--collection', default=str(COLLECTION), help='collection file (default: Mohamad's)')
+    parser.add_argument('--collection', default=str(COLLECTION), help='collection file (default: the Services 4-6 collection)')
     parser.add_argument('--environment', default=str(ENVIRONMENT), help='private environment file with passwords')
     parser.add_argument('folder')
     parser.add_argument('requests', nargs='*')
