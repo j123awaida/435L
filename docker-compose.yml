@@ -1,15 +1,16 @@
-# Sprint II deployment of Services 4-6 (Mohamad Nasrallah) and the services they depend on.
+# Sprint II deployment of all nine services (Hasan Nasrallah 1-3, Mohamad Nasrallah 4-6,
+# Joseph Awaida 7-9), the mock notification provider and the notification worker.
 #
-#   docker compose up -d --build                     Services 4, 5, 6 + identity (Service 1)
+#   docker compose up -d --build                     every service, the provider and the worker
 #   docker compose --profile setup run --rm seed     create demo accounts and threat indicators
-#   docker compose --profile team up -d              also run Services 2, 3 and 7 (report sources)
 #   docker compose ps | logs | stop | start | down
 #
 # Every container joins the private "security-net" bridge network and reaches the others by
 # service name (Docker's embedded DNS). Host ports are 1xxxx so they never collide with services
 # started locally on 8000-8009; container ports keep each service's documented port.
-# Nothing secret is set here: tunables come from the environment or an optional .env file
-# (see .env.example) and demo passwords are generated at seed time, stored only as hashes.
+# Nothing secret is set here: tunables and the provider API key come from the environment or a
+# git-ignored .env file (see .env.example); demo passwords are generated at seed time and stored
+# only as PBKDF2 hashes.
 
 name: mohammad-sprint2
 
@@ -17,6 +18,7 @@ x-database: &database
   DATABASE_PATH: /srv/data/security.sqlite3
   # Seconds to wait on a locked database before answering 503 Service Unavailable.
   DATABASE_BUSY_TIMEOUT: ${DATABASE_BUSY_TIMEOUT:-3}
+  ENABLE_FAULT_INJECTION: ${ENABLE_FAULT_INJECTION:-false}
 
 x-service: &service
   restart: unless-stopped
@@ -25,22 +27,50 @@ x-service: &service
   networks:
     - security-net
 
+x-needs-identity: &needs-identity
+  identity:
+    condition: service_healthy
+
 services:
+  # ---------------------------------------------------------------- Hasan Nasrallah: Services 1-3
   identity:
     <<: *service
     build:
       context: .
-      dockerfile: deploy/team-service.Dockerfile
-      args:
-        APP_MODULE: app.users:app
-        SERVICE_PORT: "8000"
-        HEALTH_PATH: /Hassan-Nasrallah/health
-    image: mohammad/team-service:2.0.0
+      dockerfile: services/identity/Dockerfile
+    image: team435l/identity:2.0.0
     environment:
       <<: *database
+      MFA_REQUIRED_ROLES: ${MFA_REQUIRED_ROLES:-}
     ports:
       - "${IDENTITY_HOST_PORT:-18000}:8000"
 
+  assets:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/asset_management/Dockerfile
+    image: team435l/asset-management:2.0.0
+    environment:
+      <<: *database
+    ports:
+      - "${ASSETS_HOST_PORT:-18002}:8002"
+    depends_on: *needs-identity
+
+  incidents:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/incident_management/Dockerfile
+    image: team435l/incident-management:2.0.0
+    environment:
+      <<: *database
+      READINESS_OUTBOX_MAX_AGE_SECONDS: ${READINESS_OUTBOX_MAX_AGE_SECONDS:-300}
+    ports:
+      - "${INCIDENTS_HOST_PORT:-18003}:8003"
+    depends_on: *needs-identity
+
+  # ---------------------------------------------------------------- Mohamad Nasrallah: Services 4-6
   threat-intelligence:
     <<: *service
     build:
@@ -49,12 +79,9 @@ services:
     image: mohammad/threat-intelligence:2.0.0
     environment:
       <<: *database
-      ENABLE_FAULT_INJECTION: ${ENABLE_FAULT_INJECTION:-false}
     ports:
       - "${THREATS_HOST_PORT:-18004}:8004"
-    depends_on:
-      identity:
-        condition: service_healthy
+    depends_on: *needs-identity
 
   audit-logging:
     <<: *service
@@ -66,12 +93,9 @@ services:
       <<: *database
       LOG_INGEST_RATE_LIMIT: ${LOG_INGEST_RATE_LIMIT:-120/60}
       LOG_SEARCH_RATE_LIMIT: ${LOG_SEARCH_RATE_LIMIT:-30/60}
-      ENABLE_FAULT_INJECTION: ${ENABLE_FAULT_INJECTION:-false}
     ports:
       - "${LOGS_HOST_PORT:-18005}:8005"
-    depends_on:
-      identity:
-        condition: service_healthy
+    depends_on: *needs-identity
 
   security-reports:
     <<: *service
@@ -93,7 +117,6 @@ services:
       CIRCUIT_FAILURE_THRESHOLD: ${CIRCUIT_FAILURE_THRESHOLD:-3}
       CIRCUIT_RECOVERY_SECONDS: ${CIRCUIT_RECOVERY_SECONDS:-30}
       REPORT_RATE_LIMIT: ${REPORT_RATE_LIMIT:-10/60}
-      ENABLE_FAULT_INJECTION: ${ENABLE_FAULT_INJECTION:-false}
     ports:
       - "${REPORTS_HOST_PORT:-18006}:8006"
     depends_on:
@@ -102,6 +125,84 @@ services:
       threat-intelligence:
         condition: service_healthy
       audit-logging:
+        condition: service_healthy
+
+  # ---------------------------------------------------------------- Joseph Awaida: Services 7-9
+  vulnerabilities:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/vulnerability_management/Dockerfile
+    image: team435l/vulnerability-management:2.0.0
+    environment:
+      <<: *database
+    ports:
+      - "${VULNERABILITIES_HOST_PORT:-18007}:8007"
+    depends_on: *needs-identity
+
+  notifications:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/notification_management/Dockerfile
+    image: team435l/notification-management:2.0.0
+    environment:
+      <<: *database
+      NOTIFY_PROVIDER_URL: http://mock-provider:9100
+      # Empty unless set in .env: the dispatch endpoint then answers 503 "not configured".
+      NOTIFY_PROVIDER_API_KEY: ${NOTIFY_PROVIDER_API_KEY:-}
+      NOTIFY_PROVIDER_MIN_SEVERITY: ${NOTIFY_PROVIDER_MIN_SEVERITY:-High}
+      NOTIFY_PROVIDER_MAX_ATTEMPTS: ${NOTIFY_PROVIDER_MAX_ATTEMPTS:-3}
+    ports:
+      - "${NOTIFICATIONS_HOST_PORT:-18008}:8008"
+    depends_on: *needs-identity
+
+  playbooks:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/playbook_management/Dockerfile
+    image: team435l/playbook-management:2.0.0
+    environment:
+      <<: *database
+      WORKFLOW_STALE_MINUTES: ${WORKFLOW_STALE_MINUTES:-60}
+    ports:
+      - "${PLAYBOOKS_HOST_PORT:-18009}:8009"
+    depends_on: *needs-identity
+
+  # Test double for a third-party e-mail/SMS API (Service 8's provider).
+  mock-provider:
+    build:
+      context: .
+      dockerfile: deploy/mock-provider.Dockerfile
+    image: team435l/mock-provider:1.0.0
+    restart: unless-stopped
+    environment:
+      MOCK_PROVIDER_API_KEY: ${MOCK_PROVIDER_API_KEY:-}
+    ports:
+      - "${PROVIDER_HOST_PORT:-19100}:9100"
+    networks:
+      - security-net
+
+  # Delivers queued incident and vulnerability alerts to Service 8 over HTTP with retries.
+  worker:
+    <<: *service
+    build:
+      context: .
+      dockerfile: deploy/team-service.Dockerfile
+    image: mohammad/team-service:2.0.0
+    command: ["python", "-m", "scripts.notification_worker"]
+    environment:
+      <<: *database
+      IDENTITY_LOGIN_URL: http://identity:8000/Hassan-Nasrallah/users/login
+      NOTIFICATIONS_API_URL: http://notifications:8008/Joseph-Awaida/notifications
+      WORKFLOW_SCAN_ENABLED: ${WORKFLOW_SCAN_ENABLED:-false}
+    healthcheck:
+      disable: true
+    depends_on:
+      identity:
+        condition: service_healthy
+      notifications:
         condition: service_healthy
 
   # One-off job: demo accounts (random passwords, stored hashed) and threat indicators.
@@ -115,48 +216,7 @@ services:
     networks:
       - security-net
     command: ["sh", "-c", "python -m scripts.seed_hassan && python -m scripts.seed_mohammad"]
-    depends_on:
-      identity:
-        condition: service_healthy
-
-  # Teammates' services that Service 6 reports on (optional; without them the breakers open
-  # and reports fall back to the shared database).
-  assets:
-    <<: *service
-    profiles: ["team"]
-    image: mohammad/team-service:2.0.0
-    environment:
-      <<: *database
-      APP_MODULE: app.assets:app
-      SERVICE_PORT: "8002"
-    depends_on:
-      identity:
-        condition: service_healthy
-
-  incidents:
-    <<: *service
-    profiles: ["team"]
-    image: mohammad/team-service:2.0.0
-    environment:
-      <<: *database
-      APP_MODULE: app.incidents:app
-      SERVICE_PORT: "8003"
-    depends_on:
-      identity:
-        condition: service_healthy
-
-  vulnerabilities:
-    <<: *service
-    profiles: ["team"]
-    image: mohammad/team-service:2.0.0
-    environment:
-      <<: *database
-      APP_MODULE: app.vulnerabilities:app
-      SERVICE_PORT: "8007"
-      HEALTH_PATH: /Joseph-Awaida/health
-    depends_on:
-      identity:
-        condition: service_healthy
+    depends_on: *needs-identity
 
 volumes:
   security-data:

@@ -29,8 +29,8 @@ OPTIONS = ['--reporters', 'cli', '--reporter-cli-no-summary', '--reporter-cli-no
            '--disable-unicode']
 
 
-def newman(collection_path, *extra, environment=ENVIRONMENT):
-    return subprocess.call(NEWMAN + [str(collection_path), '-e', str(environment)] + OPTIONS + list(extra),
+def newman(collection_path, *extra, environment=None):
+    return subprocess.call(NEWMAN + [str(collection_path), '-e', str(environment or ENVIRONMENT)] + OPTIONS + list(extra),
                            shell=sys.platform == 'win32')
 
 
@@ -38,11 +38,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--lock-database', type=float, metavar='SECONDS',
                         help='hold an exclusive database lock (inside Docker) after login for SECONDS')
+    parser.add_argument('--collection', default=str(COLLECTION), help='collection file (default: Mohamad's)')
+    parser.add_argument('--environment', default=str(ENVIRONMENT), help='private environment file with passwords')
     parser.add_argument('folder')
     parser.add_argument('requests', nargs='*')
     args = parser.parse_args()
 
-    collection = json.loads(COLLECTION.read_text(encoding='utf-8'))
+    global ENVIRONMENT
+    ENVIRONMENT = Path(args.environment)
+    collection = json.loads(Path(args.collection).read_text(encoding='utf-8'))
     folders = {f['name']: f for f in collection['item']}
     selected = folders[args.folder]
     if args.requests:
