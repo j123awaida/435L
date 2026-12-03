@@ -1,0 +1,38 @@
+         1539941 function calls (1530663 primitive calls) in 8.890 seconds
+
+   Ordered by: internal time
+   List reduced from 723 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        8    4.006    0.501    4.006    0.501 {built-in method _hashlib.pbkdf2_hmac}
+     1708    1.045    0.001    1.045    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      636    0.609    0.001    0.609    0.001 {method 'commit' of 'sqlite3.Connection' objects}
+     2544    0.529    0.000    0.531    0.000 {built-in method nt.stat}
+      636    0.211    0.000    0.232    0.000 {built-in method _sqlite3.connect}
+      636    0.159    0.000    0.160    0.000 {built-in method nt.mkdir}
+      636    0.102    0.000    0.102    0.000 {method 'close' of 'sqlite3.Connection' objects}
+     9540    0.088    0.000    0.130    0.000 <frozen importlib._bootstrap_external>:101(_path_join)
+     7620    0.061    0.000    8.845    0.001 base_events.py:1970(_run_once)
+    13010    0.038    0.000    8.686    0.001 {method 'run' of '_contextvars.Context' objects}
+99932/99296    0.034    0.000    0.050    0.000 {built-in method builtins.isinstance}
+     1908    0.031    0.000    0.612    0.000 <frozen importlib._bootstrap_external>:1624(find_spec)
+    13010    0.026    0.000    0.047    0.000 base_events.py:852(_call_soon)
+     5406    0.024    0.000    0.400    0.000 base.py:101(__call__)
+  758/318    0.022    0.000    0.536    0.002 utils.py:586(solve_dependencies)
+     7620    0.022    0.000    0.048    0.000 windows_events.py:762(_poll)
+    52488    0.021    0.000    0.021    0.000 {method 'get' of 'dict' objects}
+      636    0.021    0.000    0.095    0.000 routing.py:1785(_match)
+     4134    0.020    0.000    0.099    0.000 memory.py:115(receive)
+     3804    0.019    0.000    0.034    0.000 _asyncio.py:422(__enter__)
+      656    0.019    0.000    0.113    0.000 _urlparse.py:213(urlparse)
+    13010    0.019    0.000    8.705    0.001 events.py:87(_run)
+      626    0.019    0.000    0.019    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+     1272    0.018    0.000    1.292    0.001 db.py:8(connect)
+      792    0.017    0.000    6.693    0.008 routing.py:428(app)
+     4192    0.017    0.000    0.033    0.000 routing.py:1560(matches)
+     7938    0.017    0.000    0.017    0.000 {built-in method _overlapped.GetQueuedCompletionStatus}
+       20    0.017    0.001    0.143    0.007 users.py:194(list_users)
+    13010    0.017    0.000    0.067    0.000 base_events.py:823(call_soon)
+     3804    0.017    0.000    0.039    0.000 _asyncio.py:453(__exit__)
+
+

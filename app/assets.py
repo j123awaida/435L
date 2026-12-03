@@ -17,6 +17,9 @@ ASSET_SELECT = '''SELECT a.id,a.name,a.owner_id,p.asset_type,p.ip_address,p.oper
  p.department,p.location,p.criticality,p.status,p.created_at FROM assets a
  LEFT JOIN asset_profiles p ON p.asset_id=a.id'''
 
+NEXT_ASSET_ID = '''SELECT MAX(COALESCE((SELECT MAX(id) FROM assets),0),
+ COALESCE((SELECT MAX(asset_id) FROM asset_history),0))+1'''
+
 def asset_record(db, id):
     row = db.execute(ASSET_SELECT + ' WHERE a.id=?', (id,)).fetchone()
     if row is None:
@@ -39,7 +42,8 @@ def create(body: AssetCreate, user=Depends(allowed('admin'))):
         check_owner(db, body.owner_id)
         # Existing assets use INTEGER PRIMARY KEY, which may reuse a deleted ID.
         # Allocate beyond retained history so a new asset cannot inherit old snapshots.
-        next_id = db.execute('SELECT COALESCE(MAX(id),0)+1 FROM (SELECT id FROM assets UNION ALL SELECT asset_id AS id FROM asset_history)').fetchone()[0]
+        # Sprint II optimization: each MAX() reads one end of an index instead of scanning the history.
+        next_id = db.execute(NEXT_ASSET_ID).fetchone()[0]
         cursor = db.execute('INSERT INTO assets(id,name,owner_id) VALUES(?,?,?)', (next_id, body.name, body.owner_id))
         fields = body.model_dump(exclude={'name', 'owner_id'}) | {'asset_id': cursor.lastrowid, 'created_at': now()}
         db.execute('INSERT INTO asset_profiles(' + ','.join(fields) + ') VALUES(' + ','.join('?' for _ in fields) + ')', tuple(fields.values()))

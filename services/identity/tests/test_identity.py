@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from app import db, mfa, users
 from app.auth import hash_password
 from app.sprint123_models import PREFIX, Register
-from services.testing_support import assert_error, bearer
+from services.testing_support import assert_error, bearer, query_plan
 
 URL = PREFIX + '/users'
 PASSWORD = 'CorrectPassword123!'
@@ -261,3 +261,22 @@ def test_not_ready_when_the_database_is_unavailable(api, monkeypatch, tmp_path):
     response = api.get(PREFIX + '/ready')
     assert response.status_code == 503 and response.json()['status'] == 'not_ready'
     assert response.headers['Retry-After'] == '10' and response.json()['checks']['database']['status'] == 'fail'
+
+
+# ----------------------------------------------------------------------------- Sprint II optimization
+
+@pytest.mark.parametrize('identifier', ['login.tester', 'login.tester@example.test', 'LOGIN.TESTER@EXAMPLE.TEST'])
+def test_login_accepts_username_or_email_in_any_case(api, account, identifier):
+    assert login(api, identifier).json()['user_id'] == account['id']
+
+
+def test_login_lookup_never_scans_the_account_tables(database):
+    executed = []
+    with db.connect() as conn:
+        conn.set_trace_callback(executed.append)
+        assert users.find_login_account(conn, 'nobody') is None
+        conn.set_trace_callback(None)
+    lookups = [sql for sql in executed if sql.startswith('SELECT')]
+    assert len(lookups) == 2
+    for sql in lookups:
+        assert 'SCAN' not in query_plan(sql), query_plan(sql)

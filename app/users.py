@@ -55,15 +55,22 @@ def register(body: Register, request: Request, actor=Depends(optional_identity))
     audit(result['id'], 'Registration', 'User account created', app.title)
     return result
 
+def find_login_account(db, identifier):
+    # Sprint II optimization: one OR across two joined tables cannot use either unique index and scanned
+    # every account. Two lookups each use an index. Usernames cannot contain '@', so they never overlap.
+    user = db.execute('SELECT * FROM users WHERE username=?', (identifier,)).fetchone()
+    if user is None:
+        user = db.execute('SELECT u.* FROM user_profiles p JOIN users u ON u.id=p.user_id WHERE p.email=?',
+                          (identifier,)).fetchone()  # the column's NOCASE collation applies
+    return user
+
 @r.post('/login', response_model=TokenRecord, summary='Authenticate account',
         description='Username or email and password produce a one-hour bearer session. Only a token hash is stored. Inactive/suspended accounts return 401.')
 def login(body: UserLogin):
     with connect() as db:
         # Serialize login with role/status/deletion changes so stale sessions cannot be issued.
         db.execute('BEGIN IMMEDIATE')
-        user = db.execute('''SELECT u.* FROM users u LEFT JOIN user_profiles p ON p.user_id=u.id
-                             WHERE u.username=? OR p.email=? COLLATE NOCASE''',
-                          (body.username, body.username)).fetchone()
+        user = find_login_account(db, body.username)
         valid = user is not None and verify_password(body.password, user['password_hash']) and user['account_status'] == 'Active'
         mfa_problem = None
         if valid:

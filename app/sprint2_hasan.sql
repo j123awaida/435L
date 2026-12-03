@@ -21,3 +21,9 @@ CREATE TABLE IF NOT EXISTS favorites (
  created_at TEXT NOT NULL,
  UNIQUE(user_id, item_type, item_id)
 );
+
+-- Profiling-driven optimizations (requirement 4).
+-- Service 2: the next-id lookup takes MAX(asset_id), and the history endpoint filters by asset_id.
+CREATE INDEX IF NOT EXISTS asset_history_by_asset ON asset_history(asset_id);
+-- Service 3: retrieving an incident reads only its own notes.
+CREATE INDEX IF NOT EXISTS investigation_notes_by_incident ON investigation_notes(incident_id);

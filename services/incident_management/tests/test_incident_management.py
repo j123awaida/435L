@@ -12,7 +12,7 @@ import pytest
 from pydantic import ValidationError
 from app import db, incidents
 from app.sprint123_models import PREFIX, FavoriteCreate, IncidentCreate, StatusChange
-from services.testing_support import assert_error, bearer
+from services.testing_support import assert_error, bearer, query_plan
 
 URL = PREFIX + '/incidents'
 FAVORITES = PREFIX + '/favorites'
@@ -202,3 +202,10 @@ def test_stuck_notifications_degrade_without_failing_readiness(api, incident):
     response = api.get(PREFIX + '/ready')
     assert response.status_code == 200 and response.json()['status'] == 'degraded'
     assert '1 pending' in response.json()['checks']['notification_outbox']['detail']
+
+
+# ----------------------------------------------------------------------------- Sprint II optimization
+
+def test_incident_notes_are_read_through_the_index(api):
+    plan = query_plan('SELECT * FROM investigation_notes WHERE incident_id=? ORDER BY id', (1,))
+    assert 'investigation_notes_by_incident' in plan and 'TEMP B-TREE' not in plan

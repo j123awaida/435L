@@ -9,7 +9,7 @@ import pytest
 from pydantic import ValidationError
 from app import assets, db
 from app.sprint123_models import PREFIX, AssetCreate, AssetUpdate
-from services.testing_support import assert_error, bearer
+from services.testing_support import assert_error, bearer, query_plan
 
 URL = PREFIX + '/assets'
 
@@ -181,3 +181,14 @@ def test_not_ready_while_another_writer_holds_the_lock(api, database, monkeypatc
         holder.close()
     assert response.status_code == 503 and response.json()['checks']['writable']['status'] == 'fail'
     assert api.get(PREFIX + '/ready').status_code == 200, 'ready again once the lock is released'
+
+
+# ----------------------------------------------------------------------------- Sprint II optimization
+
+def test_next_identifier_and_history_use_the_index(api, stored):
+    assert 'asset_history_by_asset' in query_plan(assets.NEXT_ASSET_ID)
+    assert 'asset_history_by_asset' in query_plan('SELECT * FROM asset_history WHERE asset_id=? ORDER BY id', (1,))
+
+
+def test_first_asset_of_an_empty_database_is_number_one(api, asset):
+    assert api.post(URL, json=asset(), headers=bearer('admin')).json()['id'] == 1

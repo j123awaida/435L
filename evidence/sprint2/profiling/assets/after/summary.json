@@ -1,0 +1,35 @@
+{
+  "service": "assets",
+  "label": "after",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "memory_gib": 15.7,
+    "threat_rows": 5000,
+    "audit_rows": 50000,
+    "seed": 435,
+    "measured_at": "2026-12-03T10:19:27.142640+00:00",
+    "dataset": {
+      "assets": 20000,
+      "history": 40000
+    }
+  },
+  "workload_seconds": {
+    "runs": [
+      4.1032,
+      3.7567,
+      4.5202,
+      3.9243,
+      3.9385
+    ],
+    "median": 3.9385,
+    "min": 3.7567
+  },
+  "memory_mib": {
+    "baseline": 63.57,
+    "peak": 66.0,
+    "growth": 2.43
+  }
+}
