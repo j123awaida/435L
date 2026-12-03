@@ -2,20 +2,20 @@ Filename: C:\Users\hasan\University\E4 fall\EECE435L\435L\app\assets.py
 
 Line #    Mem usage    Increment  Occurrences   Line Contents
 =============================================================
-    38    64.90 MiB    -6.94 MiB         100   @r.post('', status_code=201, response_model=AssetRecord, summary='Add organizational asset', description='Administrator only. Validates owner, IP address, type, criticality and status; records an immutable initial snapshot.')
+    38    64.85 MiB   -33.90 MiB         100   @r.post('', status_code=201, response_model=AssetRecord, summary='Add organizational asset', description='Administrator only. Validates owner, IP address, type, criticality and status; records an immutable initial snapshot.')
     39                                         def create(body: AssetCreate, user=Depends(allowed('admin'))):
-    40    64.90 MiB  -143.16 MiB         200       with connect() as db:
-    41    64.90 MiB   -71.76 MiB         100           db.execute('BEGIN IMMEDIATE')
-    42    64.90 MiB   -71.76 MiB         100           check_owner(db, body.owner_id)
+    40    64.85 MiB  -196.85 MiB         200       with connect() as db:
+    41    64.85 MiB   -98.55 MiB         100           db.execute('BEGIN IMMEDIATE')
+    42    64.85 MiB   -98.54 MiB         100           check_owner(db, body.owner_id)
     43                                                 # Existing assets use INTEGER PRIMARY KEY, which may reuse a deleted ID.
     44                                                 # Allocate beyond retained history so a new asset cannot inherit old snapshots.
     45                                                 # Sprint II optimization: each MAX() reads one end of an index instead of scanning the history.
-    46    64.90 MiB   -71.76 MiB         100           next_id = db.execute(NEXT_ASSET_ID).fetchone()[0]
-    47    64.90 MiB   -71.76 MiB         100           cursor = db.execute('INSERT INTO assets(id,name,owner_id) VALUES(?,?,?)', (next_id, body.name, body.owner_id))
-    48    64.90 MiB   -71.76 MiB         100           fields = body.model_dump(exclude={'name', 'owner_id'}) | {'asset_id': cursor.lastrowid, 'created_at': now()}
-    49    64.90 MiB -1506.56 MiB        2100           db.execute('INSERT INTO asset_profiles(' + ','.join(fields) + ') VALUES(' + ','.join('?' for _ in fields) + ')', tuple(fields.values()))
-    50    64.90 MiB   -71.39 MiB         100           record = asset_record(db, cursor.lastrowid)
-    51    64.90 MiB   -71.39 MiB         100           history(db, record, user['id'], 'Created')
-    52    64.90 MiB   -71.39 MiB         100           return record
+    46    64.85 MiB   -98.55 MiB         100           next_id = db.execute(NEXT_ASSET_ID).fetchone()[0]
+    47    64.85 MiB   -98.55 MiB         100           cursor = db.execute('INSERT INTO assets(id,name,owner_id) VALUES(?,?,?)', (next_id, body.name, body.owner_id))
+    48    64.85 MiB   -98.55 MiB         100           fields = body.model_dump(exclude={'name', 'owner_id'}) | {'asset_id': cursor.lastrowid, 'created_at': now()}
+    49    64.85 MiB -2069.05 MiB        2100           db.execute('INSERT INTO asset_profiles(' + ','.join(fields) + ') VALUES(' + ','.join('?' for _ in fields) + ')', tuple(fields.values()))
+    50    64.85 MiB   -98.30 MiB         100           record = asset_record(db, cursor.lastrowid)
+    51    64.85 MiB   -98.30 MiB         100           history(db, record, user['id'], 'Created')
+    52    64.85 MiB   -98.30 MiB         100           return record
 
 

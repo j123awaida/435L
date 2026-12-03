@@ -2,35 +2,35 @@ Filename: C:\Users\hasan\University\E4 fall\EECE435L\435L\app\users.py
 
 Line #    Mem usage    Increment  Occurrences   Line Contents
 =============================================================
-    67    62.82 MiB    62.80 MiB         158   @r.post('/login', response_model=TokenRecord, summary='Authenticate account',
+    67    62.94 MiB    62.89 MiB         158   @r.post('/login', response_model=TokenRecord, summary='Authenticate account',
     68                                                 description='Username or email and password produce a one-hour bearer session. Only a token hash is stored. Inactive/suspended accounts return 401.')
     69                                         def login(body: UserLogin):
-    70    62.82 MiB     0.00 MiB         316       with connect() as db:
+    70    62.94 MiB     0.00 MiB         316       with connect() as db:
     71                                                 # Serialize login with role/status/deletion changes so stale sessions cannot be issued.
-    72    62.82 MiB     0.02 MiB         158           db.execute('BEGIN IMMEDIATE')
-    73    62.82 MiB     0.00 MiB         158           user = find_login_account(db, body.username)
-    74    62.82 MiB     0.00 MiB         158           valid = user is not None and verify_password(body.password, user['password_hash']) and user['account_status'] == 'Active'
-    75    62.82 MiB     0.00 MiB         158           mfa_problem = None
-    76    62.82 MiB     0.00 MiB         158           if valid:
-    77    62.82 MiB     0.00 MiB           8               enrolment = db.execute('SELECT * FROM user_mfa WHERE user_id=? AND enabled_at IS NOT NULL', (user['id'],)).fetchone()
-    78    62.82 MiB     0.00 MiB           8               if enrolment is not None:
+    72    62.94 MiB     0.04 MiB         158           db.execute('BEGIN IMMEDIATE')
+    73    62.94 MiB     0.00 MiB         158           user = find_login_account(db, body.username)
+    74    62.94 MiB     0.00 MiB         158           valid = user is not None and verify_password(body.password, user['password_hash']) and user['account_status'] == 'Active'
+    75    62.94 MiB     0.00 MiB         158           mfa_problem = None
+    76    62.94 MiB     0.00 MiB         158           if valid:
+    77    62.92 MiB     0.00 MiB           8               enrolment = db.execute('SELECT * FROM user_mfa WHERE user_id=? AND enabled_at IS NOT NULL', (user['id'],)).fetchone()
+    78    62.92 MiB     0.00 MiB           8               if enrolment is not None:
     79                                                         step = mfa.matching_step(enrolment['secret'], body.otp, last_used_step=enrolment['last_used_step'])
     80                                                         if step is None:
     81                                                             valid, mfa_problem = False, 'MFA code required' if body.otp is None else 'Invalid or expired MFA code'
     82                                                         else:
     83                                                             db.execute('UPDATE user_mfa SET last_used_step=? WHERE user_id=?', (step, user['id']))
-    84    62.82 MiB     0.00 MiB         158           if valid:
-    85    62.82 MiB     0.00 MiB           8               token = secrets.token_urlsafe(48)
-    86    62.82 MiB     0.00 MiB          16               db.execute('INSERT INTO sessions VALUES(?,?,?)',
-    87    62.82 MiB     0.00 MiB           8                          (hashlib.sha256(token.encode()).hexdigest(), user['id'], time.time() + 3600))
-    88    62.82 MiB     0.00 MiB           8               db.execute('UPDATE user_profiles SET last_login_at=? WHERE user_id=?', (now(), user['id']))
-    89    62.82 MiB     0.00 MiB         158       if not valid:
-    90    62.82 MiB     0.00 MiB         150           if mfa_problem:
+    84    62.94 MiB     0.00 MiB         158           if valid:
+    85    62.92 MiB     0.00 MiB           8               token = secrets.token_urlsafe(48)
+    86    62.92 MiB     0.00 MiB          16               db.execute('INSERT INTO sessions VALUES(?,?,?)',
+    87    62.92 MiB     0.00 MiB           8                          (hashlib.sha256(token.encode()).hexdigest(), user['id'], time.time() + 3600))
+    88    62.92 MiB     0.00 MiB           8               db.execute('UPDATE user_profiles SET last_login_at=? WHERE user_id=?', (now(), user['id']))
+    89    62.94 MiB     0.00 MiB         158       if not valid:
+    90    62.94 MiB     0.00 MiB         150           if mfa_problem:
     91                                                     audit(user['id'], 'Login failed', f'Second factor rejected: {mfa_problem}', app.title, 'Warning')
     92                                                     raise HTTPException(401, mfa_problem, headers={'WWW-Authenticate': 'Bearer'})
-    93    62.82 MiB     0.00 MiB         150           audit(None, 'Login failed', 'Invalid credentials or inactive account', app.title, 'Warning')
-    94    62.82 MiB     0.00 MiB         150           raise HTTPException(401, 'Invalid credentials or inactive account', headers={'WWW-Authenticate': 'Bearer'})
-    95    62.82 MiB     0.00 MiB           8       audit(user['id'], 'Login', 'Successful authentication', app.title)
-    96    62.82 MiB     0.00 MiB           8       return {'access_token': token, 'token_type': 'bearer', 'expires_in': 3600, 'user_id': user['id'], 'role': user['role']}
+    93    62.94 MiB     0.00 MiB         150           audit(None, 'Login failed', 'Invalid credentials or inactive account', app.title, 'Warning')
+    94    62.94 MiB     0.00 MiB         150           raise HTTPException(401, 'Invalid credentials or inactive account', headers={'WWW-Authenticate': 'Bearer'})
+    95    62.92 MiB     0.00 MiB           8       audit(user['id'], 'Login', 'Successful authentication', app.title)
+    96    62.92 MiB     0.00 MiB           8       return {'access_token': token, 'token_type': 'bearer', 'expires_in': 3600, 'user_id': user['id'], 'role': user['role']}
 
 

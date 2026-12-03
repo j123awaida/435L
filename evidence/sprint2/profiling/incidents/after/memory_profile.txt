@@ -2,11 +2,11 @@ Filename: C:\Users\hasan\University\E4 fall\EECE435L\435L\app\incidents.py
 
 Line #    Mem usage    Increment  Occurrences   Line Contents
 =============================================================
-    55    62.71 MiB    62.69 MiB         200   @r.get('/{id}', response_model=IncidentDetail, summary='Retrieve incident and notes', description='Applies reporter/assigned-analyst ownership checks. Employees can track their incident status; private investigation notes are returned only to security staff/auditors.')
+    55    62.98 MiB    62.98 MiB         200   @r.get('/{id}', response_model=IncidentDetail, summary='Retrieve incident and notes', description='Applies reporter/assigned-analyst ownership checks. Employees can track their incident status; private investigation notes are returned only to security staff/auditors.')
     56                                         def retrieve(id: int, request: Request, user=Depends(read)):
-    57    62.71 MiB     0.02 MiB         200       record = check_access(id, request, user)
-    58    62.71 MiB     0.00 MiB         400       with connect() as db:
-    59    62.71 MiB     0.00 MiB         802           record['investigation_notes'] = [] if user['role'] == 'employee' else [dict(row) for row in db.execute('SELECT * FROM investigation_notes WHERE incident_id=? ORDER BY id', (id,))]
-    60    62.71 MiB     0.00 MiB         200       return record
+    57    62.98 MiB     0.00 MiB         200       record = check_access(id, request, user)
+    58    62.98 MiB     0.00 MiB         400       with connect() as db:
+    59    62.98 MiB     0.00 MiB         802           record['investigation_notes'] = [] if user['role'] == 'employee' else [dict(row) for row in db.execute('SELECT * FROM investigation_notes WHERE incident_id=? ORDER BY id', (id,))]
+    60    62.98 MiB     0.00 MiB         200       return record
 
 

@@ -1,38 +1,38 @@
-         1406762 function calls (1397522 primitive calls) in 10.706 seconds
+         1406762 function calls (1397522 primitive calls) in 6.120 seconds
 
    Ordered by: internal time
    List reduced from 738 to 30 due to restriction <30>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-     2320    5.091    0.002    5.091    0.002 {method 'execute' of 'sqlite3.Connection' objects}
-       60    1.385    0.023    1.385    0.023 {method 'fetchall' of 'sqlite3.Cursor' objects}
-      700    1.020    0.001    1.020    0.001 {method 'commit' of 'sqlite3.Connection' objects}
-     2380    0.485    0.000    0.486    0.000 {built-in method nt.stat}
-      700    0.214    0.000    0.236    0.000 {built-in method _sqlite3.connect}
-      700    0.164    0.000    0.165    0.000 {built-in method nt.mkdir}
-      700    0.131    0.000    0.131    0.000 {method 'close' of 'sqlite3.Connection' objects}
-     8400    0.082    0.000    0.120    0.000 <frozen importlib._bootstrap_external>:101(_path_join)
-     6720    0.055    0.000   10.666    0.002 base_events.py:1970(_run_once)
-    11480    0.039    0.000   10.522    0.001 {method 'run' of '_contextvars.Context' objects}
- 2380/980    0.037    0.000    0.179    0.000 requests.py:235(stream)
- 1120/280    0.035    0.000    0.838    0.003 utils.py:586(solve_dependencies)
-     5040    0.032    0.000    0.059    0.000 _asyncio.py:1932(wait)
-     4760    0.031    0.000    1.494    0.000 base.py:101(__call__)
-87442/86882    0.030    0.000    0.040    0.000 {built-in method builtins.isinstance}
-      920    0.027    0.000    0.032    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
-     1680    0.027    0.000    0.543    0.000 <frozen importlib._bootstrap_external>:1624(find_spec)
-    11480    0.024    0.000    0.043    0.000 base_events.py:852(_call_soon)
-     2520    0.022    0.000    0.066    0.000 _asyncio.py:800(__aexit__)
-     6720    0.020    0.000    0.044    0.000 windows_events.py:762(_poll)
-      700    0.020    0.000    7.620    0.011 routing.py:428(app)
-     3360    0.018    0.000    0.030    0.000 _asyncio.py:422(__enter__)
-    11480    0.017    0.000   10.539    0.001 events.py:87(_run)
-     3640    0.017    0.000    0.091    0.000 memory.py:115(receive)
-      580    0.017    0.000    0.093    0.000 _urlparse.py:213(urlparse)
-    39270    0.016    0.000    0.016    0.000 {method 'get' of 'dict' objects}
-     3360    0.016    0.000    0.037    0.000 _asyncio.py:453(__exit__)
-     1400    0.016    0.000    1.752    0.001 db.py:8(connect)
-     7000    0.016    0.000    0.016    0.000 {built-in method _overlapped.GetQueuedCompletionStatus}
-    11480    0.015    0.000    0.061    0.000 base_events.py:823(call_soon)
+     2320    2.616    0.001    2.616    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      700    0.732    0.001    0.732    0.001 {method 'commit' of 'sqlite3.Connection' objects}
+       60    0.713    0.012    0.713    0.012 {method 'fetchall' of 'sqlite3.Cursor' objects}
+     2380    0.255    0.000    0.256    0.000 {built-in method nt.stat}
+      700    0.120    0.000    0.136    0.000 {built-in method _sqlite3.connect}
+      700    0.108    0.000    0.109    0.000 {built-in method nt.mkdir}
+      700    0.081    0.000    0.081    0.000 {method 'close' of 'sqlite3.Connection' objects}
+     8400    0.048    0.000    0.072    0.000 <frozen importlib._bootstrap_external>:101(_path_join)
+     6720    0.038    0.000    6.090    0.001 base_events.py:1970(_run_once)
+ 1120/280    0.024    0.000    0.545    0.002 utils.py:586(solve_dependencies)
+    11480    0.024    0.000    5.993    0.001 {method 'run' of '_contextvars.Context' objects}
+87442/86882    0.021    0.000    0.028    0.000 {built-in method builtins.isinstance}
+      920    0.019    0.000    0.023    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+     1680    0.016    0.000    0.287    0.000 <frozen importlib._bootstrap_external>:1624(find_spec)
+     4760    0.016    0.000    0.959    0.000 base.py:101(__call__)
+    11480    0.016    0.000    0.030    0.000 base_events.py:852(_call_soon)
+      700    0.015    0.000    4.157    0.006 routing.py:428(app)
+     6720    0.015    0.000    0.028    0.000 windows_events.py:762(_poll)
+     3360    0.013    0.000    0.022    0.000 _asyncio.py:422(__enter__)
+     3640    0.013    0.000    0.063    0.000 memory.py:115(receive)
+     1400    0.013    0.000    1.194    0.001 db.py:8(connect)
+      580    0.012    0.000    0.064    0.000 _urlparse.py:213(urlparse)
+    39270    0.012    0.000    0.012    0.000 {method 'get' of 'dict' objects}
+    11480    0.012    0.000    0.043    0.000 base_events.py:823(call_soon)
+     3360    0.011    0.000    0.025    0.000 _asyncio.py:453(__exit__)
+    11480    0.011    0.000    6.004    0.001 events.py:87(_run)
+     1120    0.010    0.000    0.050    0.000 _asyncio.py:862(_spawn)
+     2520    0.009    0.000    0.039    0.000 _asyncio.py:800(__aexit__)
+    14250    0.009    0.000    0.010    0.000 {built-in method builtins.getattr}
+    41630    0.009    0.000    0.009    0.000 {built-in method builtins.len}
 
 

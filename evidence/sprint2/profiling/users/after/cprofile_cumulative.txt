@@ -1,38 +1,38 @@
-         1539941 function calls (1530663 primitive calls) in 8.890 seconds
+         1539941 function calls (1530663 primitive calls) in 4.876 seconds
 
    Ordered by: cumulative time
    List reduced from 723 to 30 due to restriction <30>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-        1    0.002    0.002    8.893    8.893 profile_services.py:270(users_workload)
-      318    0.002    0.000    8.889    0.028 profile_services.py:73(request)
-      318    0.003    0.000    8.887    0.028 base_events.py:689(run_until_complete)
-      318    0.008    0.000    8.874    0.028 base_events.py:678(run_forever)
-     7620    0.061    0.000    8.845    0.001 base_events.py:1970(_run_once)
-    13010    0.019    0.000    8.705    0.001 events.py:87(_run)
-    13010    0.038    0.000    8.686    0.001 {method 'run' of '_contextvars.Context' objects}
-      158    0.001    0.000    6.734    0.043 profile_services.py:79(post)
-      792    0.017    0.000    6.693    0.008 routing.py:428(app)
-      766    0.003    0.000    6.416    0.008 profile_services.py:54(run_inline)
-      318    0.001    0.000    5.976    0.019 routing.py:363(run_endpoint_function)
-      318    0.003    0.000    5.974    0.019 _api.py:240(_run_sync_endpoint)
-      158    0.004    0.000    5.489    0.035 users.py:67(login)
-        8    0.000    0.000    4.006    0.501 auth.py:20(verify_password)
-        8    4.006    0.501    4.006    0.501 {built-in method _hashlib.pbkdf2_hmac}
-      160    0.001    0.000    2.156    0.013 profile_services.py:76(get)
-     6350    0.012    0.000    1.601    0.000 _tasks.py:322(_run_coro)
-     5086    0.009    0.000    1.560    0.000 base.py:144(coro)
-3962/2056    0.007    0.000    1.392    0.001 _exception_handler.py:31(wrapped_app)
-     1906    0.003    0.000    1.364    0.001 exceptions.py:47(__call__)
-     1906    0.004    0.000    1.357    0.001 asyncexitstack.py:15(__call__)
-     1906    0.003    0.000    1.352    0.001 routing.py:672(__call__)
-     1906    0.007    0.000    1.349    0.001 routing.py:2789(app)
-     2226    0.004    0.000    1.321    0.001 _client.py:1485(request)
-     4134    0.006    0.000    1.299    0.000 {built-in method builtins.next}
-     1272    0.018    0.000    1.292    0.001 db.py:8(connect)
-     1906    0.002    0.000    1.273    0.001 routing.py:1835(handle)
-     1906    0.002    0.000    1.271    0.001 routing.py:2886(handle)
-     1906    0.004    0.000    1.269    0.001 routing.py:1839(_handle_selected)
-     1906    0.003    0.000    1.218    0.001 routing.py:1312(handle)
+        1    0.001    0.001    4.879    4.879 profile_services.py:270(users_workload)
+      318    0.001    0.000    4.876    0.015 profile_services.py:73(request)
+      318    0.002    0.000    4.875    0.015 base_events.py:689(run_until_complete)
+      318    0.004    0.000    4.867    0.015 base_events.py:678(run_forever)
+     7620    0.035    0.000    4.850    0.001 base_events.py:1970(_run_once)
+    13010    0.010    0.000    4.769    0.000 events.py:87(_run)
+    13010    0.021    0.000    4.759    0.000 {method 'run' of '_contextvars.Context' objects}
+      158    0.000    0.000    3.811    0.024 profile_services.py:79(post)
+      792    0.010    0.000    3.680    0.005 routing.py:428(app)
+      766    0.002    0.000    3.510    0.005 profile_services.py:54(run_inline)
+      318    0.001    0.000    3.303    0.010 routing.py:363(run_endpoint_function)
+      318    0.002    0.000    3.302    0.010 _api.py:240(_run_sync_endpoint)
+      158    0.003    0.000    3.074    0.019 users.py:67(login)
+        8    0.000    0.000    2.126    0.266 auth.py:20(verify_password)
+        8    2.126    0.266    2.126    0.266 {built-in method _hashlib.pbkdf2_hmac}
+      160    0.000    0.000    1.066    0.007 profile_services.py:76(get)
+     6350    0.008    0.000    0.832    0.000 _tasks.py:322(_run_coro)
+     5086    0.006    0.000    0.807    0.000 base.py:144(coro)
+     4134    0.004    0.000    0.781    0.000 {built-in method builtins.next}
+     1272    0.009    0.000    0.777    0.001 db.py:8(connect)
+3962/2056    0.004    0.000    0.713    0.000 _exception_handler.py:31(wrapped_app)
+     1906    0.002    0.000    0.692    0.000 exceptions.py:47(__call__)
+     1906    0.002    0.000    0.688    0.000 asyncexitstack.py:15(__call__)
+     1906    0.001    0.000    0.685    0.000 routing.py:672(__call__)
+     1906    0.005    0.000    0.684    0.000 routing.py:2789(app)
+     2226    0.002    0.000    0.679    0.000 _client.py:1485(request)
+      158    0.002    0.000    0.652    0.004 auth.py:25(audit)
+     1906    0.001    0.000    0.641    0.000 routing.py:1835(handle)
+     1906    0.001    0.000    0.640    0.000 routing.py:2886(handle)
+     1906    0.003    0.000    0.638    0.000 routing.py:1839(_handle_selected)
 
 

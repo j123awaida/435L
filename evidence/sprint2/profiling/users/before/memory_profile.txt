@@ -2,37 +2,37 @@ Filename: C:\Users\hasan\University\E4 fall\EECE435L\435L\app\users.py
 
 Line #    Mem usage    Increment  Occurrences   Line Contents
 =============================================================
-    58    65.39 MiB    24.70 MiB         158   @r.post('/login', response_model=TokenRecord, summary='Authenticate account',
+    58    64.86 MiB    59.92 MiB         158   @r.post('/login', response_model=TokenRecord, summary='Authenticate account',
     59                                                 description='Username or email and password produce a one-hour bearer session. Only a token hash is stored. Inactive/suspended accounts return 401.')
     60                                         def login(body: UserLogin):
-    61    65.39 MiB   -73.63 MiB         316       with connect() as db:
+    61    64.86 MiB    -7.28 MiB         316       with connect() as db:
     62                                                 # Serialize login with role/status/deletion changes so stale sessions cannot be issued.
-    63    65.39 MiB   -38.73 MiB         158           db.execute('BEGIN IMMEDIATE')
-    64    65.39 MiB  -108.05 MiB         474           user = db.execute('''SELECT u.* FROM users u LEFT JOIN user_profiles p ON p.user_id=u.id
+    63    64.86 MiB    -3.63 MiB         158           db.execute('BEGIN IMMEDIATE')
+    64    64.86 MiB   -11.02 MiB         474           user = db.execute('''SELECT u.* FROM users u LEFT JOIN user_profiles p ON p.user_id=u.id
     65                                                                      WHERE u.username=? OR p.email=? COLLATE NOCASE''',
-    66    65.39 MiB   -72.30 MiB         316                             (body.username, body.username)).fetchone()
-    67    65.39 MiB   -34.84 MiB         158           valid = user is not None and verify_password(body.password, user['password_hash']) and user['account_status'] == 'Active'
-    68    65.39 MiB   -34.84 MiB         158           mfa_problem = None
-    69    65.39 MiB   -34.84 MiB         158           if valid:
-    70    65.25 MiB     0.00 MiB           8               enrolment = db.execute('SELECT * FROM user_mfa WHERE user_id=? AND enabled_at IS NOT NULL', (user['id'],)).fetchone()
-    71    65.25 MiB     0.00 MiB           8               if enrolment is not None:
+    66    64.86 MiB    -6.07 MiB         316                             (body.username, body.username)).fetchone()
+    67    64.86 MiB    -3.70 MiB         158           valid = user is not None and verify_password(body.password, user['password_hash']) and user['account_status'] == 'Active'
+    68    64.86 MiB    -3.70 MiB         158           mfa_problem = None
+    69    64.86 MiB    -3.70 MiB         158           if valid:
+    70    64.86 MiB     0.00 MiB           8               enrolment = db.execute('SELECT * FROM user_mfa WHERE user_id=? AND enabled_at IS NOT NULL', (user['id'],)).fetchone()
+    71    64.86 MiB     0.00 MiB           8               if enrolment is not None:
     72                                                         step = mfa.matching_step(enrolment['secret'], body.otp, last_used_step=enrolment['last_used_step'])
     73                                                         if step is None:
     74                                                             valid, mfa_problem = False, 'MFA code required' if body.otp is None else 'Invalid or expired MFA code'
     75                                                         else:
     76                                                             db.execute('UPDATE user_mfa SET last_used_step=? WHERE user_id=?', (step, user['id']))
-    77    65.39 MiB   -34.84 MiB         158           if valid:
-    78    65.25 MiB     0.00 MiB           8               token = secrets.token_urlsafe(48)
-    79    65.25 MiB     0.00 MiB          16               db.execute('INSERT INTO sessions VALUES(?,?,?)',
-    80    65.25 MiB     0.00 MiB           8                          (hashlib.sha256(token.encode()).hexdigest(), user['id'], time.time() + 3600))
-    81    65.25 MiB     0.00 MiB           8               db.execute('UPDATE user_profiles SET last_login_at=? WHERE user_id=?', (now(), user['id']))
-    82    65.39 MiB   -34.84 MiB         158       if not valid:
-    83    65.39 MiB   -34.84 MiB         150           if mfa_problem:
+    77    64.86 MiB    -3.70 MiB         158           if valid:
+    78    64.86 MiB     0.00 MiB           8               token = secrets.token_urlsafe(48)
+    79    64.86 MiB     0.00 MiB          16               db.execute('INSERT INTO sessions VALUES(?,?,?)',
+    80    64.86 MiB     0.00 MiB           8                          (hashlib.sha256(token.encode()).hexdigest(), user['id'], time.time() + 3600))
+    81    64.86 MiB     0.00 MiB           8               db.execute('UPDATE user_profiles SET last_login_at=? WHERE user_id=?', (now(), user['id']))
+    82    64.86 MiB    -3.70 MiB         158       if not valid:
+    83    64.86 MiB    -3.70 MiB         150           if mfa_problem:
     84                                                     audit(user['id'], 'Login failed', f'Second factor rejected: {mfa_problem}', app.title, 'Warning')
     85                                                     raise HTTPException(401, mfa_problem, headers={'WWW-Authenticate': 'Bearer'})
-    86    65.39 MiB   -39.10 MiB         150           audit(None, 'Login failed', 'Invalid credentials or inactive account', app.title, 'Warning')
-    87    65.39 MiB   -39.11 MiB         150           raise HTTPException(401, 'Invalid credentials or inactive account', headers={'WWW-Authenticate': 'Bearer'})
-    88    65.25 MiB     0.01 MiB           8       audit(user['id'], 'Login', 'Successful authentication', app.title)
-    89    65.25 MiB     0.00 MiB           8       return {'access_token': token, 'token_type': 'bearer', 'expires_in': 3600, 'user_id': user['id'], 'role': user['role']}
+    86    64.86 MiB    -3.70 MiB         150           audit(None, 'Login failed', 'Invalid credentials or inactive account', app.title, 'Warning')
+    87    64.86 MiB    -3.70 MiB         150           raise HTTPException(401, 'Invalid credentials or inactive account', headers={'WWW-Authenticate': 'Bearer'})
+    88    64.86 MiB     0.00 MiB           8       audit(user['id'], 'Login', 'Successful authentication', app.title)
+    89    64.86 MiB     0.00 MiB           8       return {'access_token': token, 'token_type': 'bearer', 'expires_in': 3600, 'user_id': user['id'], 'role': user['role']}
 
 

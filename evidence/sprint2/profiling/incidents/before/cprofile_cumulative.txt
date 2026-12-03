@@ -1,38 +1,38 @@
-         1397843 function calls (1390203 primitive calls) in 9.400 seconds
+         1397843 function calls (1390203 primitive calls) in 5.870 seconds
 
    Ordered by: cumulative time
    List reduced from 708 to 30 due to restriction <30>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-        1    0.003    0.003    9.405    9.405 profile_services.py:310(incidents_workload)
-      300    0.003    0.000    9.396    0.031 profile_services.py:73(request)
-      300    0.004    0.000    9.392    0.031 base_events.py:689(run_until_complete)
-      300    0.008    0.000    9.376    0.031 base_events.py:678(run_forever)
-     6360    0.066    0.000    9.342    0.001 base_events.py:1970(_run_once)
-    10340    0.021    0.000    9.181    0.001 events.py:87(_run)
-    10340    0.043    0.000    9.160    0.001 {method 'run' of '_contextvars.Context' objects}
-      220    0.001    0.000    6.766    0.031 profile_services.py:76(get)
-     5300    0.013    0.000    6.245    0.001 _tasks.py:322(_run_coro)
-     4660    0.011    0.000    6.207    0.001 base.py:144(coro)
-      540    0.028    0.000    6.127    0.011 routing.py:428(app)
-     1200    0.006    0.000    5.749    0.005 profile_services.py:54(run_inline)
-     1660    0.004    0.000    5.236    0.003 exceptions.py:47(__call__)
-3320/1660    0.004    0.000    5.231    0.003 _exception_handler.py:31(wrapped_app)
-     1660    0.004    0.000    5.229    0.003 asyncexitstack.py:15(__call__)
-     1660    0.002    0.000    5.223    0.003 routing.py:672(__call__)
-     1660    0.008    0.000    5.221    0.003 routing.py:2789(app)
-     1660    0.002    0.000    5.160    0.003 routing.py:1835(handle)
-     1660    0.003    0.000    5.158    0.003 routing.py:2886(handle)
-     1660    0.005    0.000    5.155    0.003 routing.py:1839(_handle_selected)
-     1660    0.004    0.000    5.120    0.003 routing.py:1312(handle)
-     1660    0.006    0.000    5.116    0.003 routing.py:142(app)
-     1740    0.011    0.000    5.110    0.003 routing.py:145(app)
-      300    0.001    0.000    4.794    0.016 routing.py:363(run_endpoint_function)
-      300    0.005    0.000    4.792    0.016 _api.py:240(_run_sync_endpoint)
-      200    1.970    0.010    3.855    0.019 incidents.py:55(retrieve)
-       80    0.000    0.000    2.631    0.033 profile_services.py:79(post)
-     2080    2.376    0.001    2.376    0.001 {method 'execute' of 'sqlite3.Connection' objects}
-     4540    0.011    0.000    1.994    0.000 {built-in method builtins.next}
-     1840    0.026    0.000    1.982    0.001 db.py:8(connect)
+        1    0.002    0.002    5.873    5.873 profile_services.py:310(incidents_workload)
+      300    0.002    0.000    5.867    0.020 profile_services.py:73(request)
+      300    0.003    0.000    5.864    0.020 base_events.py:689(run_until_complete)
+      300    0.005    0.000    5.853    0.020 base_events.py:678(run_forever)
+     6360    0.040    0.000    5.830    0.001 base_events.py:1970(_run_once)
+    10340    0.012    0.000    5.733    0.001 events.py:87(_run)
+    10340    0.025    0.000    5.721    0.001 {method 'run' of '_contextvars.Context' objects}
+      220    0.001    0.000    4.699    0.021 profile_services.py:76(get)
+     5300    0.008    0.000    4.149    0.001 _tasks.py:322(_run_coro)
+     4660    0.007    0.000    4.127    0.001 base.py:144(coro)
+      540    0.018    0.000    3.966    0.007 routing.py:428(app)
+     1200    0.004    0.000    3.712    0.003 profile_services.py:54(run_inline)
+     1660    0.003    0.000    3.630    0.002 exceptions.py:47(__call__)
+3320/1660    0.003    0.000    3.626    0.002 _exception_handler.py:31(wrapped_app)
+     1660    0.003    0.000    3.625    0.002 asyncexitstack.py:15(__call__)
+     1660    0.001    0.000    3.621    0.002 routing.py:672(__call__)
+     1660    0.006    0.000    3.620    0.002 routing.py:2789(app)
+     1660    0.001    0.000    3.576    0.002 routing.py:1835(handle)
+     1660    0.002    0.000    3.574    0.002 routing.py:2886(handle)
+     1660    0.003    0.000    3.572    0.002 routing.py:1839(_handle_selected)
+     1660    0.002    0.000    3.551    0.002 routing.py:1312(handle)
+     1660    0.002    0.000    3.548    0.002 routing.py:142(app)
+     1740    0.008    0.000    3.546    0.002 routing.py:145(app)
+      300    0.001    0.000    3.110    0.010 routing.py:363(run_endpoint_function)
+      300    0.003    0.000    3.108    0.010 _api.py:240(_run_sync_endpoint)
+      200    1.404    0.007    2.730    0.014 incidents.py:55(retrieve)
+     2080    1.467    0.001    1.467    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+       80    0.000    0.000    1.168    0.015 profile_services.py:79(post)
+     4540    0.008    0.000    1.096    0.000 {built-in method builtins.next}
+     1840    0.020    0.000    1.087    0.001 db.py:8(connect)
 
 

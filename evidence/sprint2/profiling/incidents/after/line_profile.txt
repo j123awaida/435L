@@ -1,6 +1,6 @@
 Timer unit: 0.001 s
 
-Total time: 0.867152 s
+Total time: 0.474162 s
 File: C:\Users\hasan\University\E4 fall\EECE435L\435L\app\incidents.py
 Function: retrieve at line 55
 
@@ -8,25 +8,25 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 ==============================================================
     55                                           @r.get('/{id}', response_model=IncidentDetail, summary='Retrieve incident and notes', description='Applies reporter/assigned-analyst ownership checks. Employees can track their incident status; private investigation notes are returned only to security staff/auditors.')
     56                                           def retrieve(id: int, request: Request, user=Depends(read)):
-    57       200        418.3      2.1     48.2      record = check_access(id, request, user)
-    58       400        196.8      0.5     22.7      with connect() as db:
-    59       200        251.9      1.3     29.0          record['investigation_notes'] = [] if user['role'] == 'employee' else [dict(row) for row in db.execute('SELECT * FROM investigation_notes WHERE incident_id=? ORDER BY id', (id,))]
-    60       200          0.2      0.0      0.0      return record
+    57       200        238.2      1.2     50.2      record = check_access(id, request, user)
+    58       400        104.7      0.3     22.1      with connect() as db:
+    59       200        131.1      0.7     27.7          record['investigation_notes'] = [] if user['role'] == 'employee' else [dict(row) for row in db.execute('SELECT * FROM investigation_notes WHERE incident_id=? ORDER BY id', (id,))]
+    60       200          0.1      0.0      0.0      return record
 
-Total time: 0.484068 s
+Total time: 0.276014 s
 File: C:\Users\hasan\University\E4 fall\EECE435L\435L\app\incidents.py
 Function: check_access at line 25
 
 Line #      Hits         Time  Per Hit   % Time  Line Contents
 ==============================================================
     25                                           def check_access(id, request, user):
-    26       480        223.8      0.5     46.2      with connect() as db:
-    27       240        259.1      1.1     53.5          record = get_record(db, 'incidents', id)
-    28       240          1.1      0.0      0.2      if not visible(record, user):
+    26       480        127.4      0.3     46.1      with connect() as db:
+    27       240        147.8      0.6     53.6          record = get_record(db, 'incidents', id)
+    28       240          0.7      0.0      0.3      if not visible(record, user):
     29                                                   deny(user, request, 'Access is limited to submitted or assigned incidents')
     30       240          0.1      0.0      0.0      return record
 
-Total time: 0.283756 s
+Total time: 0.179295 s
 File: C:\Users\hasan\University\E4 fall\EECE435L\435L\app\incidents.py
 Function: notes at line 104
 
@@ -34,16 +34,16 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 ==============================================================
    104                                           @r.post('/{id}/notes', status_code=201, response_model=NoteRecord, summary='Add investigation note', description='Administrator/assigned analyst only. Author and timestamp come from the authenticated session and server. Closed incidents reject new notes.')
    105                                           def notes(id: int, body: NoteCreate, request: Request, user=Depends(allowed('admin', 'analyst'))):
-   106        40         67.7      1.7     23.9      check_access(id, request, user)
-   107        80        150.7      1.9     53.1      with connect() as db:
-   108        40          6.6      0.2      2.3          db.execute('BEGIN IMMEDIATE')
-   109        40         21.2      0.5      7.5          old = get_record(db, 'incidents', id)
+   106        40         39.0      1.0     21.8      check_access(id, request, user)
+   107        80         89.6      1.1     50.0      with connect() as db:
+   108        40          3.4      0.1      1.9          db.execute('BEGIN IMMEDIATE')
+   109        40         12.7      0.3      7.1          old = get_record(db, 'incidents', id)
    110        40          0.1      0.0      0.1          denied = not visible(old, user)
    111        40          0.0      0.0      0.0          if not denied:
    112        40          0.0      0.0      0.0              if old['status'] == 'Closed':
    113                                                           raise HTTPException(409, 'Closed incidents cannot receive new notes')
-   114        40         35.2      0.9     12.4              cursor = db.execute('INSERT INTO investigation_notes(incident_id,analyst_id,content,created_at) VALUES(?,?,?,?)', (id, user['id'], body.content, now()))
-   115        40          2.1      0.1      0.7              result = get_record(db, 'investigation_notes', cursor.lastrowid)
+   114        40         32.9      0.8     18.3              cursor = db.execute('INSERT INTO investigation_notes(incident_id,analyst_id,content,created_at) VALUES(?,?,?,?)', (id, user['id'], body.content, now()))
+   115        40          1.5      0.0      0.9              result = get_record(db, 'investigation_notes', cursor.lastrowid)
    116        40          0.0      0.0      0.0      if denied:
    117                                                   deny(user, request, 'Incident is no longer assigned to this analyst')
    118        40          0.0      0.0      0.0      return result

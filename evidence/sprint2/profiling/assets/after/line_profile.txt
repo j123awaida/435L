@@ -1,6 +1,6 @@
 Timer unit: 0.001 s
 
-Total time: 1.00137 s
+Total time: 0.442725 s
 File: C:\Users\hasan\University\E4 fall\EECE435L\435L\app\assets.py
 Function: create at line 38
 
@@ -8,21 +8,21 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 ==============================================================
     38                                           @r.post('', status_code=201, response_model=AssetRecord, summary='Add organizational asset', description='Administrator only. Validates owner, IP address, type, criticality and status; records an immutable initial snapshot.')
     39                                           def create(body: AssetCreate, user=Depends(allowed('admin'))):
-    40       200        755.2      3.8     75.4      with connect() as db:
-    41       100         18.9      0.2      1.9          db.execute('BEGIN IMMEDIATE')
-    42       100         55.5      0.6      5.5          check_owner(db, body.owner_id)
+    40       200        281.6      1.4     63.6      with connect() as db:
+    41       100         11.1      0.1      2.5          db.execute('BEGIN IMMEDIATE')
+    42       100         39.0      0.4      8.8          check_owner(db, body.owner_id)
     43                                                   # Existing assets use INTEGER PRIMARY KEY, which may reuse a deleted ID.
     44                                                   # Allocate beyond retained history so a new asset cannot inherit old snapshots.
     45                                                   # Sprint II optimization: each MAX() reads one end of an index instead of scanning the history.
-    46       100          9.5      0.1      0.9          next_id = db.execute(NEXT_ASSET_ID).fetchone()[0]
-    47       100        101.5      1.0     10.1          cursor = db.execute('INSERT INTO assets(id,name,owner_id) VALUES(?,?,?)', (next_id, body.name, body.owner_id))
-    48       100          6.2      0.1      0.6          fields = body.model_dump(exclude={'name', 'owner_id'}) | {'asset_id': cursor.lastrowid, 'created_at': now()}
-    49       100         22.8      0.2      2.3          db.execute('INSERT INTO asset_profiles(' + ','.join(fields) + ') VALUES(' + ','.join('?' for _ in fields) + ')', tuple(fields.values()))
-    50       100          9.0      0.1      0.9          record = asset_record(db, cursor.lastrowid)
-    51       100         22.9      0.2      2.3          history(db, record, user['id'], 'Created')
-    52       100          0.1      0.0      0.0          return record
+    46       100          6.4      0.1      1.5          next_id = db.execute(NEXT_ASSET_ID).fetchone()[0]
+    47       100         62.3      0.6     14.1          cursor = db.execute('INSERT INTO assets(id,name,owner_id) VALUES(?,?,?)', (next_id, body.name, body.owner_id))
+    48       100          4.9      0.0      1.1          fields = body.model_dump(exclude={'name', 'owner_id'}) | {'asset_id': cursor.lastrowid, 'created_at': now()}
+    49       100         16.2      0.2      3.7          db.execute('INSERT INTO asset_profiles(' + ','.join(fields) + ') VALUES(' + ','.join('?' for _ in fields) + ')', tuple(fields.values()))
+    50       100          6.7      0.1      1.5          record = asset_record(db, cursor.lastrowid)
+    51       100         14.4      0.1      3.3          history(db, record, user['id'], 'Created')
+    52       100          0.0      0.0      0.0          return record
 
-Total time: 0.144909 s
+Total time: 0.0730788 s
 File: C:\Users\hasan\University\E4 fall\EECE435L\435L\app\assets.py
 Function: asset_history at line 81
 
@@ -30,13 +30,13 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 ==============================================================
     81                                           @r.get('/{id}/history', response_model=list[HistoryRecord], summary='View asset history', description='Administrator/auditor only. Immutable before/after snapshots survive asset deletion.')
     82                                           def asset_history(id: int, user=Depends(allowed('admin', 'auditor'))):
-    83       120         63.2      0.5     43.6      with connect() as db:
-    84        60         76.2      1.3     52.6          rows = db.execute('SELECT * FROM asset_history WHERE asset_id=? ORDER BY id', (id,)).fetchall()
+    83       120         32.5      0.3     44.5      with connect() as db:
+    84        60         37.6      0.6     51.5          rows = db.execute('SELECT * FROM asset_history WHERE asset_id=? ORDER BY id', (id,)).fetchall()
     85        60          0.1      0.0      0.1          if not rows:
     86                                                       asset_record(db, id)
-    87        60          5.4      0.1      3.7          return [{k: row[k] for k in row.keys() if k != 'snapshot_json'} | {'snapshot': json.loads(row['snapshot_json'])} for row in rows]
+    87        60          2.8      0.0      3.9          return [{k: row[k] for k in row.keys() if k != 'snapshot_json'} | {'snapshot': json.loads(row['snapshot_json'])} for row in rows]
 
-Total time: 0.274622 s
+Total time: 0.158694 s
 File: C:\Users\hasan\University\E4 fall\EECE435L\435L\app\assets.py
 Function: update at line 100
 
@@ -44,10 +44,10 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 ==============================================================
    100                                           @r.put('/{id}', response_model=AssetRecord, summary='Update asset', description='Administrator only. Records before/after snapshots. Completing a legacy asset requires all mandatory metadata fields.')
    101                                           def update(id: int, body: AssetUpdate, user=Depends(allowed('admin'))):
-   102        80        176.4      2.2     64.2      with connect() as db:
-   103        40          9.5      0.2      3.4          db.execute('BEGIN IMMEDIATE')
-   104        40         31.0      0.8     11.3          old = asset_record(db, id)
-   105        40          1.3      0.0      0.5          fields = body.model_dump(exclude_unset=True)
+   102        80        104.1      1.3     65.6      with connect() as db:
+   103        40          4.3      0.1      2.7          db.execute('BEGIN IMMEDIATE')
+   104        40         16.7      0.4     10.6          old = asset_record(db, id)
+   105        40          0.9      0.0      0.6          fields = body.model_dump(exclude_unset=True)
    106        40          0.0      0.0      0.0          if 'owner_id' in fields:
    107                                                       check_owner(db, fields['owner_id'])
    108        40          0.0      0.0      0.0          if old['asset_type'] is None:
@@ -59,13 +59,13 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
    114                                                           raise HTTPException(400, 'Legacy assets require asset_type, ip_address, department, location, criticality on first update') from None
    115                                                       profile = completed.model_dump(exclude={'name', 'owner_id'}) | {'asset_id': id, 'created_at': now()}
    116                                                       db.execute('INSERT INTO asset_profiles(' + ','.join(profile) + ') VALUES(' + ','.join('?' for _ in profile) + ')', tuple(profile.values()))
-   117        40         50.2      1.3     18.3          history(db, old, user['id'], 'Before update')
-   118        40          0.1      0.0      0.0          base = {k: fields.pop(k) for k in ('name', 'owner_id') if k in fields}
+   117        40         27.8      0.7     17.5          history(db, old, user['id'], 'Before update')
+   118        40          0.1      0.0      0.1          base = {k: fields.pop(k) for k in ('name', 'owner_id') if k in fields}
    119        40          0.0      0.0      0.0          if base:
    120                                                       db.execute('UPDATE assets SET ' + ','.join(k + '=?' for k in base) + ' WHERE id=?', (*base.values(), id))
    121        40          0.0      0.0      0.0          if fields:
-   122        40          2.0      0.0      0.7              db.execute('UPDATE asset_profiles SET ' + ','.join(k + '=?' for k in fields) + ' WHERE asset_id=?', (*fields.values(), id))
-   123        40          1.1      0.0      0.4          record = asset_record(db, id)
-   124        40          2.9      0.1      1.0          history(db, record, user['id'], 'Updated')
+   122        40          1.6      0.0      1.0              db.execute('UPDATE asset_profiles SET ' + ','.join(k + '=?' for k in fields) + ' WHERE asset_id=?', (*fields.values(), id))
+   123        40          0.9      0.0      0.5          record = asset_record(db, id)
+   124        40          2.1      0.1      1.3          history(db, record, user['id'], 'Updated')
    125        40          0.0      0.0      0.0          return record
 
