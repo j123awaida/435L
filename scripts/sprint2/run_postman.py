@@ -29,8 +29,8 @@ OPTIONS = ['--reporters', 'cli', '--reporter-cli-no-summary', '--reporter-cli-no
            '--disable-unicode']
 
 
-def newman(collection_path, *extra, environment=None):
-    return subprocess.call(NEWMAN + [str(collection_path), '-e', str(environment or ENVIRONMENT)] + OPTIONS + list(extra),
+def newman(collection_path, *extra, environment):
+    return subprocess.call(NEWMAN + [str(collection_path), '-e', str(environment)] + OPTIONS + list(extra),
                            shell=sys.platform == 'win32')
 
 
@@ -44,8 +44,7 @@ def main():
     parser.add_argument('requests', nargs='*')
     args = parser.parse_args()
 
-    global ENVIRONMENT
-    ENVIRONMENT = Path(args.environment)
+    environment = Path(args.environment)
     collection = json.loads(Path(args.collection).read_text(encoding='utf-8'))
     folders = {f['name']: f for f in collection['item']}
     selected = folders[args.folder]
@@ -62,13 +61,13 @@ def main():
             collection['item'] = [folders['0 Authentication'], selected]
             path = directory / 'selection.json'
             path.write_text(json.dumps(collection), encoding='utf-8')
-            return newman(path)
+            return newman(path, environment=environment)
         # Log in first and export the environment (the tokens live there), then take the lock.
         collection['item'] = [folders['0 Authentication']]
         login = directory / 'login.json'
         login.write_text(json.dumps(collection), encoding='utf-8')
         exported = directory / 'authenticated.environment.json'
-        if newman(login, '--export-environment', str(exported)):
+        if newman(login, '--export-environment', str(exported), environment=environment):
             return 1
         command = ['docker', 'compose', 'exec', '-T', 'threat-intelligence', 'python', '-', f'{args.lock_database:g}']
         print('> ' + ' '.join(command) + ' < scripts/sprint2/hold_database_lock.py', flush=True)
