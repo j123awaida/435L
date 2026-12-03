@@ -1,0 +1,179 @@
+newman
+
+Joseph Awaida - Sprint II - Services 7-9
+
+Folder 0 Authentication
+Sub-folder Login as admin
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 324B, 184ms]
+  Pass  status 200
+
+Sub-folder Login as analyst
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 132ms]
+  Pass  status 200
+
+Sub-folder Login as employee
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 327B, 131ms]
+  Pass  status 200
+
+Sub-folder Login as auditor
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 130ms]
+  Pass  status 200
+
+Folder 4 API versioning
+Sub-folder 201 Version one still accepts writes
+  POST http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities [201 Created, 610B, 14ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18007/Joseph-Awaida/vu
+  | lnerabilities'
+  | 'BODY     {"title": "Sprint II vulnerability", "descri
+  | ption": "Controlled API demonstration", "cve_identifie
+  | r": "CVE-2026-98765", "cvss_score": 9.8, "severity": "
+  | Critical", "asset_id": 1, "discovery_source": "Postman
+  | "}'
+  | 'RESPONSE 201 Created'
+  | 'BODY     {"title":"Sprint II vulnerability","descript
+  | ion":"Controlled API demonstration","cve_identifier":"
+  | CVE-2026-98765","cvss_score":9.8,"severity":"Critical"
+  | ,"asset_id":1,"discovery_source":"Postman","id":2,"sta
+  | tus":"Open","created_at":"2026-12-03T17:23:45.908850+0
+  | 0:00","resolution_date":null}'
+  -
+  Pass  status 201
+
+Sub-folder 201 Second v1 record
+  POST http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities [201 Created, 610B, 9ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18007/Joseph-Awaida/vu
+  | lnerabilities'
+  | 'BODY     {"title": "Sprint II vulnerability", "descri
+  | ption": "Controlled API demonstration", "cve_identifie
+  | r": "CVE-2026-98765", "cvss_score": 7.1, "severity": "
+  | Critical", "asset_id": 1, "discovery_source": "Postman
+  | "}'
+  | 'RESPONSE 201 Created'
+  | 'BODY     {"title":"Sprint II vulnerability","descript
+  | ion":"Controlled API demonstration","cve_identifier":"
+  | CVE-2026-98765","cvss_score":7.1,"severity":"Critical"
+  | ,"asset_id":1,"discovery_source":"Postman","id":3,"sta
+  | tus":"Open","created_at":"2026-12-03T17:23:45.935743+0
+  | 0:00","resolution_date":null}'
+  -
+  Pass  status 201
+
+Sub-folder 200 Same record through v1
+  GET http://127.0.0.1:18007/Joseph-Awaida/v1/vulnerabilities/2 [200 OK, 605B, 11ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18007/Joseph-Awaida/v1/
+  | vulnerabilities/2'
+  | 'RESPONSE 200 OK'
+  | 'BODY     {"title":"Sprint II vulnerability","descript
+  | ion":"Controlled API demonstration","cve_identifier":"
+  | CVE-2026-98765","cvss_score":9.8,"severity":"Critical"
+  | ,"asset_id":1,"discovery_source":"Postman","id":2,"sta
+  | tus":"Open","created_at":"2026-12-03T17:23:45.908850+0
+  | 0:00","resolution_date":null}'
+  -
+  Pass  status 200
+  Pass  deprecation headers
+  -
+  | 'VERSION HEADERS [["API-Version","1"],["Deprecation","
+  | true"],["Sunset","Wed, 30 Jun 2027 23:59:59 GMT"],["Li
+  | nk","</Joseph-Awaida/v2/vulnerabilities>; rel=\\"succe
+  | ssor-version\\""]]'
+  -
+
+Sub-folder 200 Same record through v2
+  GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities/2 [200 OK, 515B, 13ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18007/Joseph-Awaida/v2/
+  | vulnerabilities/2'
+  | 'RESPONSE 200 OK'
+  | 'BODY     {"api_version":"2","data":{"id":2,"title":"S
+  | print II vulnerability","description":"Controlled API 
+  | demonstration","cve":"CVE-2026-98765","cvss":{"score":
+  | 9.8,"severity":"Critical","risk_band":"critical"},"ass
+  | et_id":1,"status":"Open","discovered_by":"Postman","cr
+  | eated_at":"2026-12-03T17:23:45.908850+00:00","resolved
+  | _at":null}}'
+  -
+  Pass  status 200
+  Pass  v2 shape
+
+Sub-folder 200 v2 filtered sorted next page
+  GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1 [200 OK, 675B, 6ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18007/Joseph-Awaida/v2/
+  | vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1'
+  | 'RESPONSE 200 OK'
+  | 'BODY     {"api_version":"2","data":[{"id":1,"title":"
+  | Sprint II vulnerability","description":"Controlled API
+  |  demonstration","cve":"CVE-2026-98765","cvss":{"score"
+  | :9.8,"severity":"Critical","risk_band":"critical"},"as
+  | set_id":1,"status":"Open","discovered_by":"Postman","c
+  | reated_at":"2026-12-03T17:23:36.070349+00:00","resolve
+  | d_at":null}],"pagination":{"limit":1,"offset":0,"total
+  | ":3,"next":"http://127.0.0.1:18007/Joseph-Awaida/v2/vu
+  | lnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1&of
+  | fset=1"}}'
+  -
+  Pass  status 200
+  Pass  next page
+
+Sub-folder 200 Follow v2 next link
+  GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1&offset=1 [200 OK, 675B, 5ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18007/Joseph-Awaida/v2/
+  | vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1&
+  | offset=1'
+  | 'RESPONSE 200 OK'
+  | 'BODY     {"api_version":"2","data":[{"id":2,"title":"
+  | Sprint II vulnerability","description":"Controlled API
+  |  demonstration","cve":"CVE-2026-98765","cvss":{"score"
+  | :9.8,"severity":"Critical","risk_band":"critical"},"as
+  | set_id":1,"status":"Open","discovered_by":"Postman","c
+  | reated_at":"2026-12-03T17:23:45.908850+00:00","resolve
+  | d_at":null}],"pagination":{"limit":1,"offset":1,"total
+  | ":3,"next":"http://127.0.0.1:18007/Joseph-Awaida/v2/vu
+  | lnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1&of
+  | fset=2"}}'
+  -
+  Pass  status 200
+
+Sub-folder 400 Invalid v2 sort
+  GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?sort=unsafe [400 Bad Request, 479B, 4ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18007/Joseph-Awaida/v2/
+  | vulnerabilities?sort=unsafe'
+  | 'RESPONSE 400 Bad Request'
+  | `BODY     {"status":"error","code":400,"error":"Bad Re
+  | quest","message":"Invalid request","path":"/Joseph-Awa
+  | ida/v2/vulnerabilities","request_id":"d0716b9710244013
+  | a9f4bc069740ad19","errors":[{"field":"sort","message":
+  | "Input should be 'id', '-id', 'cvss', '-cvss', 'create
+  | d' or '-created'"}]}`
+  -
+  Pass  status 400
+  Pass  consistent error body
+  Pass  no internals leaked
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |                11 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |                22 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 0 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |                16 |                0 |
+------------------------------------------------------------------
+| total run duration: 825ms                                      |
+------------------------------------------------------------------
+| total data received: 3.05kB (approx)                           |
+------------------------------------------------------------------
+| average response time: 58ms [min: 4ms, max: 184ms, s.d.: 66ms] |
+------------------------------------------------------------------
+(node:6707) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

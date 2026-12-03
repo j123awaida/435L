@@ -1,0 +1,41 @@
+../../.venv/bin/pyb
+PyBuilder version 0.13.25
+Build started at 2026-12-03 19:19:24
+------------------------------------------------------------
+[INFO]  Staged 8 modules and 6 schema files from app/ into src/main/python/app
+[INFO]  Building vulnerability-management-service version 2.0.0
+[INFO]  Executing build in /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management
+[INFO]  Going to execute tasks: clean, run_unit_tests, publish
+[INFO]  Removing target directory /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management/target
+[INFO]  Processing plugin packages 'build>=1.3.0' to be installed with {}
+[INFO]  Processing plugin packages 'pypandoc~=1.4' to be installed with {'upgrade': True}
+[INFO]  Processing plugin packages 'setuptools>=76.0' to be installed with {}
+[INFO]  Processing plugin packages 'twine>=1.15.0' to be installed with {'upgrade': True}
+[INFO]  Creating target 'build' VEnv in '/Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management/target/venv/build/cpython-3.13.7.final.0'
+[INFO]  Processing dependency packages 'requirements-dev.txt' to be installed with {}
+[INFO]  Processing dependency packages 'requirements.txt' to be installed with {}
+[INFO]  Creating target 'test' VEnv in '/Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management/target/venv/test/cpython-3.13.7.final.0'
+[INFO]  Processing dependency packages 'requirements.txt' to be installed with {}
+[INFO]  Running: pytest tests -q -p no:cacheprovider --junitxml /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management/target/reports/pytest.xml --cov=app.vulnerabilities --cov=app.errors --cov-branch --cov-report=term --cov-report xml:/Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management/target/reports/coverage.xml
+[INFO]  pytest: Name                                                                           Stmts   Miss Branch BrPart  Cover
+[INFO]  pytest: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/errors.py               82     15     10      5    78%
+[INFO]  pytest: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/vulnerabilities.py      97      4     12      2    94%
+[INFO]  pytest: TOTAL                                                                            179     19     22      7    87%
+[INFO]  pytest: 41 passed, 1 warning in 1.51s
+[INFO]  Building distribution in /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management/target/dist/vulnerability-management-service-2.0.0
+[INFO]  Copying scripts to /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management/target/dist/vulnerability-management-service-2.0.0/scripts
+[INFO]  Writing MANIFEST.in as /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management/target/dist/vulnerability-management-service-2.0.0/MANIFEST.in
+[INFO]  Writing setup.py as /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management/target/dist/vulnerability-management-service-2.0.0/setup.py
+[INFO]  Building binary distribution in /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management/target/dist/vulnerability-management-service-2.0.0
+[INFO]  Running Twine check for generated artifacts
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: vulnerability-management-service
+             Version: 2.0.0
+      Base directory: /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management
+        Environments: 
+               Tasks: clean [0 ms] prepare [48937 ms] compile_sources [0 ms] run_unit_tests [3681 ms] package [9 ms] run_integration_tests [0 ms] verify [0 ms] publish [4318 ms]
+Build finished at 2026-12-03 19:20:21
+Build took 57 seconds (57388 ms)

@@ -1,0 +1,28 @@
+npx newman run Joseph-Sprint2 collection — 5c Provider wrong key
+Source: evidence/sprint2/joseph/newman-5c.json
+
+GET http://127.0.0.1:18008/Joseph-Awaida/notifications/8/deliveries
+
+HTTP 200
+RESPONSE HEADERS
+{
+  "x-request-id": "482f7178309f4499a8a714cf94b637ca"
+}
+RESPONSE BODY
+[
+  {
+    "id": 7,
+    "notification_id": 8,
+    "channel": "email",
+    "recipient": "analyst@example.test",
+    "status": "Failed",
+    "attempts": 1,
+    "provider_message_id": null,
+    "last_error": "HTTP 401",
+    "next_attempt_at": null,
+    "created_at": "2026-12-03T17:24:25.534280+00:00",
+    "updated_at": "2026-12-03T17:24:25.594270+00:00"
+  }
+]
+
+Assertions: PASS status 200, PASS failed once

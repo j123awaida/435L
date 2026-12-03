@@ -1,0 +1,823 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.31kB done
+#1 DONE 0.0s
+
+#2 [playbooks internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.71kB 0.0s done
+#2 DONE 0.0s
+
+#3 [identity internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.69kB 0.0s done
+#3 DONE 0.0s
+
+#4 [mock-provider internal] load build definition from mock-provider.Dockerfile
+#4 transferring dockerfile: 857B done
+#4 DONE 0.0s
+
+#5 [vulnerabilities internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.72kB done
+#5 DONE 0.0s
+
+#6 [notifications internal] load build definition from Dockerfile
+#6 transferring dockerfile: 1.74kB done
+#6 DONE 0.0s
+
+#7 [worker internal] load build definition from team-service.Dockerfile
+#7 transferring dockerfile: 1.52kB done
+#7 DONE 0.1s
+
+#8 [worker] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#8 DONE 6.9s
+
+#9 [playbooks] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#9 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 0B / 13.93MB 0.2s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 0B / 13.93MB 5.3s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 0B / 13.93MB 10.4s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 1.05MB / 13.93MB 14.6s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 2.10MB / 13.93MB 16.7s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 3.15MB / 13.93MB 18.5s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 4.19MB / 13.93MB 19.7s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 5.24MB / 13.93MB 20.9s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 6.29MB / 13.93MB 21.8s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 7.34MB / 13.93MB 23.1s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 8.39MB / 13.93MB 24.8s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 9.44MB / 13.93MB 27.0s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 10.49MB / 13.93MB 28.2s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 11.53MB / 13.93MB 29.3s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 12.58MB / 13.93MB 30.5s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 13.63MB / 13.93MB 31.5s
+#9 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 13.93MB / 13.93MB 31.9s done
+#9 extracting sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 0.1s done
+#9 extracting sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 0.1s done
+#9 DONE 32.0s
+
+#10 [mock-provider internal] load metadata for docker.io/library/python:3.11-slim
+#10 DONE 2.1s
+
+#11 [vulnerabilities internal] load .dockerignore
+#11 transferring context: 279B 0.0s done
+#11 DONE 0.0s
+
+#12 [mock-provider internal] load build context
+#12 transferring context: 2.81kB done
+#12 DONE 0.0s
+
+#13 [worker internal] load build context
+#13 transferring context: 181.71kB 0.0s done
+#13 DONE 0.0s
+
+#14 [vulnerabilities 1/6] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#14 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#14 ...
+
+#15 [notifications internal] load build context
+#15 transferring context: 50.32kB 0.1s done
+#15 DONE 0.1s
+
+#16 [identity internal] load build context
+#16 transferring context: 65.86kB 0.1s done
+#16 DONE 0.1s
+
+#17 [vulnerabilities internal] load build context
+#17 transferring context: 44.39kB 0.1s done
+#17 DONE 0.1s
+
+#18 [playbooks internal] load build context
+#18 transferring context: 43.73kB 0.1s done
+#18 DONE 0.1s
+
+#14 [vulnerabilities 1/6] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#14 sha256:72aeb3316d278fdc1495ac65494a3403da4893a72555bfb0a45972c341114420 0B / 249B 0.2s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 0B / 14.42MB 0.2s
+#14 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 0B / 1.27MB 0.2s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 0.2s
+#14 sha256:72aeb3316d278fdc1495ac65494a3403da4893a72555bfb0a45972c341114420 249B / 249B 1.2s done
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 1.05MB / 14.42MB 4.2s
+#14 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 0B / 1.27MB 5.3s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 5.3s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 2.10MB / 14.42MB 6.9s
+#14 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 1.05MB / 1.27MB 6.9s
+#14 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 1.27MB / 1.27MB 7.9s done
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 1.05MB / 30.20MB 10.4s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 3.15MB / 14.42MB 11.0s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 4.19MB / 14.42MB 14.0s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 2.10MB / 30.20MB 15.5s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 5.24MB / 14.42MB 16.5s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 6.29MB / 14.42MB 18.3s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 4.19MB / 30.20MB 19.7s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 7.34MB / 14.42MB 20.1s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 8.39MB / 14.42MB 22.7s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 5.24MB / 30.20MB 24.8s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 9.44MB / 14.42MB 25.7s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 6.29MB / 30.20MB 29.9s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 9.44MB / 14.42MB 30.8s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 10.49MB / 14.42MB 31.2s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 7.34MB / 30.20MB 34.9s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 10.49MB / 14.42MB 36.3s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 8.39MB / 30.20MB 40.1s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 10.49MB / 14.42MB 41.4s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 11.53MB / 14.42MB 43.4s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 9.44MB / 30.20MB 45.2s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 12.58MB / 14.42MB 46.2s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 13.63MB / 14.42MB 48.3s
+#14 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 14.42MB / 14.42MB 50.0s done
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 10.49MB / 30.20MB 50.3s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 12.58MB / 30.20MB 53.0s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 14.68MB / 30.20MB 56.9s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 16.78MB / 30.20MB 59.7s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 18.87MB / 30.20MB 63.2s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 20.97MB / 30.20MB 65.4s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 23.07MB / 30.20MB 67.7s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 25.17MB / 30.20MB 70.4s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 27.26MB / 30.20MB 73.1s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 29.36MB / 30.20MB 75.2s
+#14 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB 76.0s done
+#14 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6
+#14 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.5s done
+#14 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.5s done
+#14 extracting sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 0.0s done
+#14 extracting sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4
+#14 extracting sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 0.3s done
+#14 extracting sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 0.3s done
+#14 extracting sha256:72aeb3316d278fdc1495ac65494a3403da4893a72555bfb0a45972c341114420 done
+#14 DONE 77.0s
+
+#19 [vulnerabilities 2/6] WORKDIR /srv
+#19 DONE 0.2s
+
+#20 [worker 3/6] COPY deploy/team-requirements.txt /tmp/requirements.txt
+#20 DONE 0.1s
+
+#21 [mock-provider 3/4] RUN pip install --no-cache-dir fastapi==0.143.5 uvicorn==0.54.0  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin provider
+#21 ...
+
+#22 [playbooks 3/6] COPY services/playbook_management/requirements.txt /tmp/requirements.txt
+#22 DONE 0.1s
+
+#23 [vulnerabilities 3/6] COPY services/vulnerability_management/requirements.txt /tmp/requirements.txt
+#23 DONE 0.1s
+
+#24 [identity 3/6] COPY services/identity/requirements.txt /tmp/requirements.txt
+#24 DONE 0.1s
+
+#25 [notifications 3/6] COPY services/notification_management/requirements.txt /tmp/requirements.txt
+#25 DONE 0.1s
+
+#26 [notifications 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#26 2.405 Collecting fastapi==0.143.5 (from -r /tmp/requirements.txt (line 2))
+#26 2.768   Downloading fastapi-0.143.5-py3-none-any.whl.metadata (26 kB)
+#26 3.111 Collecting uvicorn==0.54.0 (from -r /tmp/requirements.txt (line 3))
+#26 3.307   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#26 3.498 Collecting httpx==0.28.1 (from -r /tmp/requirements.txt (line 4))
+#26 3.601   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#26 3.873 Collecting starlette>=0.46.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#26 4.109   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#26 5.202 Collecting pydantic>=2.9.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#26 5.304   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#26 5.479      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 906.7 kB/s eta 0:00:00
+#26 5.668 Collecting typing-extensions>=4.8.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#26 5.795   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#26 5.926 Collecting typing-inspection>=0.4.2 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#26 6.029   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#26 ...
+
+#21 [mock-provider 3/4] RUN pip install --no-cache-dir fastapi==0.143.5 uvicorn==0.54.0  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin provider
+#21 2.520 Collecting fastapi==0.143.5
+#21 2.901   Downloading fastapi-0.143.5-py3-none-any.whl.metadata (26 kB)
+#21 3.267 Collecting uvicorn==0.54.0
+#21 3.436   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#21 3.693 Collecting starlette>=0.46.0 (from fastapi==0.143.5)
+#21 3.921   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#21 4.593 Collecting pydantic>=2.9.0 (from fastapi==0.143.5)
+#21 5.008   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#21 5.283      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 526.1 kB/s eta 0:00:00
+#21 5.436 Collecting typing-extensions>=4.8.0 (from fastapi==0.143.5)
+#21 5.560   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#21 5.670 Collecting typing-inspection>=0.4.2 (from fastapi==0.143.5)
+#21 5.826   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#21 5.927 Collecting annotated-doc>=0.0.2 (from fastapi==0.143.5)
+#21 6.126   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#21 6.276 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.143.5)
+#21 6.394   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#21 6.639 Collecting click>=7.0 (from uvicorn==0.54.0)
+#21 6.780   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#21 6.888 Collecting h11>=0.8 (from uvicorn==0.54.0)
+#21 7.069   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#21 7.206 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.143.5)
+#21 7.310   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#21 ...
+
+#26 [notifications 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#26 6.197 Collecting annotated-doc>=0.0.2 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#26 6.355   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#26 6.648 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#26 6.750   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#26 6.970 Collecting click>=7.0 (from uvicorn==0.54.0->-r /tmp/requirements.txt (line 3))
+#26 7.078   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#26 7.227 Collecting h11>=0.8 (from uvicorn==0.54.0->-r /tmp/requirements.txt (line 3))
+#26 7.390   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#26 7.729 Collecting anyio (from httpx==0.28.1->-r /tmp/requirements.txt (line 4))
+#26 8.018   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#26 8.428 Collecting certifi (from httpx==0.28.1->-r /tmp/requirements.txt (line 4))
+#26 8.668   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#26 8.964 Collecting httpcore==1.* (from httpx==0.28.1->-r /tmp/requirements.txt (line 4))
+#26 9.173   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#26 9.354 Collecting idna (from httpx==0.28.1->-r /tmp/requirements.txt (line 4))
+#26 9.523   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#26 9.744 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#26 9.953   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#26 ...
+
+#27 [vulnerabilities 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#27 2.345 Collecting fastapi==0.143.5 (from -r /tmp/requirements.txt (line 2))
+#27 2.757   Downloading fastapi-0.143.5-py3-none-any.whl.metadata (26 kB)
+#27 3.034 Collecting uvicorn==0.54.0 (from -r /tmp/requirements.txt (line 3))
+#27 3.249   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#27 3.470 Collecting httpx==0.28.1 (from -r /tmp/requirements.txt (line 4))
+#27 3.572   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#27 3.851 Collecting starlette>=0.46.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#27 4.066   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#27 6.361 Collecting pydantic>=2.9.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#27 6.509   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#27 6.662      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 1.0 MB/s eta 0:00:00
+#27 6.831 Collecting typing-extensions>=4.8.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#27 6.965   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#27 7.087 Collecting typing-inspection>=0.4.2 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#27 7.188   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#27 7.296 Collecting annotated-doc>=0.0.2 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#27 7.552   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#27 8.081 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#27 8.307   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#27 8.748 Collecting click>=7.0 (from uvicorn==0.54.0->-r /tmp/requirements.txt (line 3))
+#27 9.059   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#27 9.218 Collecting h11>=0.8 (from uvicorn==0.54.0->-r /tmp/requirements.txt (line 3))
+#27 9.315   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#27 9.569 Collecting anyio (from httpx==0.28.1->-r /tmp/requirements.txt (line 4))
+#27 9.781   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#27 ...
+
+#28 [identity 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#28 2.336 Collecting fastapi==0.143.5 (from -r /tmp/requirements.txt (line 2))
+#28 2.945   Downloading fastapi-0.143.5-py3-none-any.whl.metadata (26 kB)
+#28 3.347 Collecting uvicorn==0.54.0 (from -r /tmp/requirements.txt (line 3))
+#28 3.533   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#28 3.844 Collecting starlette>=0.46.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#28 4.060   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#28 6.082 Collecting pydantic>=2.9.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#28 6.229   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#28 6.426      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 723.6 kB/s eta 0:00:00
+#28 6.664 Collecting typing-extensions>=4.8.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#28 6.763   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#28 6.957 Collecting typing-inspection>=0.4.2 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#28 7.072   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#28 7.190 Collecting annotated-doc>=0.0.2 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#28 7.288   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#28 7.870 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#28 8.112   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#28 8.519 Collecting click>=7.0 (from uvicorn==0.54.0->-r /tmp/requirements.txt (line 3))
+#28 8.736   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#28 9.065 Collecting h11>=0.8 (from uvicorn==0.54.0->-r /tmp/requirements.txt (line 3))
+#28 9.202   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#28 9.345 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#28 9.527   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#28 ...
+
+#29 [worker 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#29 2.402 Collecting fastapi==0.143.5 (from -r /tmp/requirements.txt (line 1))
+#29 2.770   Downloading fastapi-0.143.5-py3-none-any.whl.metadata (26 kB)
+#29 3.099 Collecting uvicorn==0.54.0 (from -r /tmp/requirements.txt (line 2))
+#29 3.324   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#29 3.493 Collecting httpx==0.28.1 (from -r /tmp/requirements.txt (line 3))
+#29 3.590   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#29 3.891 Collecting starlette>=0.46.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 1))
+#29 4.111   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#29 5.281 Collecting pydantic>=2.9.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 1))
+#29 5.424   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#29 5.602      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 833.0 kB/s eta 0:00:00
+#29 5.811 Collecting typing-extensions>=4.8.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 1))
+#29 5.922   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#29 6.038 Collecting typing-inspection>=0.4.2 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 1))
+#29 6.157   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#29 6.292 Collecting annotated-doc>=0.0.2 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 1))
+#29 6.471   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#29 6.701 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 1))
+#29 6.826   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#29 7.057 Collecting click>=7.0 (from uvicorn==0.54.0->-r /tmp/requirements.txt (line 2))
+#29 7.155   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#29 7.272 Collecting h11>=0.8 (from uvicorn==0.54.0->-r /tmp/requirements.txt (line 2))
+#29 7.491   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#29 8.055 Collecting anyio (from httpx==0.28.1->-r /tmp/requirements.txt (line 3))
+#29 8.303   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#29 8.702 Collecting certifi (from httpx==0.28.1->-r /tmp/requirements.txt (line 3))
+#29 8.952   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#29 9.260 Collecting httpcore==1.* (from httpx==0.28.1->-r /tmp/requirements.txt (line 3))
+#29 9.393   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#29 9.568 Collecting idna (from httpx==0.28.1->-r /tmp/requirements.txt (line 3))
+#29 9.789   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#29 10.13 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 1))
+#29 10.27   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#29 ...
+
+#30 [playbooks 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#30 2.384 Collecting fastapi==0.143.5 (from -r /tmp/requirements.txt (line 2))
+#30 2.766   Downloading fastapi-0.143.5-py3-none-any.whl.metadata (26 kB)
+#30 3.090 Collecting uvicorn==0.54.0 (from -r /tmp/requirements.txt (line 3))
+#30 3.319   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#30 3.601 Collecting starlette>=0.46.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#30 3.813   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#30 4.480 Collecting pydantic>=2.9.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#30 4.887   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#30 5.210      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 423.6 kB/s eta 0:00:00
+#30 5.343 Collecting typing-extensions>=4.8.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#30 5.488   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#30 5.608 Collecting typing-inspection>=0.4.2 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#30 5.723   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#30 5.912 Collecting annotated-doc>=0.0.2 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#30 6.021   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#30 6.190 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#30 6.352   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#30 6.556 Collecting click>=7.0 (from uvicorn==0.54.0->-r /tmp/requirements.txt (line 3))
+#30 6.671   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#30 6.793 Collecting h11>=0.8 (from uvicorn==0.54.0->-r /tmp/requirements.txt (line 3))
+#30 6.958   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#30 7.103 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#30 7.233   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#30 ...
+
+#27 [vulnerabilities 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#27 10.21 Collecting certifi (from httpx==0.28.1->-r /tmp/requirements.txt (line 4))
+#27 10.40   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#27 10.95 Collecting httpcore==1.* (from httpx==0.28.1->-r /tmp/requirements.txt (line 4))
+#27 11.23   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#27 11.65 Collecting idna (from httpx==0.28.1->-r /tmp/requirements.txt (line 4))
+#27 11.88   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#27 12.22 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#27 12.40   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#27 ...
+
+#21 [mock-provider 3/4] RUN pip install --no-cache-dir fastapi==0.143.5 uvicorn==0.54.0  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin provider
+#21 15.50 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.143.5)
+#21 15.64   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#21 15.95 Collecting anyio<5,>=4.0.0 (from starlette>=0.46.0->fastapi==0.143.5)
+#21 16.12   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#21 16.37 Collecting idna>=2.8 (from anyio<5,>=4.0.0->starlette>=0.46.0->fastapi==0.143.5)
+#21 16.79   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#21 17.34 Downloading fastapi-0.143.5-py3-none-any.whl (144 kB)
+#21 17.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.9/144.9 kB 383.5 kB/s eta 0:00:00
+#21 17.82 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#21 18.12    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 267.7 kB/s eta 0:00:00
+#21 18.32 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#21 18.51 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#21 18.88    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 313.5 kB/s eta 0:00:00
+#21 19.07 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#21 19.47 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#21 19.76    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 186.2 kB/s eta 0:00:00
+#21 19.87 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#21 ...
+
+#30 [playbooks 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#30 10.60 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#30 10.94   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#30 11.48 Collecting anyio<5,>=4.0.0 (from starlette>=0.46.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#30 11.68   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#30 12.07 Collecting idna>=2.8 (from anyio<5,>=4.0.0->starlette>=0.46.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#30 12.30   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#30 12.63 Downloading fastapi-0.143.5-py3-none-any.whl (144 kB)
+#30 13.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.9/144.9 kB 320.3 kB/s eta 0:00:00
+#30 13.40 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#30 13.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 454.3 kB/s eta 0:00:00
+#30 13.74 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#30 13.91 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#30 14.20    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 430.1 kB/s eta 0:00:00
+#30 14.32 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#30 14.52 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#30 14.75    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 237.8 kB/s eta 0:00:00
+#30 14.93 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#30 15.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 479.0 kB/s eta 0:00:00
+#30 16.08 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#30 ...
+
+#29 [worker 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#29 15.61 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 1))
+#29 15.72   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#29 15.90 Downloading fastapi-0.143.5-py3-none-any.whl (144 kB)
+#29 16.06    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.9/144.9 kB 950.6 kB/s eta 0:00:00
+#29 16.18 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#29 16.40    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 366.7 kB/s eta 0:00:00
+#29 16.57 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#29 16.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 281.2 kB/s eta 0:00:00
+#29 16.94 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#29 17.17    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 316.0 kB/s eta 0:00:00
+#29 17.31 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#29 17.53 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#29 17.91    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 390.1 kB/s eta 0:00:00
+#29 18.07 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#29 18.64 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#29 19.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 65.1 kB/s eta 0:00:00
+#29 19.92 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#29 ...
+
+#27 [vulnerabilities 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#27 21.35 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#27 21.54   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#27 21.83 Downloading fastapi-0.143.5-py3-none-any.whl (144 kB)
+#27 22.14    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.9/144.9 kB 508.6 kB/s eta 0:00:00
+#27 22.32 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#27 22.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 367.7 kB/s eta 0:00:00
+#27 22.72 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#27 22.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 358.0 kB/s eta 0:00:00
+#27 23.02 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#27 23.21    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 380.0 kB/s eta 0:00:00
+#27 23.41 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#27 23.57 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#27 23.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 306.6 kB/s eta 0:00:00
+#27 24.13 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#27 24.43 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#27 ...
+
+#26 [notifications 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#26 14.56 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#26 14.74   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#26 15.00 Downloading fastapi-0.143.5-py3-none-any.whl (144 kB)
+#26 15.60    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.9/144.9 kB 229.3 kB/s eta 0:00:00
+#26 15.75 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#26 15.94    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 426.6 kB/s eta 0:00:00
+#26 16.06 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#26 16.16    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 749.1 kB/s eta 0:00:00
+#26 16.38 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#26 16.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 449.2 kB/s eta 0:00:00
+#26 16.71 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#26 16.81 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#26 17.02    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 615.3 kB/s eta 0:00:00
+#26 17.20 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#26 17.44 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#26 17.60    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 324.1 kB/s eta 0:00:00
+#26 17.72 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#26 18.48    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 650.0 kB/s eta 0:00:00
+#26 18.69 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#26 ...
+
+#28 [identity 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#28 16.06 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#28 16.19   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#28 17.65 Collecting anyio<5,>=4.0.0 (from starlette>=0.46.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#28 17.83   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#28 18.08 Collecting idna>=2.8 (from anyio<5,>=4.0.0->starlette>=0.46.0->fastapi==0.143.5->-r /tmp/requirements.txt (line 2))
+#28 18.29   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#28 18.49 Downloading fastapi-0.143.5-py3-none-any.whl (144 kB)
+#28 18.65    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.9/144.9 kB 882.2 kB/s eta 0:00:00
+#28 18.80 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#28 18.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 804.5 kB/s eta 0:00:00
+#28 19.14 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#28 19.33 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#28 20.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 92.7 kB/s eta 0:00:00
+#28 20.75 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#28 20.97 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#28 21.08    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 528.1 kB/s eta 0:00:00
+#28 21.22 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#28 22.32    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 455.0 kB/s eta 0:00:00
+#28 22.48 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#28 ...
+
+#27 [vulnerabilities 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#27 24.85    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 121.5 kB/s eta 0:00:00
+#27 24.99 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#27 25.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 497.9 kB/s eta 0:00:00
+#27 26.09 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#27 ...
+
+#30 [playbooks 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#30 27.62    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 184.4 kB/s eta 0:00:00
+#30 27.82 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#30 30.22    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 30.8 kB/s eta 0:00:00
+#30 30.33 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#30 30.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 113.7 kB/s eta 0:00:00
+#30 30.89 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#30 ...
+
+#21 [mock-provider 3/4] RUN pip install --no-cache-dir fastapi==0.143.5 uvicorn==0.54.0  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin provider
+#21 21.10    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 395.8 kB/s eta 0:00:00
+#21 21.27 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#21 ...
+
+#28 [identity 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#28 27.68    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 409.9 kB/s eta 0:00:00
+#28 27.92 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#28 30.32    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 29.3 kB/s eta 0:00:00
+#28 30.46 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#28 31.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 74.5 kB/s eta 0:00:00
+#28 31.31 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#28 31.60 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#28 31.83 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#28 32.52    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 223.4 kB/s eta 0:00:00
+#28 32.64 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#28 32.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 195.6 kB/s eta 0:00:00
+#28 33.05 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+#28 ...
+
+#29 [worker 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#29 23.43    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 139.7 kB/s eta 0:00:00
+#29 23.63 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#29 ...
+
+#30 [playbooks 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#30 31.31 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#30 31.45 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#30 32.32    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 173.9 kB/s eta 0:00:00
+#30 32.43 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#30 32.67    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 331.8 kB/s eta 0:00:00
+#30 32.78 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+#30 33.46 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.143.5 h11-0.16.0 idna-3.20 opentelemetry-api-1.45.3 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+#30 33.46 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#30 34.15 
+#30 34.15 [notice] A new release of pip is available: 24.0 -> 26.3
+#30 34.15 [notice] To update, run: pip install --upgrade pip
+#30 34.53 useradd warning: secsvc's uid 10001 is greater than SYS_UID_MAX 999
+#30 DONE 34.7s
+
+#31 [playbooks 5/6] COPY app/__init__.py app/auth.py app/common.py app/db.py app/errors.py app/models.py app/playbooks.py app/workflow_alerts.py /srv/app/
+#31 DONE 0.1s
+
+#21 [mock-provider 3/4] RUN pip install --no-cache-dir fastapi==0.143.5 uvicorn==0.54.0  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin provider
+#21 34.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 160.3 kB/s eta 0:00:00
+#21 34.74 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#21 ...
+
+#32 [playbooks 6/6] COPY app/*.sql /srv/app/
+#32 DONE 0.0s
+
+#28 [identity 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#28 33.69 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.143.5 h11-0.16.0 idna-3.20 opentelemetry-api-1.45.3 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+#28 33.69 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#28 34.33 
+#28 34.33 [notice] A new release of pip is available: 24.0 -> 26.3
+#28 34.33 [notice] To update, run: pip install --upgrade pip
+#28 34.74 useradd warning: secsvc's uid 10001 is greater than SYS_UID_MAX 999
+#28 DONE 34.8s
+
+#33 [identity 5/6] COPY app/__init__.py app/auth.py app/common.py app/db.py app/errors.py app/models.py app/users.py app/sprint123_models.py app/health.py app/mfa.py /srv/app/
+#33 DONE 0.1s
+
+#34 [identity 6/6] COPY app/*.sql /srv/app/
+#34 DONE 0.0s
+
+#35 [identity] exporting to image
+#35 exporting layers
+#35 exporting layers 0.5s done
+#35 exporting manifest sha256:38ff3e7ce7b51b99175c2dfd9a7ab39a25a5f2c4cb3850c1c744ea56d8674f32 done
+#35 exporting config sha256:275aa6d1e79f1d2ceef435566134e9a692e59717d7b7185baedd1efb1d53006f
+#35 ...
+
+#36 [playbooks] exporting to image
+#36 exporting layers 0.5s done
+#36 exporting manifest sha256:250bf1c32b678e923dd6aaaadd842340fafaee9418532d95174755aab8726f73 done
+#36 exporting config sha256:adee6de04ab31850aa7344512bdb7dead35172b0a3dcd13ddbac9e5850e1d440 done
+#36 exporting attestation manifest sha256:bfde34d3d13c5503a44c152e30b686fe39b444cad7b53f3a0cf3b4a565adcf4a done
+#36 exporting manifest list sha256:0c0b8ebc74c25379133102274a433d66c89aaffbb9af063337c9c923cbe7f0b5 done
+#36 naming to docker.io/team435l/playbook-management:2.0.0 done
+#36 unpacking to docker.io/team435l/playbook-management:2.0.0 0.1s done
+#36 DONE 0.7s
+
+#35 [identity] exporting to image
+#35 exporting config sha256:275aa6d1e79f1d2ceef435566134e9a692e59717d7b7185baedd1efb1d53006f done
+#35 exporting attestation manifest sha256:f8e8a3570c4198d7b2c5fb06b061bd802685639371620c658d5bbd2ab62ee037 done
+#35 exporting manifest list sha256:894fd21533591145b4b662f63ec6eba221c73bff62d962be307b777fa689e4dd done
+#35 naming to docker.io/team435l/identity:2.0.0 done
+#35 unpacking to docker.io/team435l/identity:2.0.0
+#35 unpacking to docker.io/team435l/identity:2.0.0 0.2s done
+#35 DONE 0.7s
+
+#37 [playbooks] resolving provenance for metadata file
+#37 DONE 0.0s
+
+#38 [identity] resolving provenance for metadata file
+#38 DONE 0.0s
+
+#21 [mock-provider 3/4] RUN pip install --no-cache-dir fastapi==0.143.5 uvicorn==0.54.0  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin provider
+#21 35.88    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 65.1 kB/s eta 0:00:00
+#21 36.01 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#21 ...
+
+#26 [notifications 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#26 25.56    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 309.6 kB/s eta 0:00:00
+#26 26.00 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#26 30.12    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 20.8 kB/s eta 0:00:00
+#26 30.26 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#26 31.60    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 101.6 kB/s eta 0:00:00
+#26 31.81 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#26 32.26    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 189.5 kB/s eta 0:00:00
+#26 32.38 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#26 32.53    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 371.3 kB/s eta 0:00:00
+#26 32.66 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#26 32.92 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#26 33.44    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 304.0 kB/s eta 0:00:00
+#26 33.60 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#26 33.75 Installing collected packages: typing-extensions, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, httpcore, anyio, starlette, pydantic, httpx, fastapi
+#26 34.46 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.143.5 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 opentelemetry-api-1.45.3 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+#26 34.46 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#26 35.91 
+#26 35.91 [notice] A new release of pip is available: 24.0 -> 26.3
+#26 35.91 [notice] To update, run: pip install --upgrade pip
+#26 36.25 useradd warning: secsvc's uid 10001 is greater than SYS_UID_MAX 999
+#26 DONE 36.3s
+
+#39 [notifications 5/6] COPY app/__init__.py app/auth.py app/common.py app/db.py app/errors.py app/models.py app/notifications.py app/integration.py app/notify_provider.py /srv/app/
+#39 DONE 0.0s
+
+#21 [mock-provider 3/4] RUN pip install --no-cache-dir fastapi==0.143.5 uvicorn==0.54.0  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin provider
+#21 ...
+
+#40 [notifications 6/6] COPY app/*.sql /srv/app/
+#40 DONE 0.0s
+
+#21 [mock-provider 3/4] RUN pip install --no-cache-dir fastapi==0.143.5 uvicorn==0.54.0  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin provider
+#21 36.67    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 156.1 kB/s eta 0:00:00
+#21 36.88 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#21 37.14 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#21 ...
+
+#41 [notifications] exporting to image
+#41 exporting layers 0.5s done
+#41 exporting manifest sha256:ae17e02c1e8ff9880c9f13c5fd3dd7061769e10f0267395ee6ea106e4299b6d2 done
+#41 exporting config sha256:052d8121b92a1eed0b48e7347018afbe194210bf271eb65b40c8fb917179007a done
+#41 exporting attestation manifest sha256:9e6189948488193f115607ce308bed2bc55b0251501a351083f0736983f3219f done
+#41 exporting manifest list sha256:337343421f914728e05656e1f9cffc193bde748cb8fa96b182105219d498aba0 done
+#41 naming to docker.io/team435l/notification-management:2.0.0 done
+#41 unpacking to docker.io/team435l/notification-management:2.0.0 0.1s done
+#41 DONE 0.7s
+
+#42 [notifications] resolving provenance for metadata file
+#42 DONE 0.0s
+
+#21 [mock-provider 3/4] RUN pip install --no-cache-dir fastapi==0.143.5 uvicorn==0.54.0  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin provider
+#21 37.47 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#21 38.56    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 139.1 kB/s eta 0:00:00
+#21 38.75 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#21 39.57    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 102.6 kB/s eta 0:00:00
+#21 39.68 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+#21 40.26 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.143.5 h11-0.16.0 idna-3.20 opentelemetry-api-1.45.3 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+#21 40.26 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#21 40.88 
+#21 40.88 [notice] A new release of pip is available: 24.0 -> 26.3
+#21 40.88 [notice] To update, run: pip install --upgrade pip
+#21 41.23 useradd warning: provider's uid 10001 is greater than SYS_UID_MAX 999
+#21 DONE 41.3s
+
+#29 [worker 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#29 38.09    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 148.5 kB/s eta 0:00:00
+#29 38.32 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#29 38.74    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 237.8 kB/s eta 0:00:00
+#29 39.00 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#29 39.89    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 182.6 kB/s eta 0:00:00
+#29 40.02 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#29 40.52    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 144.2 kB/s eta 0:00:00
+#29 40.63 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#29 40.73    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 781.9 kB/s eta 0:00:00
+#29 40.83 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#29 40.97 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#29 41.15    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 686.9 kB/s eta 0:00:00
+#29 ...
+
+#43 [mock-provider 4/4] COPY app/__init__.py app/mock_provider.py /srv/app/
+#43 DONE 0.0s
+
+#29 [worker 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#29 41.25 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#29 41.38 Installing collected packages: typing-extensions, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, httpcore, anyio, starlette, pydantic, httpx, fastapi
+#29 ...
+
+#44 [mock-provider] exporting to image
+#44 exporting layers 0.5s done
+#44 exporting manifest sha256:7424cab3837d189cbbf503cc15a1447f63479b254d118488f5906a80d790e436 done
+#44 exporting config sha256:58bed30096ef1bbd0fa75cc552e8aaa75fe9fb7f24926a3829aa6abf6aca7cc6 done
+#44 exporting attestation manifest sha256:52dd3c32e9bb8de4fbe2aee255ebb272b67aa0be0745185efc482cafd24309ad done
+#44 exporting manifest list sha256:5cc7b5110e40012616c65125589a4e09f2d515ce139385615e06fa78fd9b0894 done
+#44 naming to docker.io/team435l/mock-provider:1.0.0 done
+#44 unpacking to docker.io/team435l/mock-provider:1.0.0 0.1s done
+#44 DONE 0.6s
+
+#45 [mock-provider] resolving provenance for metadata file
+#45 DONE 0.0s
+
+#29 [worker 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#29 42.11 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.143.5 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 opentelemetry-api-1.45.3 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+#29 42.12 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#29 ...
+
+#27 [vulnerabilities 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#27 36.79    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 199.4 kB/s eta 0:00:00
+#27 36.94 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#27 37.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 160.2 kB/s eta 0:00:00
+#27 37.65 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#27 38.42    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 180.3 kB/s eta 0:00:00
+#27 38.62 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#27 39.21    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 139.0 kB/s eta 0:00:00
+#27 39.46 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#27 39.76    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 199.5 kB/s eta 0:00:00
+#27 39.91 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#27 40.17 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#27 40.65    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 289.1 kB/s eta 0:00:00
+#27 40.75 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#27 40.88 Installing collected packages: typing-extensions, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, httpcore, anyio, starlette, pydantic, httpx, fastapi
+#27 41.69 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.143.5 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 opentelemetry-api-1.45.3 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+#27 41.69 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#27 42.11 
+#27 42.11 [notice] A new release of pip is available: 24.0 -> 26.3
+#27 42.11 [notice] To update, run: pip install --upgrade pip
+#27 42.40 useradd warning: secsvc's uid 10001 is greater than SYS_UID_MAX 999
+#27 DONE 42.5s
+
+#46 [vulnerabilities 5/6] COPY app/__init__.py app/auth.py app/common.py app/db.py app/errors.py app/models.py app/vulnerabilities.py app/integration.py /srv/app/
+#46 DONE 0.0s
+
+#47 [vulnerabilities 6/6] COPY app/*.sql /srv/app/
+#47 DONE 0.0s
+
+#48 [vulnerabilities] exporting to image
+#48 ...
+
+#29 [worker 4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#29 42.73 
+#29 42.73 [notice] A new release of pip is available: 24.0 -> 26.3
+#29 42.73 [notice] To update, run: pip install --upgrade pip
+#29 43.03 useradd warning: secsvc's uid 10001 is greater than SYS_UID_MAX 999
+#29 DONE 43.1s
+
+#49 [worker 5/6] COPY app /srv/app
+#49 DONE 0.0s
+
+#50 [worker 6/6] COPY scripts/seed_hassan.py scripts/seed_mohammad.py scripts/notification_worker.py /srv/scripts/
+#50 DONE 0.0s
+
+#48 [vulnerabilities] exporting to image
+#48 exporting layers 0.5s done
+#48 exporting manifest sha256:d93de1fa3987b3c26121bdb298bc91bc6fa7bcbb0ef65df273f699933f947497 done
+#48 exporting config sha256:1e9b576149b031cf6487319bd1275a501b0ca73de3c2127cdd5072067d22564f done
+#48 exporting attestation manifest sha256:eb27a8ebe7e19aea44fae43628720922dc49aae428dfa3accd4fc27b47ea1bb0 0.0s done
+#48 exporting manifest list sha256:0e8234881633f7e4319180d01365e0521dee64297f756f221625cafea78eba8b done
+#48 naming to docker.io/team435l/vulnerability-management:2.0.0 done
+#48 unpacking to docker.io/team435l/vulnerability-management:2.0.0 0.2s done
+#48 DONE 0.7s
+
+#51 [vulnerabilities] resolving provenance for metadata file
+#51 DONE 0.0s
+
+#52 [worker] exporting to image
+#52 exporting layers 0.5s done
+#52 exporting manifest sha256:a5384f4300fab2f3f8e5259d5f20f9d49cf7631d6dd68c20ab808a66b83a330d
+#52 exporting manifest sha256:a5384f4300fab2f3f8e5259d5f20f9d49cf7631d6dd68c20ab808a66b83a330d 0.0s done
+#52 exporting config sha256:a3c51b54ce193ec6054c0219ad38d118860245386aee62f8612ae8b44f134c3d 0.0s done
+#52 exporting attestation manifest sha256:0680ba9741c0c75952c92ee1037daf85af46e79e2dfb3243aa9d8a4d087265f1 0.0s done
+#52 exporting manifest list sha256:ef5340269b44911ed757f6a72807d1e03b1d95933f3dd5d8851edc2074111ea9 done
+#52 naming to docker.io/mohammad/team-service:2.0.0 done
+#52 unpacking to docker.io/mohammad/team-service:2.0.0
+#52 unpacking to docker.io/mohammad/team-service:2.0.0 0.2s done
+#52 DONE 0.8s
+
+#53 [worker] resolving provenance for metadata file
+#53 DONE 0.0s
+ team435l/identity:2.0.0  Built
+ team435l/vulnerability-management:2.0.0  Built
+ team435l/notification-management:2.0.0  Built
+ team435l/playbook-management:2.0.0  Built
+ team435l/mock-provider:1.0.0  Built
+ mohammad/team-service:2.0.0  Built
+ Network joseph-security-sprint2-net  Creating
+ Network joseph-security-sprint2-net  Created
+ Volume joseph-security-sprint2-data  Creating
+ Volume joseph-security-sprint2-data  Created
+ Container joseph-sprint2-identity-1  Creating
+ Container joseph-sprint2-mock-provider-1  Creating
+ Container joseph-sprint2-mock-provider-1  Created
+ Container joseph-sprint2-identity-1  Created
+ Container joseph-sprint2-vulnerabilities-1  Creating
+ Container joseph-sprint2-notifications-1  Creating
+ Container joseph-sprint2-playbooks-1  Creating
+ Container joseph-sprint2-notifications-1  Created
+ Container joseph-sprint2-vulnerabilities-1  Created
+ Container joseph-sprint2-worker-1  Creating
+ Container joseph-sprint2-playbooks-1  Created
+ Container joseph-sprint2-worker-1  Created
+ Container joseph-sprint2-identity-1  Starting
+ Container joseph-sprint2-mock-provider-1  Starting
+ Container joseph-sprint2-identity-1  Started
+ Container joseph-sprint2-identity-1  Waiting
+ Container joseph-sprint2-identity-1  Waiting
+ Container joseph-sprint2-identity-1  Waiting
+ Container joseph-sprint2-mock-provider-1  Started
+ Container joseph-sprint2-identity-1  Healthy
+ Container joseph-sprint2-notifications-1  Starting
+ Container joseph-sprint2-identity-1  Healthy
+ Container joseph-sprint2-vulnerabilities-1  Starting
+ Container joseph-sprint2-identity-1  Healthy
+ Container joseph-sprint2-playbooks-1  Starting
+ Container joseph-sprint2-playbooks-1  Started
+ Container joseph-sprint2-vulnerabilities-1  Started
+ Container joseph-sprint2-notifications-1  Started
+ Container joseph-sprint2-identity-1  Waiting
+ Container joseph-sprint2-notifications-1  Waiting
+ Container joseph-sprint2-identity-1  Healthy
+ Container joseph-sprint2-notifications-1  Healthy
+ Container joseph-sprint2-worker-1  Starting
+ Container joseph-sprint2-worker-1  Started

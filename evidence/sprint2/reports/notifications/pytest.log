@@ -1,0 +1,19 @@
+..............................                                           [100%]
+=============================== warnings summary ===============================
+target/venv/build/cpython-3.13.7.final.0/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/venv/build/cpython-3.13.7.final.0/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.7-final-0 _______________
+
+Name                                                                           Stmts   Miss Branch BrPart  Cover
+----------------------------------------------------------------------------------------------------------------
+/Users/josephawaida/Desktop/435L/project/sprint2-work/app/errors.py               82      9     10      5    85%
+/Users/josephawaida/Desktop/435L/project/sprint2-work/app/notifications.py        97      7     16      3    91%
+/Users/josephawaida/Desktop/435L/project/sprint2-work/app/notify_provider.py      63      3     12      0    96%
+----------------------------------------------------------------------------------------------------------------
+TOTAL                                                                            242     19     38      8    90%
+Coverage XML written to file /Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/reports/coverage.xml
+30 passed, 1 warning in 1.00s

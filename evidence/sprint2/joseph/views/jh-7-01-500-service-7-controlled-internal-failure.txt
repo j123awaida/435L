@@ -1,0 +1,21 @@
+npx newman run Joseph-Sprint2 collection — 7 Internal server errors
+Source: evidence/sprint2/joseph/newman-7.json
+
+GET http://127.0.0.1:18007/Joseph-Awaida/diagnostics/fault
+
+HTTP 500
+RESPONSE HEADERS
+{
+  "x-request-id": "5a1f9edbc0654c8497fc17a96eee0078"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 500,
+  "error": "Internal Server Error",
+  "message": "An unexpected error occurred. Quote the request_id when reporting it.",
+  "path": "/Joseph-Awaida/diagnostics/fault",
+  "request_id": "5a1f9edbc0654c8497fc17a96eee0078"
+}
+
+Assertions: PASS status 500, PASS consistent error body, PASS no internals leaked

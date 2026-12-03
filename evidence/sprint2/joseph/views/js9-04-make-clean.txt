@@ -1,0 +1,16 @@
+make clean
+Source: evidence/sprint2/joseph/logs/js9-make-clean.txt
+
+"../../.venv/bin/python" -c "import shutil; [shutil.rmtree(p, ignore_errors=True) for p in ('target', 'src', 'htmlcov', 'tests/__pycache__', '__pycache__')]"
+"../../.venv/bin/python" -c "import pathlib; [p.unlink() for p in pathlib.Path('.').glob('.coverage*')]"
+
+Remaining service entries after clean:
+.pybuilder
+Dockerfile
+Makefile
+build.py
+conftest.py
+pytest.ini
+requirements-dev.txt
+requirements.txt
+tests

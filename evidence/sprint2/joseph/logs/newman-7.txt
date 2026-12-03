@@ -1,0 +1,91 @@
+newman
+
+Joseph Awaida - Sprint II - Services 7-9
+
+Folder 0 Authentication
+Sub-folder Login as admin
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 324B, 175ms]
+  Pass  status 200
+
+Sub-folder Login as analyst
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 133ms]
+  Pass  status 200
+
+Sub-folder Login as employee
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 327B, 129ms]
+  Pass  status 200
+
+Sub-folder Login as auditor
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 132ms]
+  Pass  status 200
+
+Folder 7 Internal server errors
+Sub-folder 500 Service 7 controlled internal failure
+  GET http://127.0.0.1:18007/Joseph-Awaida/diagnostics/fault [500 Internal Server Error, 426B, 30ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18007/Joseph-Awaida/dia
+  | gnostics/fault'
+  | 'RESPONSE 500 Internal Server Error'
+  | 'BODY     {"status":"error","code":500,"error":"Intern
+  | al Server Error","message":"An unexpected error occurr
+  | ed. Quote the request_id when reporting it.","path":"/
+  | Joseph-Awaida/diagnostics/fault","request_id":"5a1f9ed
+  | bc0654c8497fc17a96eee0078"}'
+  -
+  Pass  status 500
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 500 Service 8 controlled internal failure
+  GET http://127.0.0.1:18008/Joseph-Awaida/diagnostics/fault [500 Internal Server Error, 426B, 18ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18008/Joseph-Awaida/dia
+  | gnostics/fault'
+  | 'RESPONSE 500 Internal Server Error'
+  | 'BODY     {"status":"error","code":500,"error":"Intern
+  | al Server Error","message":"An unexpected error occurr
+  | ed. Quote the request_id when reporting it.","path":"/
+  | Joseph-Awaida/diagnostics/fault","request_id":"d05e55a
+  | 9ae784620b5302094f2ff47fc"}'
+  -
+  Pass  status 500
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 500 Service 9 controlled internal failure
+  GET http://127.0.0.1:18009/Joseph-Awaida/diagnostics/fault [500 Internal Server Error, 426B, 17ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18009/Joseph-Awaida/dia
+  | gnostics/fault'
+  | 'RESPONSE 500 Internal Server Error'
+  | 'BODY     {"status":"error","code":500,"error":"Intern
+  | al Server Error","message":"An unexpected error occurr
+  | ed. Quote the request_id when reporting it.","path":"/
+  | Joseph-Awaida/diagnostics/fault","request_id":"7f594ed
+  | 36c4549cfb86222e040816fc7"}'
+  -
+  Pass  status 500
+  Pass  consistent error body
+  Pass  no internals leaked
+
+-------------------------------------------------------------------
+|                         |          executed |            failed |
+--------------------------+-------------------+--------------------
+|              iterations |                 1 |                 0 |
+--------------------------+-------------------+--------------------
+|                requests |                 7 |                 0 |
+--------------------------+-------------------+--------------------
+|            test-scripts |                14 |                 0 |
+--------------------------+-------------------+--------------------
+|      prerequest-scripts |                 0 |                 0 |
+--------------------------+-------------------+--------------------
+|              assertions |                13 |                 0 |
+-------------------------------------------------------------------
+| total run duration: 757ms                                       |
+-------------------------------------------------------------------
+| total data received: 1.31kB (approx)                            |
+-------------------------------------------------------------------
+| average response time: 90ms [min: 17ms, max: 175ms, s.d.: 61ms] |
+-------------------------------------------------------------------
+(node:7829) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

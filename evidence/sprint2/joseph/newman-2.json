@@ -1,0 +1,217 @@
+{
+  "folder": "2 Service 8 status codes",
+  "tool": "Newman 6.2.3 executing the Postman collection over Docker HTTP",
+  "captured_at": "2026-12-03T17:23:37.994786+00:00",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 11,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 11,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 11,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 11,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "exchanges": [
+    {
+      "name": "201 Queue critical notification",
+      "method": "POST",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications",
+      "request_body": "{\"user_id\": 2, \"title\": \"Sprint II critical alert\", \"message\": \"Investigate the affected server\", \"notification_type\": \"Security Alert\", \"severity\": \"Critical\"}",
+      "status": 201,
+      "response_headers": {
+        "x-request-id": "4f1764f5d3d74aa5a86f082758310416"
+      },
+      "response_body": "{\"user_id\":2,\"title\":\"Sprint II critical alert\",\"message\":\"Investigate the affected server\",\"notification_type\":\"Security Alert\",\"severity\":\"Critical\",\"id\":2,\"status\":\"Unread\",\"created_at\":\"2026-12-03T17:23:37.830948+00:00\",\"read_date\":null}",
+      "assertions": [
+        {
+          "name": "status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "400 Invalid recipient",
+      "method": "POST",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications",
+      "request_body": "{\"user_id\": 0, \"title\": \"Sprint II critical alert\", \"message\": \"Investigate the affected server\", \"notification_type\": \"Security Alert\", \"severity\": \"Critical\"}",
+      "status": 400,
+      "response_headers": {
+        "x-request-id": "fb28a4baaa6d41f98b81c0e0dbed022e"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":400,\"error\":\"Bad Request\",\"message\":\"Invalid request\",\"path\":\"/Joseph-Awaida/notifications\",\"request_id\":\"fb28a4baaa6d41f98b81c0e0dbed022e\",\"errors\":[{\"field\":\"user_id\",\"message\":\"Input should be greater than 0\"}]}",
+      "assertions": [
+        {
+          "name": "status 400",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "401 Missing bearer token",
+      "method": "GET",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications/user/2",
+      "request_body": "",
+      "status": 401,
+      "response_headers": {
+        "x-request-id": "ee6924d8b1aa42ebbf1313f32f201c6c"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":401,\"error\":\"Unauthorized\",\"message\":\"Bearer token required\",\"path\":\"/Joseph-Awaida/notifications/user/2\",\"request_id\":\"ee6924d8b1aa42ebbf1313f32f201c6c\"}",
+      "assertions": [
+        {
+          "name": "status 401",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "403 Another user notification",
+      "method": "GET",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications/2",
+      "request_body": "",
+      "status": 403,
+      "response_headers": {
+        "x-request-id": "3d8374524ef942d2a3f32dc725c2d26f"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":403,\"error\":\"Forbidden\",\"message\":\"Access to another user\u2019s notifications is forbidden\",\"path\":\"/Joseph-Awaida/notifications/2\",\"request_id\":\"3d8374524ef942d2a3f32dc725c2d26f\"}",
+      "assertions": [
+        {
+          "name": "status 403",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "404 Notification does not exist",
+      "method": "GET",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications/999999999",
+      "request_body": "",
+      "status": 404,
+      "response_headers": {
+        "x-request-id": "7008ec80d5194d938484ee8f33136d23"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":404,\"error\":\"Not Found\",\"message\":\"Notification not found\",\"path\":\"/Joseph-Awaida/notifications/999999999\",\"request_id\":\"7008ec80d5194d938484ee8f33136d23\"}",
+      "assertions": [
+        {
+          "name": "status 404",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "409 Idempotency payload conflict",
+      "method": "POST",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications",
+      "request_body": "{\"user_id\": 2, \"title\": \"Different payload\", \"message\": \"Investigate the affected server\", \"notification_type\": \"Security Alert\", \"severity\": \"Critical\"}",
+      "status": 409,
+      "response_headers": {
+        "x-request-id": "83e58d6ffea94f90a9dc24391f61d3e0"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":409,\"error\":\"Conflict\",\"message\":\"Idempotency key was already used for another notification\",\"path\":\"/Joseph-Awaida/notifications\",\"request_id\":\"83e58d6ffea94f90a9dc24391f61d3e0\"}",
+      "assertions": [
+        {
+          "name": "status 409",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "200 Bounded own notification page",
+      "method": "GET",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications/user/2?limit=1",
+      "request_body": "",
+      "status": 200,
+      "response_headers": {
+        "x-request-id": "0ead1827758a4b9aad7f6719e2092e69"
+      },
+      "response_body": "[{\"user_id\":2,\"title\":\"Sprint II critical alert\",\"message\":\"Investigate the affected server\",\"notification_type\":\"Security Alert\",\"severity\":\"Critical\",\"id\":2,\"status\":\"Unread\",\"created_at\":\"2026-12-03T17:23:37.830948+00:00\",\"read_date\":null}]",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        },
+        {
+          "name": "bounded own results",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+make build
+Source: evidence/sprint2/joseph/logs/js9-make-build.txt
+
+[INFO]  Processing plugin packages 'twine>=1.15.0' to be installed with {'upgrade': True}
+[INFO]  Creating target 'build' VEnv in '/Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management/target/venv/build/cpython-3.13.7.final.0'
+[INFO]  Processing dependency packages 'requirements-dev.txt' to be installed with {}
+[INFO]  Processing dependency packages 'requirements.txt' to be installed with {}
+[INFO]  Creating target 'test' VEnv in '/Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management/target/venv/test/cpython-3.13.7.final.0'
+[INFO]  Processing dependency packages 'requirements.txt' to be installed with {}
+[INFO]  Running: pytest tests -q -p no:cacheprovider --junitxml /Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management/target/reports/pytest.xml --cov=app.playbooks --cov=app.workflow_alerts --cov=app.errors --cov-branch --cov-report=term --cov-report xml:/Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management/target/reports/coverage.xml
+[INFO]  pytest: Name                                                                           Stmts   Miss Branch BrPart  Cover
+[INFO]  pytest: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/errors.py               82     14     10      5    79%
+[INFO]  pytest: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/playbooks.py            78      6     14      3    90%
+[INFO]  pytest: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/workflow_alerts.py      29      0      6      0   100%
+[INFO]  pytest: TOTAL                                                                            189     20     30      8    87%
+[INFO]  pytest: 19 passed, 1 warning in 1.12s
+[INFO]  Building distribution in /Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management/target/dist/playbook-management-service-2.0.0
+[INFO]  Copying scripts to /Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management/target/dist/playbook-management-service-2.0.0/scripts
+[INFO]  Writing MANIFEST.in as /Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management/target/dist/playbook-management-service-2.0.0/MANIFEST.in
+[INFO]  Writing setup.py as /Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management/target/dist/playbook-management-service-2.0.0/setup.py
+[INFO]  Building binary distribution in /Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management/target/dist/playbook-management-service-2.0.0
+[INFO]  Running Twine check for generated artifacts
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: playbook-management-service
+             Version: 2.0.0
+      Base directory: /Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management
+        Environments: 
+               Tasks: clean [0 ms] prepare [54883 ms] compile_sources [0 ms] run_unit_tests [2837 ms] package [11 ms] run_integration_tests [0 ms] verify [0 ms] publish [4607 ms]
+Build finished at 2026-12-03 19:20:20
+Build took 62 seconds (62665 ms)

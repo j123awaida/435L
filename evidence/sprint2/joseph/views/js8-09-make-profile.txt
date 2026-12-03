@@ -1,0 +1,5 @@
+make profile
+Source: evidence/sprint2/joseph/logs/js8-make-profile.txt
+
+cd ../.. && ".venv/bin/python" -m scripts.sprint2.profile_services notifications
+notifications [current] median 0.032s over 5 runs (min 0.029s); peak memory 66.7 MiB (+0.1 MiB) -> evidence/sprint2/profiling/notifications/current

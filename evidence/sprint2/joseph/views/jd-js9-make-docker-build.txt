@@ -1,0 +1,33 @@
+See first line of the recorded Docker log
+Source: evidence/sprint2/joseph/logs/jd-js9-make-docker-build.txt
+
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 11.40kB 0.1s done
+#7 DONE 0.1s
+
+#8 [2/6] WORKDIR /srv
+#8 CACHED
+
+#9 [3/6] COPY services/playbook_management/requirements.txt /tmp/requirements.txt
+#9 CACHED
+
+#10 [4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#10 CACHED
+
+#11 [5/6] COPY app/__init__.py app/auth.py app/common.py app/db.py app/errors.py app/models.py app/playbooks.py app/workflow_alerts.py /srv/app/
+#11 CACHED
+
+#12 [6/6] COPY app/*.sql /srv/app/
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:95aed267f42433d5694d8eba249454ffd2cf6f51fbb77ff380f02eafe643796e done
+#13 exporting config sha256:f54e16c28b408a3afeba7a303ab6c0dd4f731623025169ff0541c32e70421041 done
+#13 exporting attestation manifest sha256:d86b6c1c11e7b67faffbe49baffc777228a262c36c3e081ff18c12ac111e17c2 done
+#13 exporting manifest list sha256:5946984b9727e09f6133de42e357154ab580dee877222146a51817673dba9014 done
+#13 naming to docker.io/team435l/playbook-management:2.0.0 done
+#13 unpacking to docker.io/team435l/playbook-management:2.0.0 done
+#13 DONE 0.1s

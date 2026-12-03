@@ -1,0 +1,2 @@
+$ docker network inspect joseph-security-sprint2-net --format Name={{.Name}} Driver={{.Driver}} Scope={{.Scope}} Containers={{len .Containers}}
+Name=joseph-security-sprint2-net Driver=bridge Scope=local Containers=6

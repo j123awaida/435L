@@ -1,0 +1,21 @@
+npx newman run Joseph-Sprint2 collection — 6b Workflow alerts
+Source: evidence/sprint2/joseph/newman-6b.json
+
+GET http://127.0.0.1:18009/Joseph-Awaida/workflow-alerts
+
+HTTP 403
+RESPONSE HEADERS
+{
+  "x-request-id": "61e9d57aae48497295e1e6d1dbee91d8"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 403,
+  "error": "Forbidden",
+  "message": "Role does not permit this operation",
+  "path": "/Joseph-Awaida/workflow-alerts",
+  "request_id": "61e9d57aae48497295e1e6d1dbee91d8"
+}
+
+Assertions: PASS status 403, PASS consistent error body, PASS no internals leaked

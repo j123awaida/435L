@@ -1,0 +1,58 @@
+"../../.venv/bin/python" -m pytest -v
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.1.1, pluggy-1.7.0 -- /Users/josephawaida/Desktop/435L/project/.venv/bin/python
+rootdir: /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.15.1
+collecting ... collected 41 items
+
+tests/test_vulnerability_management.py::test_cvss_score_boundaries[0-True] PASSED [  2%]
+tests/test_vulnerability_management.py::test_cvss_score_boundaries[10-True] PASSED [  4%]
+tests/test_vulnerability_management.py::test_cvss_score_boundaries[-0.1-False] PASSED [  7%]
+tests/test_vulnerability_management.py::test_cvss_score_boundaries[10.1-False] PASSED [  9%]
+tests/test_vulnerability_management.py::test_cvss_score_boundaries[nan-False] PASSED [ 12%]
+tests/test_vulnerability_management.py::test_malformed_cve_identifiers_raise[CVE-26-1234] PASSED [ 14%]
+tests/test_vulnerability_management.py::test_malformed_cve_identifiers_raise[cve-2026-12345] PASSED [ 17%]
+tests/test_vulnerability_management.py::test_malformed_cve_identifiers_raise[CVE-2026-123] PASSED [ 19%]
+tests/test_vulnerability_management.py::test_malformed_cve_identifiers_raise[CVE-2026-12345x] PASSED [ 21%]
+tests/test_vulnerability_management.py::test_update_requires_a_non_null_field PASSED [ 24%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[3.9-low] PASSED [ 26%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[4.0-medium] PASSED [ 29%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[6.9-medium] PASSED [ 31%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[7.0-high] PASSED [ 34%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[8.9-high] PASSED [ 36%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[9.0-critical] PASSED [ 39%]
+tests/test_vulnerability_management.py::test_create_queues_an_alert_for_the_asset_owner PASSED [ 41%]
+tests/test_vulnerability_management.py::test_lifecycle_advances_one_step_and_stamps_resolution PASSED [ 43%]
+tests/test_vulnerability_management.py::test_search_filters_combine[params0-titles0] PASSED [ 46%]
+tests/test_vulnerability_management.py::test_search_filters_combine[params1-titles1] PASSED [ 48%]
+tests/test_vulnerability_management.py::test_search_filters_combine[params2-titles2] PASSED [ 51%]
+tests/test_vulnerability_management.py::test_search_filters_combine[params3-titles3] PASSED [ 53%]
+tests/test_vulnerability_management.py::test_version_1_announces_its_deprecation[/Joseph-Awaida/vulnerabilities] PASSED [ 56%]
+tests/test_vulnerability_management.py::test_version_1_announces_its_deprecation[/Joseph-Awaida/v1/vulnerabilities] PASSED [ 58%]
+tests/test_vulnerability_management.py::test_v2_envelope_sorting_and_pagination PASSED [ 60%]
+tests/test_vulnerability_management.py::test_v2_filters_and_representation PASSED [ 63%]
+tests/test_vulnerability_management.py::test_v1_and_v2_read_the_same_record PASSED [ 65%]
+tests/test_vulnerability_management.py::test_v2_rejects_bad_query_values[params0] PASSED [ 68%]
+tests/test_vulnerability_management.py::test_v2_rejects_bad_query_values[params1] PASSED [ 70%]
+tests/test_vulnerability_management.py::test_v2_rejects_bad_query_values[params2] PASSED [ 73%]
+tests/test_vulnerability_management.py::test_v2_rejects_bad_query_values[params3] PASSED [ 75%]
+tests/test_vulnerability_management.py::test_400_names_invalid_fields PASSED [ 78%]
+tests/test_vulnerability_management.py::test_401_403_and_404 PASSED      [ 80%]
+tests/test_vulnerability_management.py::test_404_for_a_vulnerability_on_a_missing_asset PASSED [ 82%]
+tests/test_vulnerability_management.py::test_500_hides_internal_details PASSED [ 85%]
+tests/test_vulnerability_management.py::test_503_when_the_database_is_locked PASSED [ 87%]
+tests/test_vulnerability_management.py::test_v1_search_pages_are_ordered_disjoint_and_filtered[/Joseph-Awaida/vulnerabilities] PASSED [ 90%]
+tests/test_vulnerability_management.py::test_v1_search_pages_are_ordered_disjoint_and_filtered[/Joseph-Awaida/v1/vulnerabilities] PASSED [ 92%]
+tests/test_vulnerability_management.py::test_v1_search_rejects_invalid_pagination[limit=0] PASSED [ 95%]
+tests/test_vulnerability_management.py::test_v1_search_rejects_invalid_pagination[limit=501] PASSED [ 97%]
+tests/test_vulnerability_management.py::test_v1_search_rejects_invalid_pagination[offset=-1] PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/josephawaida/Desktop/435L/project/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 41 passed, 1 warning in 2.15s =========================

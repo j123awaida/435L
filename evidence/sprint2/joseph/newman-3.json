@@ -1,0 +1,230 @@
+{
+  "folder": "3 Service 9 status codes",
+  "tool": "Newman 6.2.3 executing the Postman collection over Docker HTTP",
+  "captured_at": "2026-12-03T17:23:41.138664+00:00",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 24,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 24,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "exchanges": [
+    {
+      "name": "201 Create playbook",
+      "method": "POST",
+      "url": "http://127.0.0.1:18009/Joseph-Awaida/playbooks",
+      "request_body": "{\"name\": \"Sprint II malware response\", \"description\": \"Controlled ordered workflow\", \"incident_category\": \"Malware\", \"severity\": \"High\"}",
+      "status": 201,
+      "response_headers": {
+        "x-request-id": "549caaa4a67a4fc1bd07ad72a83d16d2"
+      },
+      "response_body": "{\"name\":\"Sprint II malware response\",\"description\":\"Controlled ordered workflow\",\"incident_category\":\"Malware\",\"severity\":\"High\",\"id\":1,\"created_by\":1,\"created_at\":\"2026-12-03T17:23:40.955588+00:00\"}",
+      "assertions": [
+        {
+          "name": "status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "201 Add unassigned first step",
+      "method": "POST",
+      "url": "http://127.0.0.1:18009/Joseph-Awaida/playbooks/1/actions",
+      "request_body": "{\"description\": \"Investigate step 1\", \"step_number\": 1}",
+      "status": 201,
+      "response_headers": {
+        "x-request-id": "bac5ee4b96174f58ad4a16c14973f844"
+      },
+      "response_body": "{\"description\":\"Investigate step 1\",\"step_number\":1,\"assigned_user_id\":null,\"id\":1,\"playbook_id\":1,\"status\":\"Pending\",\"completion_date\":null}",
+      "assertions": [
+        {
+          "name": "status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "201 Add assigned second step",
+      "method": "POST",
+      "url": "http://127.0.0.1:18009/Joseph-Awaida/playbooks/1/actions",
+      "request_body": "{\"description\": \"Investigate step 2\", \"step_number\": 2, \"assigned_user_id\": 2}",
+      "status": 201,
+      "response_headers": {
+        "x-request-id": "2273aecf5e444f43927be9b4e26f1ad2"
+      },
+      "response_body": "{\"description\":\"Investigate step 2\",\"step_number\":2,\"assigned_user_id\":2,\"id\":2,\"playbook_id\":1,\"status\":\"Pending\",\"completion_date\":null}",
+      "assertions": [
+        {
+          "name": "status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "400 Cannot start without assignee",
+      "method": "PUT",
+      "url": "http://127.0.0.1:18009/Joseph-Awaida/actions/1/status",
+      "request_body": "{\"status\": \"In Progress\"}",
+      "status": 400,
+      "response_headers": {
+        "x-request-id": "ee8ab6f8148f466cb8038978711f44c5"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":400,\"error\":\"Bad Request\",\"message\":\"Assign an active analyst or administrator before starting\",\"path\":\"/Joseph-Awaida/actions/1/status\",\"request_id\":\"ee8ab6f8148f466cb8038978711f44c5\"}",
+      "assertions": [
+        {
+          "name": "status 400",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "401 Missing bearer token",
+      "method": "GET",
+      "url": "http://127.0.0.1:18009/Joseph-Awaida/playbooks",
+      "request_body": "",
+      "status": 401,
+      "response_headers": {
+        "x-request-id": "af3ccff9d0a44680af39945bb72b1beb"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":401,\"error\":\"Unauthorized\",\"message\":\"Bearer token required\",\"path\":\"/Joseph-Awaida/playbooks\",\"request_id\":\"af3ccff9d0a44680af39945bb72b1beb\"}",
+      "assertions": [
+        {
+          "name": "status 401",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "403 Employee cannot read playbooks",
+      "method": "GET",
+      "url": "http://127.0.0.1:18009/Joseph-Awaida/playbooks",
+      "request_body": "",
+      "status": 403,
+      "response_headers": {
+        "x-request-id": "22d889c373ff4a7bb5fc9a0d370d18df"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":403,\"error\":\"Forbidden\",\"message\":\"Role does not permit this operation\",\"path\":\"/Joseph-Awaida/playbooks\",\"request_id\":\"22d889c373ff4a7bb5fc9a0d370d18df\"}",
+      "assertions": [
+        {
+          "name": "status 403",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "404 Playbook does not exist",
+      "method": "GET",
+      "url": "http://127.0.0.1:18009/Joseph-Awaida/playbooks/999999999",
+      "request_body": "",
+      "status": 404,
+      "response_headers": {
+        "x-request-id": "1c58b9a96d6f4a7f92c7f5866e3b9c83"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":404,\"error\":\"Not Found\",\"message\":\"Playbook not found\",\"path\":\"/Joseph-Awaida/playbooks/999999999\",\"request_id\":\"1c58b9a96d6f4a7f92c7f5866e3b9c83\"}",
+      "assertions": [
+        {
+          "name": "status 404",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "409 Earlier response step incomplete",
+      "method": "PUT",
+      "url": "http://127.0.0.1:18009/Joseph-Awaida/actions/2/status",
+      "request_body": "{\"status\": \"In Progress\"}",
+      "status": 409,
+      "response_headers": {
+        "x-request-id": "eca25d80f85845e3ae69e290c6990801"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":409,\"error\":\"Conflict\",\"message\":\"Complete earlier response steps first\",\"path\":\"/Joseph-Awaida/actions/2/status\",\"request_id\":\"eca25d80f85845e3ae69e290c6990801\"}",
+      "assertions": [
+        {
+          "name": "status 409",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

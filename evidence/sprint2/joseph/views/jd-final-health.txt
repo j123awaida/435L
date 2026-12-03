@@ -1,0 +1,11 @@
+See first line of the recorded Docker log
+Source: evidence/sprint2/joseph/logs/jd-final-health.txt
+
+$ docker compose ps
+NAME                               IMAGE                                                                     COMMAND                  SERVICE           CREATED         STATUS                           PORTS
+joseph-sprint2-identity-1          team435l/identity:2.0.0                                                   "sh -c 'exec uvicorn…"   identity          7 minutes ago   Up 7 minutes (healthy)           0.0.0.0:18000->8000/tcp, [::]:18000->8000/tcp
+joseph-sprint2-mock-provider-1     team435l/mock-provider:1.0.0                                              "uvicorn app.mock_pr…"   mock-provider     7 minutes ago   Up 7 minutes (healthy)           0.0.0.0:19100->9100/tcp, [::]:19100->9100/tcp
+joseph-sprint2-notifications-1     sha256:337343421f914728e05656e1f9cffc193bde748cb8fa96b182105219d498aba0   "sh -c 'exec uvicorn…"   notifications     4 minutes ago   Up 3 minutes (healthy)           0.0.0.0:18008->8008/tcp, [::]:18008->8008/tcp
+joseph-sprint2-playbooks-1         sha256:0c0b8ebc74c25379133102274a433d66c89aaffbb9af063337c9c923cbe7f0b5   "sh -c 'exec uvicorn…"   playbooks         7 minutes ago   Up 6 minutes (healthy)           0.0.0.0:18009->8009/tcp, [::]:18009->8009/tcp
+joseph-sprint2-vulnerabilities-1   team435l/vulnerability-management:2.0.0                                   "sh -c 'exec uvicorn…"   vulnerabilities   2 seconds ago   Up 1 second (health: starting)   0.0.0.0:18007->8007/tcp, [::]:18007->8007/tcp
+joseph-sprint2-worker-1            mohammad/team-service:2.0.0                                               "python -m scripts.n…"   worker            7 minutes ago   Up About a minute                8000/tcp

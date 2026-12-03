@@ -1,0 +1,6 @@
+See first line of the recorded Docker log
+Source: evidence/sprint2/joseph/logs/jd-stop.txt
+
+$ docker compose stop vulnerabilities
+ Container joseph-sprint2-vulnerabilities-1  Stopping
+ Container joseph-sprint2-vulnerabilities-1  Stopped

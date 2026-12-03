@@ -1,0 +1,24 @@
+npx newman run Joseph-Sprint2 collection — 6b Workflow alerts
+Source: evidence/sprint2/joseph/newman-6b.json
+
+PUT http://127.0.0.1:18009/Joseph-Awaida/actions/3/status
+REQUEST BODY
+{"status": "In Progress"}
+
+HTTP 200
+RESPONSE HEADERS
+{
+  "x-request-id": "aabe5eb71a32452bb5d478b1eec846b7"
+}
+RESPONSE BODY
+{
+  "description": "Investigate step 1",
+  "step_number": 1,
+  "assigned_user_id": 2,
+  "id": 3,
+  "playbook_id": 2,
+  "status": "In Progress",
+  "completion_date": null
+}
+
+Assertions: PASS status 200

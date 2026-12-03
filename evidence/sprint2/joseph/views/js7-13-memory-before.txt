@@ -1,0 +1,14 @@
+Read generated memory_profile.txt
+Source: evidence/sprint2/profiling/vulnerabilities/before/memory_profile.txt
+
+Filename: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/vulnerabilities.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    33    94.95 MiB    58.55 MiB          12   @r.get('/search', summary='Search vulnerabilities', description='Exact CVE, severity, asset and lifecycle status filters combine with AND. No matches return an empty array.', response_model=list[VulnerabilityRecord])
+    34                                         def search(cve_identifier: str | None=None, severity: Severity | None=None, asset_id: int | None=Query(None,gt=0), status: VStatus | None=None, user=Depends(read)):
+    35    94.95 MiB  -218.44 MiB          72       filters = {k:v for k,v in locals().items() if k!='user' and v is not None}
+    36    94.95 MiB  -182.03 MiB          60       where = ' AND '.join(f'{k}=?' for k in filters) or '1=1'
+    37    94.95 MiB   -79.17 MiB          24       with connect() as db:
+    38    94.95 MiB -199032.52 MiB       60012           return [dict(x) for x in db.execute(f'SELECT * FROM vulnerabilities WHERE {where} ORDER BY id',tuple(filters.values()))]
+

@@ -1,0 +1,270 @@
+{
+  "folder": "5 Provider",
+  "tool": "Newman 6.2.3 executing the Postman collection over Docker HTTP",
+  "captured_at": "2026-12-03T17:23:48.124382+00:00",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 16,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 16,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 16,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 16,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 21,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "exchanges": [
+    {
+      "name": "200 Provider mode normal",
+      "method": "PUT",
+      "url": "http://127.0.0.1:19100/v1/mode",
+      "request_body": "{\"mode\": \"normal\"}",
+      "status": 200,
+      "response_headers": {},
+      "response_body": "{\"mode\":\"normal\"}",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "201 Queue critical notification",
+      "method": "POST",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications",
+      "request_body": "{\"user_id\": 2, \"title\": \"Sprint II critical alert\", \"message\": \"Investigate the affected server\", \"notification_type\": \"Security Alert\", \"severity\": \"Critical\"}",
+      "status": 201,
+      "response_headers": {
+        "x-request-id": "ba2fb892faf84090b04d3bc3e9736465"
+      },
+      "response_body": "{\"user_id\":2,\"title\":\"Sprint II critical alert\",\"message\":\"Investigate the affected server\",\"notification_type\":\"Security Alert\",\"severity\":\"Critical\",\"id\":5,\"status\":\"Unread\",\"created_at\":\"2026-12-03T17:23:47.834029+00:00\",\"read_date\":null}",
+      "assertions": [
+        {
+          "name": "status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "200 Dispatch due deliveries",
+      "method": "POST",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications/deliveries/dispatch",
+      "request_body": "",
+      "status": 200,
+      "response_headers": {
+        "x-request-id": "e273c5e137244615b00b1046de4eb0ac"
+      },
+      "response_body": "{\"attempted\":5,\"delivered\":5,\"retrying\":0,\"failed\":0}",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        },
+        {
+          "name": "delivered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "200 Inspect delivery status",
+      "method": "GET",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications/5/deliveries",
+      "request_body": "",
+      "status": 200,
+      "response_headers": {
+        "x-request-id": "f7064c52e1e84c6eaf6f9f45eb62e6ae"
+      },
+      "response_body": "[{\"id\":5,\"notification_id\":5,\"channel\":\"email\",\"recipient\":\"analyst@example.test\",\"status\":\"Delivered\",\"attempts\":1,\"provider_message_id\":\"msg_fa8fcafe1fdd\",\"last_error\":null,\"next_attempt_at\":null,\"created_at\":\"2026-12-03T17:23:47.834188+00:00\",\"updated_at\":\"2026-12-03T17:23:47.900269+00:00\"}]",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        },
+        {
+          "name": "message id",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "200 Provider received messages",
+      "method": "GET",
+      "url": "http://127.0.0.1:19100/v1/messages",
+      "request_body": "",
+      "status": 200,
+      "response_headers": {},
+      "response_body": "[{\"channel\":\"email\",\"to\":\"admin@example.test\",\"subject\":\"[Critical] Vulnerability discovered: Sprint II vulnerability\",\"body\":\"CVE-2026-98765 affects asset 1; severity Critical, CVSS 9.8.\",\"message_id\":\"msg_42e1f811eb6d\",\"idempotency_key\":\"notification-1\",\"received_at\":\"2026-12-03T17:23:47.887388+00:00\"},{\"channel\":\"email\",\"to\":\"analyst@example.test\",\"subject\":\"[Critical] Sprint II critical alert\",\"body\":\"Investigate the affected server\",\"message_id\":\"msg_d155c6f297a0\",\"idempotency_key\":\"notification-2\",\"received_at\":\"2026-12-03T17:23:47.891280+00:00\"},{\"channel\":\"email\",\"to\":\"admin@example.test\",\"subject\":\"[Critical] Vulnerability discovered: Sprint II vulnerability\",\"body\":\"CVE-2026-98765 affects asset 1; severity Critical, CVSS 9.8.\",\"message_id\":\"msg_00fafccc50ef\",\"idempotency_key\":\"notification-3\",\"received_at\":\"2026-12-03T17:23:47.893433+00:00\"},{\"channel\":\"email\",\"to\":\"admin@example.test\",\"subject\":\"[Critical] Vulnerability discovered: Sprint II vulnerability\",\"body\":\"CVE-2026-98765 affects asset 1; severity Critical, CVSS 7.1.\",\"message_id\":\"msg_768bd37b0032\",\"idempotency_key\":\"notification-4\",\"received_at\":\"2026-12-03T17:23:47.895461+00:00\"},{\"channel\":\"email\",\"to\":\"analyst@example.test\",\"subject\":\"[Critical] Sprint II critical alert\",\"body\":\"Investigate the affected server\",\"message_id\":\"msg_fa8fcafe1fdd\",\"idempotency_key\":\"notification-5\",\"received_at\":\"2026-12-03T17:23:47.899666+00:00\"}]",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "201 Low severity notification",
+      "method": "POST",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications",
+      "request_body": "{\"user_id\": 2, \"title\": \"Sprint II critical alert\", \"message\": \"Investigate the affected server\", \"notification_type\": \"Security Alert\", \"severity\": \"Low\"}",
+      "status": 201,
+      "response_headers": {
+        "x-request-id": "b8d6c03f30c2474dbfa5b0778978fcc6"
+      },
+      "response_body": "{\"user_id\":2,\"title\":\"Sprint II critical alert\",\"message\":\"Investigate the affected server\",\"notification_type\":\"Security Alert\",\"severity\":\"Low\",\"id\":6,\"status\":\"Unread\",\"created_at\":\"2026-12-03T17:23:47.967412+00:00\",\"read_date\":null}",
+      "assertions": [
+        {
+          "name": "status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "200 Low severity not queued",
+      "method": "GET",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications/6/deliveries",
+      "request_body": "",
+      "status": 200,
+      "response_headers": {
+        "x-request-id": "91f8530fa67c45c78c2e4864d0a70753"
+      },
+      "response_body": "[]",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        },
+        {
+          "name": "no external delivery",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "200 Provider mode unavailable",
+      "method": "PUT",
+      "url": "http://127.0.0.1:19100/v1/mode",
+      "request_body": "{\"mode\": \"unavailable\"}",
+      "status": 200,
+      "response_headers": {},
+      "response_body": "{\"mode\":\"unavailable\"}",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "201 Queue during provider outage",
+      "method": "POST",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications",
+      "request_body": "{\"user_id\": 2, \"title\": \"Sprint II critical alert\", \"message\": \"Investigate the affected server\", \"notification_type\": \"Security Alert\", \"severity\": \"Critical\"}",
+      "status": 201,
+      "response_headers": {
+        "x-request-id": "98ae6e0f617549ab829d6fb90c373877"
+      },
+      "response_body": "{\"user_id\":2,\"title\":\"Sprint II critical alert\",\"message\":\"Investigate the affected server\",\"notification_type\":\"Security Alert\",\"severity\":\"Critical\",\"id\":7,\"status\":\"Unread\",\"created_at\":\"2026-12-03T17:23:48.021558+00:00\",\"read_date\":null}",
+      "assertions": [
+        {
+          "name": "status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "200 Outage schedules retry",
+      "method": "POST",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications/deliveries/dispatch",
+      "request_body": "",
+      "status": 200,
+      "response_headers": {
+        "x-request-id": "0e5e8b2485024c5c85665e64d5ff75dd"
+      },
+      "response_body": "{\"attempted\":1,\"delivered\":0,\"retrying\":1,\"failed\":0}",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        },
+        {
+          "name": "retrying",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "200 Retry includes backoff",
+      "method": "GET",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications/7/deliveries",
+      "request_body": "",
+      "status": 200,
+      "response_headers": {
+        "x-request-id": "d7f17e8ecfe2404c9e987699674bc8a5"
+      },
+      "response_body": "[{\"id\":6,\"notification_id\":7,\"channel\":\"email\",\"recipient\":\"analyst@example.test\",\"status\":\"Retrying\",\"attempts\":1,\"provider_message_id\":null,\"last_error\":\"HTTP 503\",\"next_attempt_at\":\"2026-12-03T17:24:18.042232+00:00\",\"created_at\":\"2026-12-03T17:23:48.021756+00:00\",\"updated_at\":\"2026-12-03T17:23:48.051671+00:00\"}]",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        },
+        {
+          "name": "backoff",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "200 Provider mode normal",
+      "method": "PUT",
+      "url": "http://127.0.0.1:19100/v1/mode",
+      "request_body": "{\"mode\": \"normal\"}",
+      "status": 200,
+      "response_headers": {},
+      "response_body": "{\"mode\":\"normal\"}",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

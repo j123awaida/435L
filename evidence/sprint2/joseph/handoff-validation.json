@@ -1,0 +1,27 @@
+{
+  "vulnerabilities": {
+    "before_seconds": 0.3826,
+    "after_seconds": 0.0327
+  },
+  "notifications": {
+    "before_seconds": 0.2119,
+    "after_seconds": 0.031
+  },
+  "playbooks": {
+    "before_seconds": 1.3144,
+    "after_seconds": 0.0628
+  },
+  "team-regression": 82,
+  "all-service-suites": 345,
+  "regression": 102,
+  "newman": {
+    "runs": 13,
+    "requests": 111,
+    "assertions": 176,
+    "failed_assertions": 0,
+    "note": "Counts include repeated real logins per folder; public exchanges omit all login secrets."
+  },
+  "figures": 126,
+  "required_status_codes_per_service": "passed",
+  "public_secret_scan": "passed"
+}

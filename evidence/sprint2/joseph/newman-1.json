@@ -1,0 +1,245 @@
+{
+  "folder": "1 Service 7 status codes",
+  "tool": "Newman 6.2.3 executing the Postman collection over Docker HTTP",
+  "captured_at": "2026-12-03T17:23:36.237077+00:00",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 11,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 11,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 11,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 11,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "exchanges": [
+    {
+      "name": "201 Create vulnerability",
+      "method": "POST",
+      "url": "http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities",
+      "request_body": "{\"title\": \"Sprint II vulnerability\", \"description\": \"Controlled API demonstration\", \"cve_identifier\": \"CVE-2026-98765\", \"cvss_score\": 9.8, \"severity\": \"Critical\", \"asset_id\": 1, \"discovery_source\": \"Postman\"}",
+      "status": 201,
+      "response_headers": {
+        "x-request-id": "a10bb5e6f0514782b0e352c79a9d5e88",
+        "api-version": "1",
+        "deprecation": "true",
+        "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+        "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+      },
+      "response_body": "{\"title\":\"Sprint II vulnerability\",\"description\":\"Controlled API demonstration\",\"cve_identifier\":\"CVE-2026-98765\",\"cvss_score\":9.8,\"severity\":\"Critical\",\"asset_id\":1,\"discovery_source\":\"Postman\",\"id\":1,\"status\":\"Open\",\"created_at\":\"2026-12-03T17:23:36.070349+00:00\",\"resolution_date\":null}",
+      "assertions": [
+        {
+          "name": "status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "400 CVSS exceeds ten",
+      "method": "POST",
+      "url": "http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities",
+      "request_body": "{\"title\": \"Sprint II vulnerability\", \"description\": \"Controlled API demonstration\", \"cve_identifier\": \"CVE-2026-98765\", \"cvss_score\": 11, \"severity\": \"Critical\", \"asset_id\": 1, \"discovery_source\": \"Postman\"}",
+      "status": 400,
+      "response_headers": {
+        "x-request-id": "7fc445474d8b42b6bbacb71d9a014a3e",
+        "api-version": "1",
+        "deprecation": "true",
+        "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+        "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+      },
+      "response_body": "{\"status\":\"error\",\"code\":400,\"error\":\"Bad Request\",\"message\":\"Invalid request\",\"path\":\"/Joseph-Awaida/vulnerabilities\",\"request_id\":\"7fc445474d8b42b6bbacb71d9a014a3e\",\"errors\":[{\"field\":\"cvss_score\",\"message\":\"Input should be less than or equal to 10\"}]}",
+      "assertions": [
+        {
+          "name": "status 400",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "401 Missing bearer token",
+      "method": "GET",
+      "url": "http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities",
+      "request_body": "",
+      "status": 401,
+      "response_headers": {
+        "x-request-id": "14b7a526a9804747840f2746a44577e5",
+        "api-version": "1",
+        "deprecation": "true",
+        "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+        "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+      },
+      "response_body": "{\"status\":\"error\",\"code\":401,\"error\":\"Unauthorized\",\"message\":\"Bearer token required\",\"path\":\"/Joseph-Awaida/vulnerabilities\",\"request_id\":\"14b7a526a9804747840f2746a44577e5\"}",
+      "assertions": [
+        {
+          "name": "status 401",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "403 Employee cannot read vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities",
+      "request_body": "",
+      "status": 403,
+      "response_headers": {
+        "x-request-id": "b297df3d99f24213831201e3b90b474a",
+        "api-version": "1",
+        "deprecation": "true",
+        "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+        "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+      },
+      "response_body": "{\"status\":\"error\",\"code\":403,\"error\":\"Forbidden\",\"message\":\"Role does not permit this operation\",\"path\":\"/Joseph-Awaida/vulnerabilities\",\"request_id\":\"b297df3d99f24213831201e3b90b474a\"}",
+      "assertions": [
+        {
+          "name": "status 403",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "404 Vulnerability does not exist",
+      "method": "GET",
+      "url": "http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities/999999999",
+      "request_body": "",
+      "status": 404,
+      "response_headers": {
+        "x-request-id": "f3870eeb3b9e48d2a6c3ddb34f2de6fa",
+        "api-version": "1",
+        "deprecation": "true",
+        "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+        "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+      },
+      "response_body": "{\"status\":\"error\",\"code\":404,\"error\":\"Not Found\",\"message\":\"Vulnerabilitie not found\",\"path\":\"/Joseph-Awaida/vulnerabilities/999999999\",\"request_id\":\"f3870eeb3b9e48d2a6c3ddb34f2de6fa\"}",
+      "assertions": [
+        {
+          "name": "status 404",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "409 Cannot skip lifecycle step",
+      "method": "PUT",
+      "url": "http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities/1",
+      "request_body": "{\"status\": \"Closed\"}",
+      "status": 409,
+      "response_headers": {
+        "x-request-id": "650ca154f18546e4befce085a36986b1",
+        "api-version": "1",
+        "deprecation": "true",
+        "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+        "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+      },
+      "response_body": "{\"status\":\"error\",\"code\":409,\"error\":\"Conflict\",\"message\":\"Vulnerability must advance one lifecycle step at a time\",\"path\":\"/Joseph-Awaida/vulnerabilities/1\",\"request_id\":\"650ca154f18546e4befce085a36986b1\"}",
+      "assertions": [
+        {
+          "name": "status 409",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "200 Bounded vulnerability search",
+      "method": "GET",
+      "url": "http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities/search?limit=1",
+      "request_body": "",
+      "status": 200,
+      "response_headers": {
+        "x-request-id": "bbe79deca422423d984b7a820de87cfc",
+        "api-version": "1",
+        "deprecation": "true",
+        "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+        "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+      },
+      "response_body": "[{\"title\":\"Sprint II vulnerability\",\"description\":\"Controlled API demonstration\",\"cve_identifier\":\"CVE-2026-98765\",\"cvss_score\":9.8,\"severity\":\"Critical\",\"asset_id\":1,\"discovery_source\":\"Postman\",\"id\":1,\"status\":\"Open\",\"created_at\":\"2026-12-03T17:23:36.070349+00:00\",\"resolution_date\":null}]",
+      "assertions": [
+        {
+          "name": "status 200",
+          "passed": true
+        },
+        {
+          "name": "bounded",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

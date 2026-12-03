@@ -1,0 +1,5 @@
+$ docker compose up -d --no-deps vulnerabilities
+ Container joseph-sprint2-vulnerabilities-1  Creating
+ Container joseph-sprint2-vulnerabilities-1  Created
+ Container joseph-sprint2-vulnerabilities-1  Starting
+ Container joseph-sprint2-vulnerabilities-1  Started

@@ -1,0 +1,30 @@
+npx newman run Joseph-Sprint2 collection — 6c Workflow restall
+Source: evidence/sprint2/joseph/newman-6c.json
+
+POST http://127.0.0.1:18009/Joseph-Awaida/workflow-alerts/scan
+
+HTTP 200
+RESPONSE HEADERS
+{
+  "x-request-id": "3ecb31435d3c4c4685e788ed1c934686"
+}
+RESPONSE BODY
+{
+  "checked_at": "2026-12-03T17:26:45.604173+00:00",
+  "stale_after_minutes": 1.0,
+  "stalled": 4,
+  "alerted": 1,
+  "already_alerted": 3,
+  "alerts": [
+    {
+      "action_id": 3,
+      "playbook_id": 2,
+      "status": "In Progress",
+      "notified_user_id": 2,
+      "stalled_since": "2026-12-03T17:25:41.091414+00:00",
+      "stalled_hours": 0.0
+    }
+  ]
+}
+
+Assertions: PASS status 200, PASS restall alerts

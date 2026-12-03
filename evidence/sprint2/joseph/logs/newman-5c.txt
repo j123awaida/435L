@@ -1,0 +1,88 @@
+newman
+
+Joseph Awaida - Sprint II - Services 7-9
+
+Folder 0 Authentication
+Sub-folder Login as admin
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 324B, 160ms]
+  Pass  status 200
+
+Sub-folder Login as analyst
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 131ms]
+  Pass  status 200
+
+Sub-folder Login as employee
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 327B, 132ms]
+  Pass  status 200
+
+Sub-folder Login as auditor
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 130ms]
+  Pass  status 200
+
+Folder 5c Provider wrong key
+Sub-folder 201 Queue critical notification
+  POST http://127.0.0.1:18008/Joseph-Awaida/notifications [201 Created, 420B, 20ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18008/Joseph-Awaida/no
+  | tifications'
+  | 'BODY     {"user_id": 2, "title": "Sprint II critical 
+  | alert", "message": "Investigate the affected server", 
+  | "notification_type": "Security Alert", "severity": "Cr
+  | itical"}'
+  | 'RESPONSE 201 Created'
+  | 'BODY     {"user_id":2,"title":"Sprint II critical ale
+  | rt","message":"Investigate the affected server","notif
+  | ication_type":"Security Alert","severity":"Critical","
+  | id":8,"status":"Unread","created_at":"2026-12-03T17:24
+  | :25.533980+00:00","read_date":null}'
+  -
+  Pass  status 201
+
+Sub-folder 200 Rejected key fails immediately
+  POST http://127.0.0.1:18008/Joseph-Awaida/notifications/deliveries/dispatch [200 OK, 226B, 43ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18008/Joseph-Awaida/no
+  | tifications/deliveries/dispatch'
+  | 'RESPONSE 200 OK'
+  | 'BODY     {"attempted":1,"delivered":0,"retrying":0,"f
+  | ailed":1}'
+  -
+  Pass  status 200
+
+Sub-folder 200 HTTP 401 recorded
+  GET http://127.0.0.1:18008/Joseph-Awaida/notifications/8/deliveries [200 OK, 458B, 4ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18008/Joseph-Awaida/not
+  | ifications/8/deliveries'
+  | 'RESPONSE 200 OK'
+  | 'BODY     [{"id":7,"notification_id":8,"channel":"emai
+  | l","recipient":"analyst@example.test","status":"Failed
+  | ","attempts":1,"provider_message_id":null,"last_error"
+  | :"HTTP 401","next_attempt_at":null,"created_at":"2026-
+  | 12-03T17:24:25.534280+00:00","updated_at":"2026-12-03T
+  | 17:24:25.594270+00:00"}]'
+  -
+  Pass  status 200
+  Pass  failed once
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |                 7 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |                14 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 0 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |                 8 |                0 |
+------------------------------------------------------------------
+| total run duration: 746ms                                      |
+------------------------------------------------------------------
+| total data received: 1.19kB (approx)                           |
+------------------------------------------------------------------
+| average response time: 88ms [min: 4ms, max: 160ms, s.d.: 59ms] |
+------------------------------------------------------------------
+(node:7030) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

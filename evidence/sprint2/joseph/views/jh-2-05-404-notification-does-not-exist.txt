@@ -1,0 +1,21 @@
+npx newman run Joseph-Sprint2 collection — 2 Service 8 status codes
+Source: evidence/sprint2/joseph/newman-2.json
+
+GET http://127.0.0.1:18008/Joseph-Awaida/notifications/999999999
+
+HTTP 404
+RESPONSE HEADERS
+{
+  "x-request-id": "7008ec80d5194d938484ee8f33136d23"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 404,
+  "error": "Not Found",
+  "message": "Notification not found",
+  "path": "/Joseph-Awaida/notifications/999999999",
+  "request_id": "7008ec80d5194d938484ee8f33136d23"
+}
+
+Assertions: PASS status 404, PASS consistent error body, PASS no internals leaked

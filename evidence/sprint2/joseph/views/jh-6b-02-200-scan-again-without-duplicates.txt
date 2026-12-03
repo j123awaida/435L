@@ -1,0 +1,21 @@
+npx newman run Joseph-Sprint2 collection — 6b Workflow alerts
+Source: evidence/sprint2/joseph/newman-6b.json
+
+POST http://127.0.0.1:18009/Joseph-Awaida/workflow-alerts/scan
+
+HTTP 200
+RESPONSE HEADERS
+{
+  "x-request-id": "a293193151de48d9877cd43ee8dd7d2d"
+}
+RESPONSE BODY
+{
+  "checked_at": "2026-12-03T17:25:40.990435+00:00",
+  "stale_after_minutes": 1.0,
+  "stalled": 4,
+  "alerted": 0,
+  "already_alerted": 4,
+  "alerts": []
+}
+
+Assertions: PASS status 200, PASS deduplicated

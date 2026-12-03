@@ -1,0 +1,28 @@
+npx newman run Joseph-Sprint2 collection — 5b Provider recovery
+Source: evidence/sprint2/joseph/newman-5b.json
+
+GET http://127.0.0.1:18008/Joseph-Awaida/notifications/7/deliveries
+
+HTTP 200
+RESPONSE HEADERS
+{
+  "x-request-id": "0517e7c266924779a1c6c084af620ba4"
+}
+RESPONSE BODY
+[
+  {
+    "id": 6,
+    "notification_id": 7,
+    "channel": "email",
+    "recipient": "analyst@example.test",
+    "status": "Delivered",
+    "attempts": 2,
+    "provider_message_id": "msg_ea528ff4b4f6",
+    "last_error": null,
+    "next_attempt_at": null,
+    "created_at": "2026-12-03T17:23:48.021756+00:00",
+    "updated_at": "2026-12-03T17:24:21.761151+00:00"
+  }
+]
+
+Assertions: PASS status 200, PASS recovered

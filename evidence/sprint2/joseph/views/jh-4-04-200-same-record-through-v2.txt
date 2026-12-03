@@ -1,0 +1,33 @@
+npx newman run Joseph-Sprint2 collection — 4 API versioning
+Source: evidence/sprint2/joseph/newman-4.json
+
+GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities/2
+
+HTTP 200
+RESPONSE HEADERS
+{
+  "x-request-id": "e1ad393b8ec840ec8edfcdcec8c5b007",
+  "api-version": "2"
+}
+RESPONSE BODY
+{
+  "api_version": "2",
+  "data": {
+    "id": 2,
+    "title": "Sprint II vulnerability",
+    "description": "Controlled API demonstration",
+    "cve": "CVE-2026-98765",
+    "cvss": {
+      "score": 9.8,
+      "severity": "Critical",
+      "risk_band": "critical"
+    },
+    "asset_id": 1,
+    "status": "Open",
+    "discovered_by": "Postman",
+    "created_at": "2026-12-03T17:23:45.908850+00:00",
+    "resolved_at": null
+  }
+}
+
+Assertions: PASS status 200, PASS v2 shape

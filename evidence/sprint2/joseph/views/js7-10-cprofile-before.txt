@@ -1,0 +1,30 @@
+python -m scripts.sprint2.profile_services vulnerabilities --label before
+Source: evidence/sprint2/profiling/vulnerabilities/before/cprofile_tottime.txt
+
+         86673 function calls (86145 primitive calls) in 0.406 seconds
+
+   Ordered by: internal time
+   List reduced from 622 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       12    0.145    0.012    0.149    0.012 vulnerabilities.py:33(search)
+       48    0.074    0.002    0.074    0.002 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+       16    0.066    0.004    0.066    0.004 decoder.py:351(raw_decode)
+       16    0.042    0.003    0.042    0.003 {method 'to_json' of 'pydantic_core._pydantic_core.SchemaSerializer' objects}
+       32    0.008    0.000    0.082    0.003 type_adapter.py:362(validate_python)
+       16    0.007    0.000    0.295    0.018 routing.py:428(app)
+       80    0.006    0.000    0.302    0.004 routing.py:145(app)
+       64    0.006    0.000    0.006    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+        1    0.005    0.005    0.406    0.406 profile_joseph.py:50(vulnerabilities)
+      384    0.005    0.000    0.005    0.000 {method 'control' of 'select.kqueue' objects}
+       32    0.003    0.000    0.003    0.000 {built-in method _sqlite3.connect}
+       32    0.002    0.000    0.002    0.000 {method 'close' of 'sqlite3.Connection' objects}
+     1560    0.001    0.000    0.001    0.000 {method 'decode' of 'bytes' objects}
+      384    0.001    0.000    0.333    0.001 base_events.py:1970(_run_once)
+7904/7872    0.001    0.000    0.001    0.000 {built-in method builtins.isinstance}
+       96    0.001    0.000    0.001    0.000 {built-in method posix.stat}
+    64/16    0.001    0.000    0.013    0.001 utils.py:586(solve_dependencies)
+      464    0.001    0.000    0.010    0.000 base.py:101(__call__)
+     1850    0.000    0.000    0.001    0.000 _urlparse.py:273(<genexpr>)
+      336    0.000    0.000    0.002    0.000 memory.py:115(receive)
+       44    0.000    0.000    0.003    0.000 _urlparse.py:213(urlparse)

@@ -1,0 +1,30 @@
+npx newman run Joseph-Sprint2 collection — 5 Provider
+Source: evidence/sprint2/joseph/newman-5.json
+
+GET http://127.0.0.1:19100/v1/messages
+
+HTTP 200
+RESPONSE BODY (excerpt; full body in linked JSON)
+[
+  {
+    "channel": "email",
+    "to": "admin@example.test",
+    "subject": "[Critical] Vulnerability discovered: Sprint II vulnerability",
+    "body": "CVE-2026-98765 affects asset 1; severity Critical, CVSS 9.8.",
+    "message_id": "msg_42e1f811eb6d",
+    "idempotency_key": "notification-1",
+    "received_at": "2026-12-03T17:23:47.887388+00:00"
+  },
+  {
+    "channel": "email",
+    "to": "analyst@example.test",
+    "subject": "[Critical] Sprint II critical alert",
+    "body": "Investigate the affected server",
+    "message_id": "msg_d155c6f297a0",
+    "idempotency_key": "notification-2",
+    "received_at": "2026-12-03T17:23:47.891280+00:00"
+  },
+  {
+[...]
+
+Assertions: PASS status 200

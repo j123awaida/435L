@@ -1,0 +1,33 @@
+See first line of the recorded Docker log
+Source: evidence/sprint2/joseph/logs/jd-js8-make-docker-build.txt
+
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 15.21kB 0.1s done
+#7 DONE 0.1s
+
+#8 [3/6] COPY services/notification_management/requirements.txt /tmp/requirements.txt
+#8 CACHED
+
+#9 [4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#9 CACHED
+
+#10 [5/6] COPY app/__init__.py app/auth.py app/common.py app/db.py app/errors.py app/models.py app/notifications.py app/integration.py app/notify_provider.py /srv/app/
+#10 CACHED
+
+#11 [2/6] WORKDIR /srv
+#11 CACHED
+
+#12 [6/6] COPY app/*.sql /srv/app/
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:c23f0b3ce4ea06b7e1dded56e74642b1d09eda16a2a120dc27ff713a7799afc4 done
+#13 exporting config sha256:33af6677fc9c9972e98410be1b80cc281de72d2267c4e48e5ff229b8dcae085a done
+#13 exporting attestation manifest sha256:3ccf8d82b5553e2e0b78a93bb97ec1cee0850ff04636a39975998f7bdafd9bd1 done
+#13 exporting manifest list sha256:de9edc77158c7ebb12ef6f8362773ce36711ddce8a28b8fa2030b448933e4b50 done
+#13 naming to docker.io/team435l/notification-management:2.0.0 done
+#13 unpacking to docker.io/team435l/notification-management:2.0.0 done
+#13 DONE 0.1s

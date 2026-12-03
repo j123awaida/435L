@@ -1,0 +1,39 @@
+Generated distribution files and actual archive members
+services/vulnerability_management/target/dist/vulnerability-management-service-2.0.0/dist/vulnerability_management_service-2.0.0-py3-none-any.whl
+app/__init__.py
+app/auth.py
+app/common.py
+app/db.py
+app/errors.py
+app/integration.py
+app/models.py
+app/schema.sql
+app/sprint123_schema.sql
+app/sprint2_hasan.sql
+app/sprint2_joseph.sql
+app/sprint456_indexes.sql
+app/sprint456_schema.sql
+app/vulnerabilities.py
+vulnerability_management_service-2.0.0.dist-info/METADATA
+vulnerability_management_service-2.0.0.dist-info/WHEEL
+vulnerability_management_service-2.0.0.dist-info/namespace_packages.txt
+vulnerability_management_service-2.0.0.dist-info/top_level.txt
+vulnerability_management_service-2.0.0.dist-info/zip-safe
+vulnerability_management_service-2.0.0.dist-info/RECORD
+Metadata-Version: 2.4
+Name: vulnerability-management-service
+Version: 2.0.0
+Summary: Service 7: Vulnerability Management - Security Incident Detection and Response backend
+Home-page: https://github.com/j123awaida/435L
+Author: Joseph Awaida
+Author-email: 
+Maintainer: 
+Maintainer-email: 
+License: Coursework - EECE 435L Software Tools Lab, American University of Beirut
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Framework :: FastAPI
+
+Generated test and coverage XML files:
+pytest.xml: {"name": "pytest tests"}
+testsuite: {"name": "pytest", "errors": "0", "failures": "0", "skipped": "0", "tests": "41", "time": "1.478", "timestamp": "2026-12-03T19:20:15.763001+02:00", "hostname": "Josephs-MacBook-Pro.local"}
+coverage.xml: {"version": "7.18.0", "timestamp": "1796318417227", "lines-valid": "179", "lines-covered": "160", "line-rate": "0.8939", "branches-valid": "22", "branches-covered": "15", "branch-rate": "0.6818", "complexity": "0"}

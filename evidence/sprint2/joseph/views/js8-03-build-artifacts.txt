@@ -1,0 +1,35 @@
+Inspect generated wheel members and XML attributes
+Source: evidence/sprint2/joseph/logs/js8-build-artifacts.txt
+
+Generated distribution files and actual archive members
+services/notification_management/target/dist/notification-management-service-2.0.0/dist/notification_management_service-2.0.0-py3-none-any.whl
+app/__init__.py
+app/auth.py
+app/common.py
+app/db.py
+app/errors.py
+app/integration.py
+app/models.py
+app/notifications.py
+app/notify_provider.py
+app/schema.sql
+app/sprint123_schema.sql
+app/sprint2_hasan.sql
+app/sprint2_joseph.sql
+app/sprint456_indexes.sql
+app/sprint456_schema.sql
+notification_management_service-2.0.0.dist-info/METADATA
+notification_management_service-2.0.0.dist-info/WHEEL
+notification_management_service-2.0.0.dist-info/namespace_packages.txt
+notification_management_service-2.0.0.dist-info/top_level.txt
+notification_management_service-2.0.0.dist-info/zip-safe
+notification_management_service-2.0.0.dist-info/RECORD
+Metadata-Version: 2.4
+Name: notification-management-service
+Version: 2.0.0
+Summary: Service 8: Notification and Alert Management - Security Incident Detection and Response backend
+Home-page: https://github.com/j123awaida/435L
+Author: Joseph Awaida
+Author-email: 
+Maintainer: 
+Maintainer-email: 

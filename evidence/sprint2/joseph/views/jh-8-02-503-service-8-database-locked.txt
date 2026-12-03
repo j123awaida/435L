@@ -1,0 +1,25 @@
+npx newman run Joseph-Sprint2 collection — 8 Database unavailable
+Source: evidence/sprint2/joseph/newman-8.json
+
+POST http://127.0.0.1:18008/Joseph-Awaida/notifications
+REQUEST BODY
+{"user_id": 2, "title": "Sprint II critical alert", "message": "Investigate the affected server", "notification_type": "Security Alert", "severity": "Critical"}
+
+HTTP 503
+RESPONSE HEADERS
+{
+  "x-request-id": "a42d0725c5474cada5424840f0337c60",
+  "retry-after": "5"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 503,
+  "error": "Service Unavailable",
+  "message": "The security database is temporarily unavailable; retry shortly",
+  "path": "/Joseph-Awaida/notifications",
+  "request_id": "a42d0725c5474cada5424840f0337c60",
+  "dependency": "database"
+}
+
+Assertions: PASS status 503, PASS consistent error body, PASS no internals leaked

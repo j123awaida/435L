@@ -1,0 +1,80 @@
+{
+  "folder": "5d Provider unconfigured",
+  "tool": "Newman 6.2.3 executing the Postman collection over Docker HTTP",
+  "captured_at": "2026-12-03T17:24:29.490904+00:00",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 5,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 10,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 5,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 5,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 5,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 7,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 10,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "exchanges": [
+    {
+      "name": "503 Provider not configured",
+      "method": "POST",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications/deliveries/dispatch",
+      "request_body": "",
+      "status": 503,
+      "response_headers": {
+        "x-request-id": "aa190143db4c4bdfbbc57de4b99973d3",
+        "retry-after": "60"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":503,\"error\":\"Service Unavailable\",\"message\":\"The notification provider is not configured on this deployment\",\"path\":\"/Joseph-Awaida/notifications/deliveries/dispatch\",\"request_id\":\"aa190143db4c4bdfbbc57de4b99973d3\",\"dependency\":\"notification provider\"}",
+      "assertions": [
+        {
+          "name": "status 503",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

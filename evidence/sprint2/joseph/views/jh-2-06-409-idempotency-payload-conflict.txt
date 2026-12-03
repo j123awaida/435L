@@ -1,0 +1,23 @@
+npx newman run Joseph-Sprint2 collection — 2 Service 8 status codes
+Source: evidence/sprint2/joseph/newman-2.json
+
+POST http://127.0.0.1:18008/Joseph-Awaida/notifications
+REQUEST BODY
+{"user_id": 2, "title": "Different payload", "message": "Investigate the affected server", "notification_type": "Security Alert", "severity": "Critical"}
+
+HTTP 409
+RESPONSE HEADERS
+{
+  "x-request-id": "83e58d6ffea94f90a9dc24391f61d3e0"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 409,
+  "error": "Conflict",
+  "message": "Idempotency key was already used for another notification",
+  "path": "/Joseph-Awaida/notifications",
+  "request_id": "83e58d6ffea94f90a9dc24391f61d3e0"
+}
+
+Assertions: PASS status 409, PASS consistent error body, PASS no internals leaked

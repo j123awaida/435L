@@ -1,0 +1,5 @@
+$ docker compose start vulnerabilities
+ Container joseph-sprint2-identity-1  Waiting
+ Container joseph-sprint2-identity-1  Healthy
+ Container joseph-sprint2-vulnerabilities-1  Starting
+ Container joseph-sprint2-vulnerabilities-1  Started

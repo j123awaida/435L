@@ -1,0 +1,31 @@
+make test
+Source: evidence/sprint2/joseph/logs/js8-make-test.txt
+
+"../../.venv/bin/python" -m pytest -v
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.1.1, pluggy-1.7.0 -- /Users/josephawaida/Desktop/435L/project/.venv/bin/python
+rootdir: /Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.15.1
+collecting ... collected 30 items
+
+tests/test_notification_management.py::test_severity_threshold[Critical-High-True] PASSED [  3%]
+tests/test_notification_management.py::test_severity_threshold[High-High-True] PASSED [  6%]
+tests/test_notification_management.py::test_severity_threshold[Medium-High-False] PASSED [ 10%]
+tests/test_notification_management.py::test_severity_threshold[Low-Low-True] PASSED [ 13%]
+tests/test_notification_management.py::test_severity_threshold[Medium-nonsense-False] PASSED [ 16%]
+tests/test_notification_management.py::test_retry_backoff_doubles[1-30] PASSED [ 20%]
+tests/test_notification_management.py::test_retry_backoff_doubles[2-60] PASSED [ 23%]
+tests/test_notification_management.py::test_retry_backoff_doubles[3-120] PASSED [ 26%]
+tests/test_notification_management.py::test_api_key_can_come_from_a_secret_file PASSED [ 30%]
+tests/test_notification_management.py::test_notification_model_rules PASSED [ 33%]
+tests/test_notification_management.py::test_idempotency_key_prevents_duplicates PASSED [ 36%]
+tests/test_notification_management.py::test_owners_read_and_mark_their_notifications PASSED [ 40%]
+tests/test_notification_management.py::test_400_401_404 PASSED           [ 43%]
+tests/test_notification_management.py::test_403_for_auditors_marking_read_and_analysts_creating PASSED [ 46%]
+tests/test_notification_management.py::test_500_hides_internal_details PASSED [ 50%]
+tests/test_notification_management.py::test_503_when_the_database_is_locked PASSED [ 53%]
+tests/test_notification_management.py::test_only_high_and_critical_alerts_are_queued PASSED [ 56%]
+tests/test_notification_management.py::test_dispatch_delivers_through_the_provider PASSED [ 60%]
+tests/test_notification_management.py::test_a_rejected_key_fails_immediately PASSED [ 63%]

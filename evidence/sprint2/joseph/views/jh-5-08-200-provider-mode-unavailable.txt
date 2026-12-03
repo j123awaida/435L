@@ -1,0 +1,14 @@
+npx newman run Joseph-Sprint2 collection — 5 Provider
+Source: evidence/sprint2/joseph/newman-5.json
+
+PUT http://127.0.0.1:19100/v1/mode
+REQUEST BODY
+{"mode": "unavailable"}
+
+HTTP 200
+RESPONSE BODY
+{
+  "mode": "unavailable"
+}
+
+Assertions: PASS status 200

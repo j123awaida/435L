@@ -1,0 +1,14 @@
+=== notifications: same workload, 50 users / 50,000 notifications, seed 435, Python 3.13.7, 8 CPUs
+  workload median (5 runs) :    0.212 s ->    0.031 s   (-85.4%)
+  runs before              : [0.2119, 0.2109, 0.2112, 0.2175, 0.2132]
+  runs after               : [0.0316, 0.031, 0.0305, 0.0296, 0.0321]
+  search() line_profiler    :    0.048 s ->    0.001 s   (-97.7%)
+  peak memory              :    96.36 MiB ->    66.44 MiB
+  memory growth (workload) :     0.19 MiB ->     0.12 MiB
+  top tottime before       : notifications.py:51(search)  (0.049 s)
+                             {method 'validate_python' of 'pydantic_core._pydantic_core.S  (0.038 s)
+                             decoder.py:351(raw_decode)  (0.031 s)
+  top tottime after        : {method 'execute' of 'sqlite3.Connection' objects}  (0.011 s)
+                             {method 'control' of 'select.kqueue' objects}  (0.003 s)
+                             {built-in method _sqlite3.connect}  (0.002 s)
+

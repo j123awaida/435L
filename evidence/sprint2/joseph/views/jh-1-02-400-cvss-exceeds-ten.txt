@@ -1,0 +1,33 @@
+npx newman run Joseph-Sprint2 collection — 1 Service 7 status codes
+Source: evidence/sprint2/joseph/newman-1.json
+
+POST http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities
+REQUEST BODY
+{"title": "Sprint II vulnerability", "description": "Controlled API demonstration", "cve_identifier": "CVE-2026-98765", "cvss_score": 11, "severity": "Critical", "asset_id": 1, "discovery_source": "Postman"}
+
+HTTP 400
+RESPONSE HEADERS
+{
+  "x-request-id": "7fc445474d8b42b6bbacb71d9a014a3e",
+  "api-version": "1",
+  "deprecation": "true",
+  "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+  "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 400,
+  "error": "Bad Request",
+  "message": "Invalid request",
+  "path": "/Joseph-Awaida/vulnerabilities",
+  "request_id": "7fc445474d8b42b6bbacb71d9a014a3e",
+  "errors": [
+    {
+      "field": "cvss_score",
+      "message": "Input should be less than or equal to 10"
+    }
+  ]
+}
+
+Assertions: PASS status 400, PASS consistent error body, PASS no internals leaked

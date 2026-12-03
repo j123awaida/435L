@@ -1,0 +1,25 @@
+npx newman run Joseph-Sprint2 collection — 1 Service 7 status codes
+Source: evidence/sprint2/joseph/newman-1.json
+
+GET http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities
+
+HTTP 401
+RESPONSE HEADERS
+{
+  "x-request-id": "14b7a526a9804747840f2746a44577e5",
+  "api-version": "1",
+  "deprecation": "true",
+  "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+  "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 401,
+  "error": "Unauthorized",
+  "message": "Bearer token required",
+  "path": "/Joseph-Awaida/vulnerabilities",
+  "request_id": "14b7a526a9804747840f2746a44577e5"
+}
+
+Assertions: PASS status 401, PASS consistent error body, PASS no internals leaked

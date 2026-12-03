@@ -1,0 +1,3 @@
+$ docker compose stop vulnerabilities
+ Container joseph-sprint2-vulnerabilities-1  Stopping
+ Container joseph-sprint2-vulnerabilities-1  Stopped

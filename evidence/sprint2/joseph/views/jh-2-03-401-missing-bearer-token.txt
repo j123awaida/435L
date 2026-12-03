@@ -1,0 +1,21 @@
+npx newman run Joseph-Sprint2 collection — 2 Service 8 status codes
+Source: evidence/sprint2/joseph/newman-2.json
+
+GET http://127.0.0.1:18008/Joseph-Awaida/notifications/user/2
+
+HTTP 401
+RESPONSE HEADERS
+{
+  "x-request-id": "ee6924d8b1aa42ebbf1313f32f201c6c"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 401,
+  "error": "Unauthorized",
+  "message": "Bearer token required",
+  "path": "/Joseph-Awaida/notifications/user/2",
+  "request_id": "ee6924d8b1aa42ebbf1313f32f201c6c"
+}
+
+Assertions: PASS status 401, PASS consistent error body, PASS no internals leaked

@@ -1,0 +1,136 @@
+{
+  "folder": "8 Database unavailable",
+  "tool": "Newman 6.2.3 executing the Postman collection over Docker HTTP",
+  "captured_at": "2026-12-03T17:26:52.132433+00:00",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 6,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 9,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 6,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "exchanges": [
+    {
+      "name": "503 Service 7 database locked",
+      "method": "POST",
+      "url": "http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities",
+      "request_body": "{\"title\": \"Sprint II vulnerability\", \"description\": \"Controlled API demonstration\", \"cve_identifier\": \"CVE-2026-98765\", \"cvss_score\": 9.8, \"severity\": \"Critical\", \"asset_id\": 1, \"discovery_source\": \"Postman\"}",
+      "status": 503,
+      "response_headers": {
+        "x-request-id": "a592bf492d544026aa70eb42aed91347",
+        "retry-after": "5",
+        "api-version": "1",
+        "deprecation": "true",
+        "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+        "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+      },
+      "response_body": "{\"status\":\"error\",\"code\":503,\"error\":\"Service Unavailable\",\"message\":\"The security database is temporarily unavailable; retry shortly\",\"path\":\"/Joseph-Awaida/vulnerabilities\",\"request_id\":\"a592bf492d544026aa70eb42aed91347\",\"dependency\":\"database\"}",
+      "assertions": [
+        {
+          "name": "status 503",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "503 Service 8 database locked",
+      "method": "POST",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/notifications",
+      "request_body": "{\"user_id\": 2, \"title\": \"Sprint II critical alert\", \"message\": \"Investigate the affected server\", \"notification_type\": \"Security Alert\", \"severity\": \"Critical\"}",
+      "status": 503,
+      "response_headers": {
+        "x-request-id": "a42d0725c5474cada5424840f0337c60",
+        "retry-after": "5"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":503,\"error\":\"Service Unavailable\",\"message\":\"The security database is temporarily unavailable; retry shortly\",\"path\":\"/Joseph-Awaida/notifications\",\"request_id\":\"a42d0725c5474cada5424840f0337c60\",\"dependency\":\"database\"}",
+      "assertions": [
+        {
+          "name": "status 503",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "503 Service 9 database locked",
+      "method": "POST",
+      "url": "http://127.0.0.1:18009/Joseph-Awaida/playbooks",
+      "request_body": "{\"name\": \"Sprint II malware response\", \"description\": \"Controlled ordered workflow\", \"incident_category\": \"Malware\", \"severity\": \"High\"}",
+      "status": 503,
+      "response_headers": {
+        "x-request-id": "1cb36e699ada48e3accc9d4be493d8bb",
+        "retry-after": "5"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":503,\"error\":\"Service Unavailable\",\"message\":\"The security database is temporarily unavailable; retry shortly\",\"path\":\"/Joseph-Awaida/playbooks\",\"request_id\":\"1cb36e699ada48e3accc9d4be493d8bb\",\"dependency\":\"database\"}",
+      "assertions": [
+        {
+          "name": "status 503",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

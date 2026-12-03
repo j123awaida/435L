@@ -1,0 +1,5 @@
+make profile
+Source: evidence/sprint2/joseph/logs/js7-make-profile.txt
+
+cd ../.. && ".venv/bin/python" -m scripts.sprint2.profile_services vulnerabilities
+vulnerabilities [current] median 0.032s over 5 runs (min 0.032s); peak memory 66.5 MiB (+0.1 MiB) -> evidence/sprint2/profiling/vulnerabilities/current

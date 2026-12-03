@@ -1,0 +1,10 @@
+make install       install runtime, build and profiling dependencies into the project venv
+make build         full PyBuilder build: clean, stage sources, pytest + coverage, sdist and wheel
+make test          run this service's pytest suite against a throwaway test database
+make coverage      pytest with line and branch coverage, HTML report in htmlcov/
+make profile       cProfile, line_profiler and memory_profiler on a repeatable workload
+make package       build the sdist and wheel only (pyb, tests skipped)
+make run           serve the service locally on port 8007
+make docker-build  build this service's Docker image
+make docker-run    run one container (host port 18007 -> container port 8007)
+make clean         remove every generated file

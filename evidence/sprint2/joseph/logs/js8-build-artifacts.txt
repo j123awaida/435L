@@ -1,0 +1,40 @@
+Generated distribution files and actual archive members
+services/notification_management/target/dist/notification-management-service-2.0.0/dist/notification_management_service-2.0.0-py3-none-any.whl
+app/__init__.py
+app/auth.py
+app/common.py
+app/db.py
+app/errors.py
+app/integration.py
+app/models.py
+app/notifications.py
+app/notify_provider.py
+app/schema.sql
+app/sprint123_schema.sql
+app/sprint2_hasan.sql
+app/sprint2_joseph.sql
+app/sprint456_indexes.sql
+app/sprint456_schema.sql
+notification_management_service-2.0.0.dist-info/METADATA
+notification_management_service-2.0.0.dist-info/WHEEL
+notification_management_service-2.0.0.dist-info/namespace_packages.txt
+notification_management_service-2.0.0.dist-info/top_level.txt
+notification_management_service-2.0.0.dist-info/zip-safe
+notification_management_service-2.0.0.dist-info/RECORD
+Metadata-Version: 2.4
+Name: notification-management-service
+Version: 2.0.0
+Summary: Service 8: Notification and Alert Management - Security Incident Detection and Response backend
+Home-page: https://github.com/j123awaida/435L
+Author: Joseph Awaida
+Author-email: 
+Maintainer: 
+Maintainer-email: 
+License: Coursework - EECE 435L Software Tools Lab, American University of Beirut
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Framework :: FastAPI
+
+Generated test and coverage XML files:
+pytest.xml: {"name": "pytest tests"}
+testsuite: {"name": "pytest", "errors": "0", "failures": "0", "skipped": "0", "tests": "30", "time": "0.953", "timestamp": "2026-12-03T19:20:19.249450+02:00", "hostname": "Josephs-MacBook-Pro.local"}
+coverage.xml: {"version": "7.18.0", "timestamp": "1796318420188", "lines-valid": "242", "lines-covered": "223", "line-rate": "0.9215", "branches-valid": "38", "branches-covered": "30", "branch-rate": "0.7895", "complexity": "0"}

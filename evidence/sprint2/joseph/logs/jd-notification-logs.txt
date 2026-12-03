@@ -1,0 +1,19 @@
+$ docker compose logs --tail 18 notifications
+notifications-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/telemetry/_api.py", line 244, in _run_sync_endpoint
+notifications-1  |     return function(**arguments)
+notifications-1  |            ^^^^^^^^^^^^^^^^^^^^^
+notifications-1  |   File "/srv/app/errors.py", line 147, in injected_fault
+notifications-1  |     raise RuntimeError('Injected fault: connection string sqlite:////data/security.sqlite3 '
+notifications-1  | RuntimeError: Injected fault: connection string sqlite:////data/security.sqlite3 and stack details must never reach the client
+notifications-1  | INFO:     127.0.0.1:50566 - "GET /Joseph-Awaida/health HTTP/1.1" 200 OK
+notifications-1  | request_id=a42d0725c5474cada5424840f0337c60 database unavailable: database is locked
+notifications-1  | INFO:     192.168.65.1:47941 - "POST /Joseph-Awaida/notifications HTTP/1.1" 503 Service Unavailable
+notifications-1  | INFO:     127.0.0.1:49620 - "GET /Joseph-Awaida/health HTTP/1.1" 200 OK
+notifications-1  | INFO:     127.0.0.1:47904 - "GET /Joseph-Awaida/health HTTP/1.1" 200 OK
+notifications-1  | INFO:     172.21.0.7:40032 - "POST /Joseph-Awaida/notifications HTTP/1.1" 201 Created
+notifications-1  | INFO:     127.0.0.1:54318 - "GET /Joseph-Awaida/health HTTP/1.1" 200 OK
+notifications-1  | INFO:     127.0.0.1:54538 - "GET /Joseph-Awaida/health HTTP/1.1" 200 OK
+notifications-1  | INFO:     127.0.0.1:57092 - "GET /Joseph-Awaida/health HTTP/1.1" 200 OK
+notifications-1  | INFO:     127.0.0.1:33040 - "GET /Joseph-Awaida/health HTTP/1.1" 200 OK
+notifications-1  | INFO:     127.0.0.1:51084 - "GET /Joseph-Awaida/health HTTP/1.1" 200 OK
+notifications-1  | INFO:     127.0.0.1:46740 - "GET /Joseph-Awaida/health HTTP/1.1" 200 OK

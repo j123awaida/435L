@@ -1,0 +1,28 @@
+npx newman run Joseph-Sprint2 collection — 4 API versioning
+Source: evidence/sprint2/joseph/newman-4.json
+
+GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?sort=unsafe
+
+HTTP 400
+RESPONSE HEADERS
+{
+  "x-request-id": "d0716b9710244013a9f4bc069740ad19",
+  "api-version": "2"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 400,
+  "error": "Bad Request",
+  "message": "Invalid request",
+  "path": "/Joseph-Awaida/v2/vulnerabilities",
+  "request_id": "d0716b9710244013a9f4bc069740ad19",
+  "errors": [
+    {
+      "field": "sort",
+      "message": "Input should be 'id', '-id', 'cvss', '-cvss', 'created' or '-created'"
+    }
+  ]
+}
+
+Assertions: PASS status 400, PASS consistent error body, PASS no internals leaked

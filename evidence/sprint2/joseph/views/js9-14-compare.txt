@@ -1,0 +1,17 @@
+python -m scripts.sprint2.compare_profiles playbooks
+Source: evidence/sprint2/joseph/logs/compare-playbooks.txt
+
+=== playbooks: same workload, 2,000 playbooks / 20,000 actions / 20,000 action_history, seed 435, Python 3.13.7, 8 CPUs
+  workload median (5 runs) :    1.314 s ->    0.063 s   (-95.2%)
+  runs before              : [1.3144, 1.314, 1.3143, 1.3246, 1.3154]
+  runs after               : [0.0597, 0.0628, 0.0788, 0.0599, 0.0648]
+  scan() line_profiler    :    1.217 s ->    0.006 s   (-99.5%)
+  peak memory              :    66.31 MiB ->    66.22 MiB
+  memory growth (workload) :     0.16 MiB ->     0.12 MiB
+  top tottime before       : {method 'fetchall' of 'sqlite3.Cursor' objects}  (1.225 s)
+                             {method 'execute' of 'sqlite3.Connection' objects}  (0.031 s)
+                             playbooks.py:28(retrieve)  (0.017 s)
+  top tottime after        : {method 'execute' of 'sqlite3.Connection' objects}  (0.022 s)
+                             {method 'control' of 'select.kqueue' objects}  (0.010 s)
+                             {built-in method _sqlite3.connect}  (0.009 s)
+

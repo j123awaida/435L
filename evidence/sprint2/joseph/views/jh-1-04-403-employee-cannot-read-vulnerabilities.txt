@@ -1,0 +1,25 @@
+npx newman run Joseph-Sprint2 collection — 1 Service 7 status codes
+Source: evidence/sprint2/joseph/newman-1.json
+
+GET http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities
+
+HTTP 403
+RESPONSE HEADERS
+{
+  "x-request-id": "b297df3d99f24213831201e3b90b474a",
+  "api-version": "1",
+  "deprecation": "true",
+  "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+  "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 403,
+  "error": "Forbidden",
+  "message": "Role does not permit this operation",
+  "path": "/Joseph-Awaida/vulnerabilities",
+  "request_id": "b297df3d99f24213831201e3b90b474a"
+}
+
+Assertions: PASS status 403, PASS consistent error body, PASS no internals leaked

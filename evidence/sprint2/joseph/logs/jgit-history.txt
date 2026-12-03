@@ -1,0 +1,7 @@
+$ git log --oneline -5
+a8ae192 Joseph Awaida Profile Services 7-9 and bound searches and index action history
+8906304 Joseph Awaida Verify Joseph Sprint II baseline and record assigned scope
+e4f4857 MohamadNasrallah Add a Sprint II verification script and the Services 7-9 handover notes
+
+$ git branch --show-current
+joseph/sprint-2-evidence

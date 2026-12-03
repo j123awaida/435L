@@ -1,0 +1,160 @@
+newman
+
+Joseph Awaida - Sprint II - Services 7-9
+
+Folder 0 Authentication
+Sub-folder Login as admin
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 324B, 190ms]
+  Pass  status 200
+
+Sub-folder Login as analyst
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 139ms]
+  Pass  status 200
+
+Sub-folder Login as employee
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 327B, 126ms]
+  Pass  status 200
+
+Sub-folder Login as auditor
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 129ms]
+  Pass  status 200
+
+Folder 2 Service 8 status codes
+Sub-folder 201 Queue critical notification
+  POST http://127.0.0.1:18008/Joseph-Awaida/notifications [201 Created, 420B, 10ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18008/Joseph-Awaida/no
+  | tifications'
+  | 'BODY     {"user_id": 2, "title": "Sprint II critical 
+  | alert", "message": "Investigate the affected server", 
+  | "notification_type": "Security Alert", "severity": "Cr
+  | itical"}'
+  | 'RESPONSE 201 Created'
+  | 'BODY     {"user_id":2,"title":"Sprint II critical ale
+  | rt","message":"Investigate the affected server","notif
+  | ication_type":"Security Alert","severity":"Critical","
+  | id":2,"status":"Unread","created_at":"2026-12-03T17:23
+  | :37.830948+00:00","read_date":null}'
+  -
+  Pass  status 201
+
+Sub-folder 400 Invalid recipient
+  POST http://127.0.0.1:18008/Joseph-Awaida/notifications [400 Bad Request, 422B, 4ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18008/Joseph-Awaida/no
+  | tifications'
+  | 'BODY     {"user_id": 0, "title": "Sprint II critical 
+  | alert", "message": "Investigate the affected server", 
+  | "notification_type": "Security Alert", "severity": "Cr
+  | itical"}'
+  | 'RESPONSE 400 Bad Request'
+  | 'BODY     {"status":"error","code":400,"error":"Bad Re
+  | quest","message":"Invalid request","path":"/Joseph-Awa
+  | ida/notifications","request_id":"fb28a4baaa6d41f98b81c
+  | 0e0dbed022e","errors":[{"field":"user_id","message":"I
+  | nput should be greater than 0"}]}'
+  -
+  Pass  status 400
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 401 Missing bearer token
+  GET http://127.0.0.1:18008/Joseph-Awaida/notifications/user/2 [401 Unauthorized, 389B, 3ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18008/Joseph-Awaida/not
+  | ifications/user/2'
+  | 'RESPONSE 401 Unauthorized'
+  | 'BODY     {"status":"error","code":401,"error":"Unauth
+  | orized","message":"Bearer token required","path":"/Jos
+  | eph-Awaida/notifications/user/2","request_id":"ee6924d
+  | 8b1aa42ebbf1313f32f201c6c"}'
+  -
+  Pass  status 401
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 403 Another user notification
+  GET http://127.0.0.1:18008/Joseph-Awaida/notifications/2 [403 Forbidden, 384B, 9ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18008/Joseph-Awaida/not
+  | ifications/2'
+  | 'RESPONSE 403 Forbidden'
+  | 'BODY     {"status":"error","code":403,"error":"Forbid
+  | den","message":"Access to another user’s notifications
+  |  is forbidden","path":"/Joseph-Awaida/notifications/2"
+  | ,"request_id":"3d8374524ef942d2a3f32dc725c2d26f"}'
+  -
+  Pass  status 403
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 404 Notification does not exist
+  GET http://127.0.0.1:18008/Joseph-Awaida/notifications/999999999 [404 Not Found, 361B, 8ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18008/Joseph-Awaida/not
+  | ifications/999999999'
+  | 'RESPONSE 404 Not Found'
+  | 'BODY     {"status":"error","code":404,"error":"Not Fo
+  | und","message":"Notification not found","path":"/Josep
+  | h-Awaida/notifications/999999999","request_id":"7008ec
+  | 80d5194d938484ee8f33136d23"}'
+  -
+  Pass  status 404
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 409 Idempotency payload conflict
+  POST http://127.0.0.1:18008/Joseph-Awaida/notifications [409 Conflict, 384B, 5ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18008/Joseph-Awaida/no
+  | tifications'
+  | 'BODY     {"user_id": 2, "title": "Different payload",
+  |  "message": "Investigate the affected server", "notifi
+  | cation_type": "Security Alert", "severity": "Critical"
+  | }'
+  | 'RESPONSE 409 Conflict'
+  | 'BODY     {"status":"error","code":409,"error":"Confli
+  | ct","message":"Idempotency key was already used for an
+  | other notification","path":"/Joseph-Awaida/notificatio
+  | ns","request_id":"83e58d6ffea94f90a9dc24391f61d3e0"}'
+  -
+  Pass  status 409
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 200 Bounded own notification page
+  GET http://127.0.0.1:18008/Joseph-Awaida/notifications/user/2?limit=1 [200 OK, 417B, 5ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18008/Joseph-Awaida/not
+  | ifications/user/2?limit=1'
+  | 'RESPONSE 200 OK'
+  | 'BODY     [{"user_id":2,"title":"Sprint II critical al
+  | ert","message":"Investigate the affected server","noti
+  | fication_type":"Security Alert","severity":"Critical",
+  | "id":2,"status":"Unread","created_at":"2026-12-03T17:2
+  | 3:37.830948+00:00","read_date":null}]'
+  -
+  Pass  status 200
+  Pass  bounded own results
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |                11 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |                22 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 0 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |                22 |                0 |
+------------------------------------------------------------------
+| total run duration: 808ms                                      |
+------------------------------------------------------------------
+| total data received: 2.1kB (approx)                            |
+------------------------------------------------------------------
+| average response time: 57ms [min: 3ms, max: 190ms, s.d.: 69ms] |
+------------------------------------------------------------------
+(node:6617) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

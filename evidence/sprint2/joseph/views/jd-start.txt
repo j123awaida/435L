@@ -1,0 +1,8 @@
+See first line of the recorded Docker log
+Source: evidence/sprint2/joseph/logs/jd-start.txt
+
+$ docker compose start vulnerabilities
+ Container joseph-sprint2-identity-1  Waiting
+ Container joseph-sprint2-identity-1  Healthy
+ Container joseph-sprint2-vulnerabilities-1  Starting
+ Container joseph-sprint2-vulnerabilities-1  Started

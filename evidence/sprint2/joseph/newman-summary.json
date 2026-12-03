@@ -1,0 +1,7 @@
+{
+  "runs": 13,
+  "requests": 111,
+  "assertions": 176,
+  "failed_assertions": 0,
+  "note": "Counts include repeated real logins per folder; public exchanges omit all login secrets."
+}

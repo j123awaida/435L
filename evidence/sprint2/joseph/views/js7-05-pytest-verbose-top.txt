@@ -1,0 +1,31 @@
+make test
+Source: evidence/sprint2/joseph/logs/js7-make-test.txt
+
+"../../.venv/bin/python" -m pytest -v
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.1.1, pluggy-1.7.0 -- /Users/josephawaida/Desktop/435L/project/.venv/bin/python
+rootdir: /Users/josephawaida/Desktop/435L/project/sprint2-work/services/vulnerability_management
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.15.1
+collecting ... collected 41 items
+
+tests/test_vulnerability_management.py::test_cvss_score_boundaries[0-True] PASSED [  2%]
+tests/test_vulnerability_management.py::test_cvss_score_boundaries[10-True] PASSED [  4%]
+tests/test_vulnerability_management.py::test_cvss_score_boundaries[-0.1-False] PASSED [  7%]
+tests/test_vulnerability_management.py::test_cvss_score_boundaries[10.1-False] PASSED [  9%]
+tests/test_vulnerability_management.py::test_cvss_score_boundaries[nan-False] PASSED [ 12%]
+tests/test_vulnerability_management.py::test_malformed_cve_identifiers_raise[CVE-26-1234] PASSED [ 14%]
+tests/test_vulnerability_management.py::test_malformed_cve_identifiers_raise[cve-2026-12345] PASSED [ 17%]
+tests/test_vulnerability_management.py::test_malformed_cve_identifiers_raise[CVE-2026-123] PASSED [ 19%]
+tests/test_vulnerability_management.py::test_malformed_cve_identifiers_raise[CVE-2026-12345x] PASSED [ 21%]
+tests/test_vulnerability_management.py::test_update_requires_a_non_null_field PASSED [ 24%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[3.9-low] PASSED [ 26%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[4.0-medium] PASSED [ 29%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[6.9-medium] PASSED [ 31%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[7.0-high] PASSED [ 34%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[8.9-high] PASSED [ 36%]
+tests/test_vulnerability_management.py::test_v2_risk_bands[9.0-critical] PASSED [ 39%]
+tests/test_vulnerability_management.py::test_create_queues_an_alert_for_the_asset_owner PASSED [ 41%]
+tests/test_vulnerability_management.py::test_lifecycle_advances_one_step_and_stamps_resolution PASSED [ 43%]
+tests/test_vulnerability_management.py::test_search_filters_combine[params0-titles0] PASSED [ 46%]

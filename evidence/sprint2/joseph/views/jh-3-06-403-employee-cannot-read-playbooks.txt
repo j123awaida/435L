@@ -1,0 +1,21 @@
+npx newman run Joseph-Sprint2 collection — 3 Service 9 status codes
+Source: evidence/sprint2/joseph/newman-3.json
+
+GET http://127.0.0.1:18009/Joseph-Awaida/playbooks
+
+HTTP 403
+RESPONSE HEADERS
+{
+  "x-request-id": "22d889c373ff4a7bb5fc9a0d370d18df"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 403,
+  "error": "Forbidden",
+  "message": "Role does not permit this operation",
+  "path": "/Joseph-Awaida/playbooks",
+  "request_id": "22d889c373ff4a7bb5fc9a0d370d18df"
+}
+
+Assertions: PASS status 403, PASS consistent error body, PASS no internals leaked

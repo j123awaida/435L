@@ -1,0 +1,54 @@
+$ make -C services/vulnerability_management docker-build
+docker build -f Dockerfile -t team435l/vulnerability-management:2.0.0 ../..
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.72kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 1.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 279B done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 44.38kB 0.3s done
+#7 DONE 0.3s
+
+#8 [4/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && useradd --system --uid 10001 --home-dir /srv --shell /usr/sbin/nologin secsvc  && mkdir -p /srv/data && chown secsvc:secsvc /srv/data
+#8 CACHED
+
+#9 [5/6] COPY app/__init__.py app/auth.py app/common.py app/db.py app/errors.py app/models.py app/vulnerabilities.py app/integration.py /srv/app/
+#9 CACHED
+
+#10 [2/6] WORKDIR /srv
+#10 CACHED
+
+#11 [3/6] COPY services/vulnerability_management/requirements.txt /tmp/requirements.txt
+#11 CACHED
+
+#12 [6/6] COPY app/*.sql /srv/app/
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:b01380a7ea9e1db3f491d719fc7844daf57a6747c8096f267a2ee248635c66e3 done
+#13 exporting config sha256:e9fc21f667f0cc0267ad1ead4e1e728a97e766b3490158c8371e483e60df69ad done
+#13 exporting attestation manifest sha256:a163034dcacfdb854979a77cc1c17bea81d57fa9529a775991e5113cf3cce0ed done
+#13 exporting manifest list sha256:6096c2deffb349956f7eb28e5fa6f9db5dda04ca9bc7634da268def2612407dd done
+#13 naming to docker.io/team435l/vulnerability-management:2.0.0 done
+#13 unpacking to docker.io/team435l/vulnerability-management:2.0.0 done
+#13 DONE 0.1s

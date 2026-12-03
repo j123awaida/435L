@@ -1,0 +1,29 @@
+npx newman run Joseph-Sprint2 collection — 2 Service 8 status codes
+Source: evidence/sprint2/joseph/newman-2.json
+
+POST http://127.0.0.1:18008/Joseph-Awaida/notifications
+REQUEST BODY
+{"user_id": 0, "title": "Sprint II critical alert", "message": "Investigate the affected server", "notification_type": "Security Alert", "severity": "Critical"}
+
+HTTP 400
+RESPONSE HEADERS
+{
+  "x-request-id": "fb28a4baaa6d41f98b81c0e0dbed022e"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 400,
+  "error": "Bad Request",
+  "message": "Invalid request",
+  "path": "/Joseph-Awaida/notifications",
+  "request_id": "fb28a4baaa6d41f98b81c0e0dbed022e",
+  "errors": [
+    {
+      "field": "user_id",
+      "message": "Input should be greater than 0"
+    }
+  ]
+}
+
+Assertions: PASS status 400, PASS consistent error body, PASS no internals leaked

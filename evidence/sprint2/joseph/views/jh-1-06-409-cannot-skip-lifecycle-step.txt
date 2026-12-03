@@ -1,0 +1,27 @@
+npx newman run Joseph-Sprint2 collection — 1 Service 7 status codes
+Source: evidence/sprint2/joseph/newman-1.json
+
+PUT http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities/1
+REQUEST BODY
+{"status": "Closed"}
+
+HTTP 409
+RESPONSE HEADERS
+{
+  "x-request-id": "650ca154f18546e4befce085a36986b1",
+  "api-version": "1",
+  "deprecation": "true",
+  "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+  "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 409,
+  "error": "Conflict",
+  "message": "Vulnerability must advance one lifecycle step at a time",
+  "path": "/Joseph-Awaida/vulnerabilities/1",
+  "request_id": "650ca154f18546e4befce085a36986b1"
+}
+
+Assertions: PASS status 409, PASS consistent error body, PASS no internals leaked

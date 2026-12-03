@@ -1,0 +1,33 @@
+make build
+Source: evidence/sprint2/joseph/logs/js8-make-build.txt
+
+[INFO]  Processing plugin packages 'twine>=1.15.0' to be installed with {'upgrade': True}
+[INFO]  Creating target 'build' VEnv in '/Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/venv/build/cpython-3.13.7.final.0'
+[INFO]  Processing dependency packages 'requirements-dev.txt' to be installed with {}
+[INFO]  Processing dependency packages 'requirements.txt' to be installed with {}
+[INFO]  Creating target 'test' VEnv in '/Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/venv/test/cpython-3.13.7.final.0'
+[INFO]  Processing dependency packages 'requirements.txt' to be installed with {}
+[INFO]  Running: pytest tests -q -p no:cacheprovider --junitxml /Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/reports/pytest.xml --cov=app.notifications --cov=app.notify_provider --cov=app.errors --cov-branch --cov-report=term --cov-report xml:/Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/reports/coverage.xml
+[INFO]  pytest: Name                                                                           Stmts   Miss Branch BrPart  Cover
+[INFO]  pytest: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/errors.py               82      9     10      5    85%
+[INFO]  pytest: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/notifications.py        97      7     16      3    91%
+[INFO]  pytest: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/notify_provider.py      63      3     12      0    96%
+[INFO]  pytest: TOTAL                                                                            242     19     38      8    90%
+[INFO]  pytest: 30 passed, 1 warning in 1.00s
+[INFO]  Building distribution in /Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/dist/notification-management-service-2.0.0
+[INFO]  Copying scripts to /Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/dist/notification-management-service-2.0.0/scripts
+[INFO]  Writing MANIFEST.in as /Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/dist/notification-management-service-2.0.0/MANIFEST.in
+[INFO]  Writing setup.py as /Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/dist/notification-management-service-2.0.0/setup.py
+[INFO]  Building binary distribution in /Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management/target/dist/notification-management-service-2.0.0
+[INFO]  Running Twine check for generated artifacts
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: notification-management-service
+             Version: 2.0.0
+      Base directory: /Users/josephawaida/Desktop/435L/project/sprint2-work/services/notification_management
+        Environments: 
+               Tasks: clean [0 ms] prepare [63947 ms] compile_sources [0 ms] run_unit_tests [2422 ms] package [6 ms] run_integration_tests [0 ms] verify [0 ms] publish [4043 ms]
+Build finished at 2026-12-03 19:20:24
+Build took 70 seconds (70927 ms)

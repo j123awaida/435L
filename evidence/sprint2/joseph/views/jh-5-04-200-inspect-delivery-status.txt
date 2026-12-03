@@ -1,0 +1,28 @@
+npx newman run Joseph-Sprint2 collection — 5 Provider
+Source: evidence/sprint2/joseph/newman-5.json
+
+GET http://127.0.0.1:18008/Joseph-Awaida/notifications/5/deliveries
+
+HTTP 200
+RESPONSE HEADERS
+{
+  "x-request-id": "f7064c52e1e84c6eaf6f9f45eb62e6ae"
+}
+RESPONSE BODY
+[
+  {
+    "id": 5,
+    "notification_id": 5,
+    "channel": "email",
+    "recipient": "analyst@example.test",
+    "status": "Delivered",
+    "attempts": 1,
+    "provider_message_id": "msg_fa8fcafe1fdd",
+    "last_error": null,
+    "next_attempt_at": null,
+    "created_at": "2026-12-03T17:23:47.834188+00:00",
+    "updated_at": "2026-12-03T17:23:47.900269+00:00"
+  }
+]
+
+Assertions: PASS status 200, PASS message id

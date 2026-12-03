@@ -1,0 +1,89 @@
+newman
+
+Joseph Awaida - Sprint II - Services 7-9
+
+Folder 8 Database unavailable
+Sub-folder 503 Service 7 database locked
+  POST http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities [503 Service Unavailable, 596B, 1063ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18007/Joseph-Awaida/vu
+  | lnerabilities'
+  | 'BODY     {"title": "Sprint II vulnerability", "descri
+  | ption": "Controlled API demonstration", "cve_identifie
+  | r": "CVE-2026-98765", "cvss_score": 9.8, "severity": "
+  | Critical", "asset_id": 1, "discovery_source": "Postman
+  | "}'
+  | 'RESPONSE 503 Service Unavailable'
+  | 'HEADER   Retry-After: 5'
+  | 'BODY     {"status":"error","code":503,"error":"Servic
+  | e Unavailable","message":"The security database is tem
+  | porarily unavailable; retry shortly","path":"/Joseph-A
+  | waida/vulnerabilities","request_id":"a592bf492d544026a
+  | a70eb42aed91347","dependency":"database"}'
+  -
+  Pass  status 503
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 503 Service 8 database locked
+  POST http://127.0.0.1:18008/Joseph-Awaida/notifications [503 Service Unavailable, 452B, 1065ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18008/Joseph-Awaida/no
+  | tifications'
+  | 'BODY     {"user_id": 2, "title": "Sprint II critical 
+  | alert", "message": "Investigate the affected server", 
+  | "notification_type": "Security Alert", "severity": "Cr
+  | itical"}'
+  | 'RESPONSE 503 Service Unavailable'
+  | 'HEADER   Retry-After: 5'
+  | 'BODY     {"status":"error","code":503,"error":"Servic
+  | e Unavailable","message":"The security database is tem
+  | porarily unavailable; retry shortly","path":"/Joseph-A
+  | waida/notifications","request_id":"a42d0725c5474cada54
+  | 24840f0337c60","dependency":"database"}'
+  -
+  Pass  status 503
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 503 Service 9 database locked
+  POST http://127.0.0.1:18009/Joseph-Awaida/playbooks [503 Service Unavailable, 448B, 1118ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18009/Joseph-Awaida/pl
+  | aybooks'
+  | 'BODY     {"name": "Sprint II malware response", "desc
+  | ription": "Controlled ordered workflow", "incident_cat
+  | egory": "Malware", "severity": "High"}'
+  | 'RESPONSE 503 Service Unavailable'
+  | 'HEADER   Retry-After: 5'
+  | 'BODY     {"status":"error","code":503,"error":"Servic
+  | e Unavailable","message":"The security database is tem
+  | porarily unavailable; retry shortly","path":"/Joseph-A
+  | waida/playbooks","request_id":"1cb36e699ada48e3accc9d4
+  | be493d8bb","dependency":"database"}'
+  -
+  Pass  status 503
+  Pass  consistent error body
+  Pass  no internals leaked
+
+------------------------------------------------------------------------
+|                         |             executed |              failed |
+--------------------------+----------------------+----------------------
+|              iterations |                    1 |                   0 |
+--------------------------+----------------------+----------------------
+|                requests |                    3 |                   0 |
+--------------------------+----------------------+----------------------
+|            test-scripts |                    6 |                   0 |
+--------------------------+----------------------+----------------------
+|      prerequest-scripts |                    0 |                   0 |
+--------------------------+----------------------+----------------------
+|              assertions |                    9 |                   0 |
+------------------------------------------------------------------------
+| total run duration: 3.3s                                             |
+------------------------------------------------------------------------
+| total data received: 733B (approx)                                   |
+------------------------------------------------------------------------
+| average response time: 1082ms [min: 1063ms, max: 1118ms, s.d.: 25ms] |
+------------------------------------------------------------------------
+(node:7853) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

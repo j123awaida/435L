@@ -1,0 +1,7 @@
+$ docker images --filter reference=team435l/* --format table {{.Repository}}	{{.Tag}}	{{.Size}}
+REPOSITORY                          TAG       SIZE
+team435l/vulnerability-management   2.0.0     240MB
+team435l/mock-provider              1.0.0     237MB
+team435l/notification-management    2.0.0     240MB
+team435l/identity                   2.0.0     237MB
+team435l/playbook-management        2.0.0     237MB

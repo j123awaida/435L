@@ -1,0 +1,5 @@
+make profile
+Source: evidence/sprint2/joseph/logs/js9-make-profile.txt
+
+cd ../.. && ".venv/bin/python" -m scripts.sprint2.profile_services playbooks
+playbooks [current] median 0.060s over 5 runs (min 0.059s); peak memory 62.1 MiB (+0.3 MiB) -> evidence/sprint2/profiling/playbooks/current

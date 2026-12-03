@@ -1,0 +1,17 @@
+1 Service 7 status codes: 7 public exchanges; assertions {'total': 22, 'pending': 0, 'failed': 0}
+2 Service 8 status codes: 7 public exchanges; assertions {'total': 22, 'pending': 0, 'failed': 0}
+3 Service 9 status codes: 8 public exchanges; assertions {'total': 22, 'pending': 0, 'failed': 0}
+4 API versioning: 7 public exchanges; assertions {'total': 16, 'pending': 0, 'failed': 0}
+5 Provider: 12 public exchanges; assertions {'total': 21, 'pending': 0, 'failed': 0}
+Waiting 31 seconds for the actual provider retry backoff.
+5b Provider recovery: 2 public exchanges; assertions {'total': 7, 'pending': 0, 'failed': 0}
+5c Provider wrong key: 3 public exchanges; assertions {'total': 8, 'pending': 0, 'failed': 0}
+5d Provider unconfigured: 1 public exchanges; assertions {'total': 7, 'pending': 0, 'failed': 0}
+6 Workflow setup: 3 public exchanges; assertions {'total': 7, 'pending': 0, 'failed': 0}
+Waiting 62 seconds for actual workflow staleness.
+6b Workflow alerts: 5 public exchanges; assertions {'total': 14, 'pending': 0, 'failed': 0}
+Waiting 62 seconds for the progressed action to stall.
+6c Workflow restall: 2 public exchanges; assertions {'total': 8, 'pending': 0, 'failed': 0}
+7 Internal server errors: 3 public exchanges; assertions {'total': 13, 'pending': 0, 'failed': 0}
+8 Database unavailable: 3 public exchanges; assertions {'total': 9, 'pending': 0, 'failed': 0}
+{'runs': 13, 'requests': 111, 'assertions': 176, 'failed_assertions': 0, 'note': 'Counts include repeated real logins per folder; public exchanges omit all login secrets.'}

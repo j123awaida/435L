@@ -1,0 +1,3 @@
+$ docker compose restart vulnerabilities
+ Container joseph-sprint2-vulnerabilities-1  Restarting
+ Container joseph-sprint2-vulnerabilities-1  Started

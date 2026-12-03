@@ -1,0 +1,162 @@
+newman
+
+Joseph Awaida - Sprint II - Services 7-9
+
+Folder 0 Authentication
+Sub-folder Login as admin
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 324B, 191ms]
+  Pass  status 200
+
+Sub-folder Login as analyst
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 133ms]
+  Pass  status 200
+
+Sub-folder Login as employee
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 327B, 132ms]
+  Pass  status 200
+
+Sub-folder Login as auditor
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 130ms]
+  Pass  status 200
+
+Folder 1 Service 7 status codes
+Sub-folder 201 Create vulnerability
+  POST http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities [201 Created, 610B, 23ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18007/Joseph-Awaida/vu
+  | lnerabilities'
+  | 'BODY     {"title": "Sprint II vulnerability", "descri
+  | ption": "Controlled API demonstration", "cve_identifie
+  | r": "CVE-2026-98765", "cvss_score": 9.8, "severity": "
+  | Critical", "asset_id": 1, "discovery_source": "Postman
+  | "}'
+  | 'RESPONSE 201 Created'
+  | 'BODY     {"title":"Sprint II vulnerability","descript
+  | ion":"Controlled API demonstration","cve_identifier":"
+  | CVE-2026-98765","cvss_score":9.8,"severity":"Critical"
+  | ,"asset_id":1,"discovery_source":"Postman","id":1,"sta
+  | tus":"Open","created_at":"2026-12-03T17:23:36.070349+0
+  | 0:00","resolution_date":null}'
+  -
+  Pass  status 201
+
+Sub-folder 400 CVSS exceeds ten
+  POST http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities [400 Bad Request, 579B, 4ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18007/Joseph-Awaida/vu
+  | lnerabilities'
+  | 'BODY     {"title": "Sprint II vulnerability", "descri
+  | ption": "Controlled API demonstration", "cve_identifie
+  | r": "CVE-2026-98765", "cvss_score": 11, "severity": "C
+  | ritical", "asset_id": 1, "discovery_source": "Postman"
+  | }'
+  | 'RESPONSE 400 Bad Request'
+  | 'BODY     {"status":"error","code":400,"error":"Bad Re
+  | quest","message":"Invalid request","path":"/Joseph-Awa
+  | ida/vulnerabilities","request_id":"7fc445474d8b42b6bba
+  | cb71d9a014a3e","errors":[{"field":"cvss_score","messag
+  | e":"Input should be less than or equal to 10"}]}'
+  -
+  Pass  status 400
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 401 Missing bearer token
+  GET http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities [401 Unauthorized, 526B, 3ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18007/Joseph-Awaida/vul
+  | nerabilities'
+  | 'RESPONSE 401 Unauthorized'
+  | 'BODY     {"status":"error","code":401,"error":"Unauth
+  | orized","message":"Bearer token required","path":"/Jos
+  | eph-Awaida/vulnerabilities","request_id":"14b7a526a980
+  | 4747840f2746a44577e5"}'
+  -
+  Pass  status 401
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 403 Employee cannot read vulnerabilities
+  GET http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities [403 Forbidden, 508B, 6ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18007/Joseph-Awaida/vul
+  | nerabilities'
+  | 'RESPONSE 403 Forbidden'
+  | 'BODY     {"status":"error","code":403,"error":"Forbid
+  | den","message":"Role does not permit this operation","
+  | path":"/Joseph-Awaida/vulnerabilities","request_id":"b
+  | 297df3d99f24213831201e3b90b474a"}'
+  -
+  Pass  status 403
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 404 Vulnerability does not exist
+  GET http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities/999999999 [404 Not Found, 507B, 7ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18007/Joseph-Awaida/vul
+  | nerabilities/999999999'
+  | 'RESPONSE 404 Not Found'
+  | 'BODY     {"status":"error","code":404,"error":"Not Fo
+  | und","message":"Vulnerabilitie not found","path":"/Jos
+  | eph-Awaida/vulnerabilities/999999999","request_id":"f3
+  | 870eeb3b9e48d2a6c3ddb34f2de6fa"}'
+  -
+  Pass  status 404
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 409 Cannot skip lifecycle step
+  PUT http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities/1 [409 Conflict, 528B, 6ms]
+  -
+  | 'REQUEST  PUT http://127.0.0.1:18007/Joseph-Awaida/vul
+  | nerabilities/1'
+  | 'BODY     {"status": "Closed"}'
+  | 'RESPONSE 409 Conflict'
+  | 'BODY     {"status":"error","code":409,"error":"Confli
+  | ct","message":"Vulnerability must advance one lifecycl
+  | e step at a time","path":"/Joseph-Awaida/vulnerabiliti
+  | es/1","request_id":"650ca154f18546e4befce085a36986b1"}
+  | '
+  -
+  Pass  status 409
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 200 Bounded vulnerability search
+  GET http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities/search?limit=1 [200 OK, 607B, 5ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18007/Joseph-Awaida/vul
+  | nerabilities/search?limit=1'
+  | 'RESPONSE 200 OK'
+  | 'BODY     [{"title":"Sprint II vulnerability","descrip
+  | tion":"Controlled API demonstration","cve_identifier":
+  | "CVE-2026-98765","cvss_score":9.8,"severity":"Critical
+  | ","asset_id":1,"discovery_source":"Postman","id":1,"st
+  | atus":"Open","created_at":"2026-12-03T17:23:36.070349+
+  | 00:00","resolution_date":null}]'
+  -
+  Pass  status 200
+  Pass  bounded
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |                11 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |                22 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 0 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |                22 |                0 |
+------------------------------------------------------------------
+| total run duration: 838ms                                      |
+------------------------------------------------------------------
+| total data received: 2.19kB (approx)                           |
+------------------------------------------------------------------
+| average response time: 58ms [min: 3ms, max: 191ms, s.d.: 68ms] |
+------------------------------------------------------------------
+(node:6600) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

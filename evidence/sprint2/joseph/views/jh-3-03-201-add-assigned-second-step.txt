@@ -1,0 +1,24 @@
+npx newman run Joseph-Sprint2 collection — 3 Service 9 status codes
+Source: evidence/sprint2/joseph/newman-3.json
+
+POST http://127.0.0.1:18009/Joseph-Awaida/playbooks/1/actions
+REQUEST BODY
+{"description": "Investigate step 2", "step_number": 2, "assigned_user_id": 2}
+
+HTTP 201
+RESPONSE HEADERS
+{
+  "x-request-id": "2273aecf5e444f43927be9b4e26f1ad2"
+}
+RESPONSE BODY
+{
+  "description": "Investigate step 2",
+  "step_number": 2,
+  "assigned_user_id": 2,
+  "id": 2,
+  "playbook_id": 1,
+  "status": "Pending",
+  "completion_date": null
+}
+
+Assertions: PASS status 201

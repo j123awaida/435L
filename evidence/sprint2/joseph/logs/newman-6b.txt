@@ -1,0 +1,129 @@
+newman
+
+Joseph Awaida - Sprint II - Services 7-9
+
+Folder 0 Authentication
+Sub-folder Login as admin
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 324B, 268ms]
+  Pass  status 200
+
+Sub-folder Login as analyst
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 378ms]
+  Pass  status 200
+
+Sub-folder Login as employee
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 327B, 160ms]
+  Pass  status 200
+
+Sub-folder Login as auditor
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 170ms]
+  Pass  status 200
+
+Folder 6b Workflow alerts
+Sub-folder 200 Scan stale actions
+  POST http://127.0.0.1:18009/Joseph-Awaida/workflow-alerts/scan [200 OK, 876B, 18ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18009/Joseph-Awaida/wo
+  | rkflow-alerts/scan'
+  | 'RESPONSE 200 OK'
+  | 'BODY     {"checked_at":"2026-12-03T17:25:40.959768+00
+  | :00","stale_after_minutes":1.0,"stalled":4,"alerted":4
+  | ,"already_alerted":0,"alerts":[{"action_id":1,"playboo
+  | k_id":1,"status":"Pending","notified_user_id":1,"stall
+  | ed_since":"2026-12-03T17:23:40.980411+00:00","stalled_
+  | hours":0.0},{"action_id":2,"playbook_id":1,"status":"P
+  | ending","notified_user_id":2,"stalled_since":"2026-12-
+  | 03T17:23:41.001646+00:00","stalled_hours":0.0},{"actio
+  | n_id":3,"playbook_id":2,"status":"Pending","notified_u
+  | ser_id":2,"stalled_since":"2026-12-03T17:24:34.161691+
+  | 00:00","stalled_hours":0.0},{"action_id":4,"playbook_i
+  | d":2,"status":"Pending","notified_user_id":2,"stalled_
+  | since":"2026-12-03T17:24:34.185054+00:00","stalled_hou
+  | rs":0.0}'
+  -
+  Pass  status 200
+  Pass  new alerts
+
+Sub-folder 200 Scan again without duplicates
+  POST http://127.0.0.1:18009/Joseph-Awaida/workflow-alerts/scan [200 OK, 305B, 38ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18009/Joseph-Awaida/wo
+  | rkflow-alerts/scan'
+  | 'RESPONSE 200 OK'
+  | 'BODY     {"checked_at":"2026-12-03T17:25:40.990435+00
+  | :00","stale_after_minutes":1.0,"stalled":4,"alerted":0
+  | ,"already_alerted":4,"alerts":[]}'
+  -
+  Pass  status 200
+  Pass  deduplicated
+
+Sub-folder 200 Analyst sees own workflow alerts
+  GET http://127.0.0.1:18009/Joseph-Awaida/workflow-alerts [200 OK, 730B, 4ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18009/Joseph-Awaida/wor
+  | kflow-alerts'
+  | 'RESPONSE 200 OK'
+  | 'BODY     [{"id":4,"action_id":4,"playbook_id":2,"acti
+  | on_status":"Pending","notified_user_id":2,"stalled_sin
+  | ce":"2026-12-03T17:24:34.185054+00:00","alerted_at":"2
+  | 026-12-03T17:25:40.960561+00:00"},{"id":3,"action_id":
+  | 3,"playbook_id":2,"action_status":"Pending","notified_
+  | user_id":2,"stalled_since":"2026-12-03T17:24:34.161691
+  | +00:00","alerted_at":"2026-12-03T17:25:40.960527+00:00
+  | "},{"id":2,"action_id":2,"playbook_id":1,"action_statu
+  | s":"Pending","notified_user_id":2,"stalled_since":"202
+  | 6-12-03T17:23:41.001646+00:00","alerted_at":"2026-12-0
+  | 3T17:25:40.960493+00:00"}]'
+  -
+  Pass  status 200
+  Pass  own only
+
+Sub-folder 403 Employee cannot see workflow alerts
+  GET http://127.0.0.1:18009/Joseph-Awaida/workflow-alerts [403 Forbidden, 366B, 15ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18009/Joseph-Awaida/wor
+  | kflow-alerts'
+  | 'RESPONSE 403 Forbidden'
+  | 'BODY     {"status":"error","code":403,"error":"Forbid
+  | den","message":"Role does not permit this operation","
+  | path":"/Joseph-Awaida/workflow-alerts","request_id":"6
+  | 1e9d57aae48497295e1e6d1dbee91d8"}'
+  -
+  Pass  status 403
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 200 Advance first workflow action
+  PUT http://127.0.0.1:18009/Joseph-Awaida/actions/3/status [200 OK, 316B, 10ms]
+  -
+  | 'REQUEST  PUT http://127.0.0.1:18009/Joseph-Awaida/act
+  | ions/3/status'
+  | 'BODY     {"status": "In Progress"}'
+  | 'RESPONSE 200 OK'
+  | 'BODY     {"description":"Investigate step 1","step_nu
+  | mber":1,"assigned_user_id":2,"id":3,"playbook_id":2,"s
+  | tatus":"In Progress","completion_date":null}'
+  -
+  Pass  status 200
+
+--------------------------------------------------------------------
+|                         |           executed |            failed |
+--------------------------+--------------------+--------------------
+|              iterations |                  1 |                 0 |
+--------------------------+--------------------+--------------------
+|                requests |                  9 |                 0 |
+--------------------------+--------------------+--------------------
+|            test-scripts |                 18 |                 0 |
+--------------------------+--------------------+--------------------
+|      prerequest-scripts |                  0 |                 0 |
+--------------------------+--------------------+--------------------
+|              assertions |                 14 |                 0 |
+--------------------------------------------------------------------
+| total run duration: 1253ms                                       |
+--------------------------------------------------------------------
+| total data received: 2.32kB (approx)                             |
+--------------------------------------------------------------------
+| average response time: 117ms [min: 4ms, max: 378ms, s.d.: 127ms] |
+--------------------------------------------------------------------
+(node:7416) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

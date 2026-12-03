@@ -1,0 +1,31 @@
+make test
+Source: evidence/sprint2/joseph/logs/js9-make-test.txt
+
+"../../.venv/bin/python" -m pytest -v
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.1.1, pluggy-1.7.0 -- /Users/josephawaida/Desktop/435L/project/.venv/bin/python
+rootdir: /Users/josephawaida/Desktop/435L/project/sprint2-work/services/playbook_management
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.15.1
+collecting ... collected 19 items
+
+tests/test_playbook_management.py::test_step_numbers_must_be_positive_integers[0] PASSED [  5%]
+tests/test_playbook_management.py::test_step_numbers_must_be_positive_integers[-1] PASSED [ 10%]
+tests/test_playbook_management.py::test_step_numbers_must_be_positive_integers[1] PASSED [ 15%]
+tests/test_playbook_management.py::test_step_numbers_must_be_positive_integers[1.5] PASSED [ 21%]
+tests/test_playbook_management.py::test_action_status_is_a_closed_set PASSED [ 26%]
+tests/test_playbook_management.py::test_scan_ignores_recent_and_finished_work PASSED [ 31%]
+tests/test_playbook_management.py::test_scan_alerts_after_the_threshold PASSED [ 36%]
+tests/test_playbook_management.py::test_steps_must_follow_the_order PASSED [ 42%]
+tests/test_playbook_management.py::test_starting_requires_an_assignee PASSED [ 47%]
+tests/test_playbook_management.py::test_history_is_append_only_and_survives_deletion PASSED [ 52%]
+tests/test_playbook_management.py::test_400_for_invalid_input_and_non_qualified_assignee PASSED [ 57%]
+tests/test_playbook_management.py::test_401_403_404_409 PASSED           [ 63%]
+tests/test_playbook_management.py::test_500_hides_internal_details PASSED [ 68%]
+tests/test_playbook_management.py::test_503_when_the_database_is_locked PASSED [ 73%]
+tests/test_playbook_management.py::test_stalled_actions_notify_the_responsible_person PASSED [ 78%]
+tests/test_playbook_management.py::test_a_stall_is_alerted_only_once PASSED [ 84%]
+tests/test_playbook_management.py::test_a_new_stall_after_progress_is_alerted_again PASSED [ 89%]
+tests/test_playbook_management.py::test_completed_actions_are_never_alerted PASSED [ 94%]
+tests/test_playbook_management.py::test_alert_visibility_and_permissions PASSED [100%]

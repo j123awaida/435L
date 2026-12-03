@@ -1,0 +1,24 @@
+npx newman run Joseph-Sprint2 collection — 6 Workflow setup
+Source: evidence/sprint2/joseph/newman-6.json
+
+POST http://127.0.0.1:18009/Joseph-Awaida/playbooks/2/actions
+REQUEST BODY
+{"description": "Investigate step 1", "step_number": 1, "assigned_user_id": 2}
+
+HTTP 201
+RESPONSE HEADERS
+{
+  "x-request-id": "c61aa85f1b3f4869b38c1eed388dda7f"
+}
+RESPONSE BODY
+{
+  "description": "Investigate step 1",
+  "step_number": 1,
+  "assigned_user_id": 2,
+  "id": 3,
+  "playbook_id": 2,
+  "status": "Pending",
+  "completion_date": null
+}
+
+Assertions: PASS status 201

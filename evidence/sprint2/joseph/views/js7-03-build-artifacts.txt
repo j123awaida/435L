@@ -1,0 +1,35 @@
+Inspect generated wheel members and XML attributes
+Source: evidence/sprint2/joseph/logs/js7-build-artifacts.txt
+
+Generated distribution files and actual archive members
+services/vulnerability_management/target/dist/vulnerability-management-service-2.0.0/dist/vulnerability_management_service-2.0.0-py3-none-any.whl
+app/__init__.py
+app/auth.py
+app/common.py
+app/db.py
+app/errors.py
+app/integration.py
+app/models.py
+app/schema.sql
+app/sprint123_schema.sql
+app/sprint2_hasan.sql
+app/sprint2_joseph.sql
+app/sprint456_indexes.sql
+app/sprint456_schema.sql
+app/vulnerabilities.py
+vulnerability_management_service-2.0.0.dist-info/METADATA
+vulnerability_management_service-2.0.0.dist-info/WHEEL
+vulnerability_management_service-2.0.0.dist-info/namespace_packages.txt
+vulnerability_management_service-2.0.0.dist-info/top_level.txt
+vulnerability_management_service-2.0.0.dist-info/zip-safe
+vulnerability_management_service-2.0.0.dist-info/RECORD
+Metadata-Version: 2.4
+Name: vulnerability-management-service
+Version: 2.0.0
+Summary: Service 7: Vulnerability Management - Security Incident Detection and Response backend
+Home-page: https://github.com/j123awaida/435L
+Author: Joseph Awaida
+Author-email: 
+Maintainer: 
+Maintainer-email: 
+License: Coursework - EECE 435L Software Tools Lab, American University of Beirut

@@ -1,0 +1,29 @@
+Read generated line_profile.txt
+Source: evidence/sprint2/profiling/notifications/before/line_profile.txt
+
+Timer unit: 0.001 s
+
+Total time: 0.038744 s
+File: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/notifications.py
+Function: by_user at line 44
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    44                                           @r.get('/user/{user_id}', summary='Retrieve user notifications', description='Analysts and employees may access only their own notifications. Administrators and auditors may read across users. Existing recipients with no alerts return an empty array.', response_model=list[NotificationRecord])
+    45                                           def by_user(user_id: int, request: Request, user=Depends(read)):
+    46        12          0.0      0.0      0.0      ownership(user,user_id,request)
+    47        24          2.3      0.1      6.0      with connect() as db:
+    48        12          2.0      0.2      5.3          get_record(db,'users',user_id)
+    49        12         34.3      2.9     88.7          return [dict(x) for x in db.execute('SELECT * FROM notifications WHERE user_id=? ORDER BY id',(user_id,))]
+
+Total time: 0.047644 s
+File: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/notifications.py
+Function: search at line 51
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    51                                           @r.get('/search', summary='Search notifications', description='Filter by user, type, severity and read status. Analysts are restricted to their own records; employees cannot search.', response_model=list[NotificationRecord])
+    52                                           def search(request: Request, user_id: int | None=Query(None,gt=0), notification_type: NType | None=None, severity: Severity | None=None, status: Literal['Unread','Read'] | None=None, user=Depends(allowed('admin','analyst','auditor'))):
+    53         2          0.0      0.0      0.0      if user['role']=='analyst':
+    54                                                   if user_id is not None:
+    55                                                       ownership(user,user_id,request)

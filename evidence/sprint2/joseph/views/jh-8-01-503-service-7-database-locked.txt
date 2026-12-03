@@ -1,0 +1,29 @@
+npx newman run Joseph-Sprint2 collection — 8 Database unavailable
+Source: evidence/sprint2/joseph/newman-8.json
+
+POST http://127.0.0.1:18007/Joseph-Awaida/vulnerabilities
+REQUEST BODY
+{"title": "Sprint II vulnerability", "description": "Controlled API demonstration", "cve_identifier": "CVE-2026-98765", "cvss_score": 9.8, "severity": "Critical", "asset_id": 1, "discovery_source": "Postman"}
+
+HTTP 503
+RESPONSE HEADERS
+{
+  "x-request-id": "a592bf492d544026aa70eb42aed91347",
+  "retry-after": "5",
+  "api-version": "1",
+  "deprecation": "true",
+  "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+  "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 503,
+  "error": "Service Unavailable",
+  "message": "The security database is temporarily unavailable; retry shortly",
+  "path": "/Joseph-Awaida/vulnerabilities",
+  "request_id": "a592bf492d544026aa70eb42aed91347",
+  "dependency": "database"
+}
+
+Assertions: PASS status 503, PASS consistent error body, PASS no internals leaked

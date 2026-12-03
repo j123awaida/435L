@@ -1,0 +1,129 @@
+{
+  "folder": "7 Internal server errors",
+  "tool": "Newman 6.2.3 executing the Postman collection over Docker HTTP",
+  "captured_at": "2026-12-03T17:26:47.571984+00:00",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 7,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 7,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 7,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 7,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 13,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "exchanges": [
+    {
+      "name": "500 Service 7 controlled internal failure",
+      "method": "GET",
+      "url": "http://127.0.0.1:18007/Joseph-Awaida/diagnostics/fault",
+      "request_body": "",
+      "status": 500,
+      "response_headers": {
+        "x-request-id": "5a1f9edbc0654c8497fc17a96eee0078"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":500,\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred. Quote the request_id when reporting it.\",\"path\":\"/Joseph-Awaida/diagnostics/fault\",\"request_id\":\"5a1f9edbc0654c8497fc17a96eee0078\"}",
+      "assertions": [
+        {
+          "name": "status 500",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "500 Service 8 controlled internal failure",
+      "method": "GET",
+      "url": "http://127.0.0.1:18008/Joseph-Awaida/diagnostics/fault",
+      "request_body": "",
+      "status": 500,
+      "response_headers": {
+        "x-request-id": "d05e55a9ae784620b5302094f2ff47fc"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":500,\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred. Quote the request_id when reporting it.\",\"path\":\"/Joseph-Awaida/diagnostics/fault\",\"request_id\":\"d05e55a9ae784620b5302094f2ff47fc\"}",
+      "assertions": [
+        {
+          "name": "status 500",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "500 Service 9 controlled internal failure",
+      "method": "GET",
+      "url": "http://127.0.0.1:18009/Joseph-Awaida/diagnostics/fault",
+      "request_body": "",
+      "status": 500,
+      "response_headers": {
+        "x-request-id": "7f594ed36c4549cfb86222e040816fc7"
+      },
+      "response_body": "{\"status\":\"error\",\"code\":500,\"error\":\"Internal Server Error\",\"message\":\"An unexpected error occurred. Quote the request_id when reporting it.\",\"path\":\"/Joseph-Awaida/diagnostics/fault\",\"request_id\":\"7f594ed36c4549cfb86222e040816fc7\"}",
+      "assertions": [
+        {
+          "name": "status 500",
+          "passed": true
+        },
+        {
+          "name": "consistent error body",
+          "passed": true
+        },
+        {
+          "name": "no internals leaked",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

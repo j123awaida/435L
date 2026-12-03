@@ -1,0 +1,17 @@
+$ docker volume inspect joseph-security-sprint2-data
+[
+    {
+        "CreatedAt": "2026-12-03T17:21:28Z",
+        "Driver": "local",
+        "Labels": {
+            "com.docker.compose.config-hash": "65db503e369761cc7e3fb0515063226f8492a6a02790a207e514a23ff2cdcb84",
+            "com.docker.compose.project": "joseph-sprint2",
+            "com.docker.compose.version": "2.39.4",
+            "com.docker.compose.volume": "security-data"
+        },
+        "Mountpoint": "/var/lib/docker/volumes/joseph-security-sprint2-data/_data",
+        "Name": "joseph-security-sprint2-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]

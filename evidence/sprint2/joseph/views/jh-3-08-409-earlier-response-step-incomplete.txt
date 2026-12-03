@@ -1,0 +1,23 @@
+npx newman run Joseph-Sprint2 collection — 3 Service 9 status codes
+Source: evidence/sprint2/joseph/newman-3.json
+
+PUT http://127.0.0.1:18009/Joseph-Awaida/actions/2/status
+REQUEST BODY
+{"status": "In Progress"}
+
+HTTP 409
+RESPONSE HEADERS
+{
+  "x-request-id": "eca25d80f85845e3ae69e290c6990801"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 409,
+  "error": "Conflict",
+  "message": "Complete earlier response steps first",
+  "path": "/Joseph-Awaida/actions/2/status",
+  "request_id": "eca25d80f85845e3ae69e290c6990801"
+}
+
+Assertions: PASS status 409, PASS consistent error body, PASS no internals leaked

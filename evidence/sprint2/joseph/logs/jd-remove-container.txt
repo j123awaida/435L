@@ -1,0 +1,6 @@
+$ docker compose rm --stop --force vulnerabilities
+Going to remove joseph-sprint2-vulnerabilities-1
+ Container joseph-sprint2-vulnerabilities-1  Stopping
+ Container joseph-sprint2-vulnerabilities-1  Stopped
+ Container joseph-sprint2-vulnerabilities-1  Removing
+ Container joseph-sprint2-vulnerabilities-1  Removed

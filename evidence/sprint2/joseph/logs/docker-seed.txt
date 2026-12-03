@@ -1,0 +1,5 @@
+ Container joseph-sprint2-identity-1  Running
+Development passwords saved to ignored data/demo-credentials.json; existing credentials retained.
+Services 1–3 development metadata initialized; existing metadata retained.
+Threat intelligence seed complete: 9 indicator(s) added, existing records retained.
+Audit records are produced by live system activity; this seed does not fabricate them.

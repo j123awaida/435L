@@ -1,0 +1,165 @@
+newman
+
+Joseph Awaida - Sprint II - Services 7-9
+
+Folder 0 Authentication
+Sub-folder Login as admin
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 324B, 310ms]
+  Pass  status 200
+
+Sub-folder Login as analyst
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 200ms]
+  Pass  status 200
+
+Sub-folder Login as employee
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 327B, 185ms]
+  Pass  status 200
+
+Sub-folder Login as auditor
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 176ms]
+  Pass  status 200
+
+Folder 3 Service 9 status codes
+Sub-folder 201 Create playbook
+  POST http://127.0.0.1:18009/Joseph-Awaida/playbooks [201 Created, 378B, 32ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18009/Joseph-Awaida/pl
+  | aybooks'
+  | 'BODY     {"name": "Sprint II malware response", "desc
+  | ription": "Controlled ordered workflow", "incident_cat
+  | egory": "Malware", "severity": "High"}'
+  | 'RESPONSE 201 Created'
+  | 'BODY     {"name":"Sprint II malware response","descri
+  | ption":"Controlled ordered workflow","incident_categor
+  | y":"Malware","severity":"High","id":1,"created_by":1,"
+  | created_at":"2026-12-03T17:23:40.955588+00:00"}'
+  -
+  Pass  status 201
+
+Sub-folder 201 Add unassigned first step
+  POST http://127.0.0.1:18009/Joseph-Awaida/playbooks/1/actions [201 Created, 320B, 7ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18009/Joseph-Awaida/pl
+  | aybooks/1/actions'
+  | 'BODY     {"description": "Investigate step 1", "step_
+  | number": 1}'
+  | 'RESPONSE 201 Created'
+  | 'BODY     {"description":"Investigate step 1","step_nu
+  | mber":1,"assigned_user_id":null,"id":1,"playbook_id":1
+  | ,"status":"Pending","completion_date":null}'
+  -
+  Pass  status 201
+
+Sub-folder 201 Add assigned second step
+  POST http://127.0.0.1:18009/Joseph-Awaida/playbooks/1/actions [201 Created, 317B, 7ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18009/Joseph-Awaida/pl
+  | aybooks/1/actions'
+  | 'BODY     {"description": "Investigate step 2", "step_
+  | number": 2, "assigned_user_id": 2}'
+  | 'RESPONSE 201 Created'
+  | 'BODY     {"description":"Investigate step 2","step_nu
+  | mber":2,"assigned_user_id":2,"id":2,"playbook_id":1,"s
+  | tatus":"Pending","completion_date":null}'
+  -
+  Pass  status 201
+
+Sub-folder 400 Cannot start without assignee
+  PUT http://127.0.0.1:18009/Joseph-Awaida/actions/1/status [400 Bad Request, 393B, 7ms]
+  -
+  | 'REQUEST  PUT http://127.0.0.1:18009/Joseph-Awaida/act
+  | ions/1/status'
+  | 'BODY     {"status": "In Progress"}'
+  | 'RESPONSE 400 Bad Request'
+  | 'BODY     {"status":"error","code":400,"error":"Bad Re
+  | quest","message":"Assign an active analyst or administ
+  | rator before starting","path":"/Joseph-Awaida/actions/
+  | 1/status","request_id":"ee8ab6f8148f466cb8038978711f44
+  | c5"}'
+  -
+  Pass  status 400
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 401 Missing bearer token
+  GET http://127.0.0.1:18009/Joseph-Awaida/playbooks [401 Unauthorized, 378B, 7ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18009/Joseph-Awaida/pla
+  | ybooks'
+  | 'RESPONSE 401 Unauthorized'
+  | 'BODY     {"status":"error","code":401,"error":"Unauth
+  | orized","message":"Bearer token required","path":"/Jos
+  | eph-Awaida/playbooks","request_id":"af3ccff9d0a44680af
+  | 39945bb72b1beb"}'
+  -
+  Pass  status 401
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 403 Employee cannot read playbooks
+  GET http://127.0.0.1:18009/Joseph-Awaida/playbooks [403 Forbidden, 360B, 4ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18009/Joseph-Awaida/pla
+  | ybooks'
+  | 'RESPONSE 403 Forbidden'
+  | 'BODY     {"status":"error","code":403,"error":"Forbid
+  | den","message":"Role does not permit this operation","
+  | path":"/Joseph-Awaida/playbooks","request_id":"22d889c
+  | 373ff4a7bb5fc9a0d370d18df"}'
+  -
+  Pass  status 403
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 404 Playbook does not exist
+  GET http://127.0.0.1:18009/Joseph-Awaida/playbooks/999999999 [404 Not Found, 353B, 6ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18009/Joseph-Awaida/pla
+  | ybooks/999999999'
+  | 'RESPONSE 404 Not Found'
+  | 'BODY     {"status":"error","code":404,"error":"Not Fo
+  | und","message":"Playbook not found","path":"/Joseph-Aw
+  | aida/playbooks/999999999","request_id":"1c58b9a96d6f4a
+  | 7f92c7f5866e3b9c83"}'
+  -
+  Pass  status 404
+  Pass  consistent error body
+  Pass  no internals leaked
+
+Sub-folder 409 Earlier response step incomplete
+  PUT http://127.0.0.1:18009/Joseph-Awaida/actions/2/status [409 Conflict, 367B, 4ms]
+  -
+  | 'REQUEST  PUT http://127.0.0.1:18009/Joseph-Awaida/act
+  | ions/2/status'
+  | 'BODY     {"status": "In Progress"}'
+  | 'RESPONSE 409 Conflict'
+  | 'BODY     {"status":"error","code":409,"error":"Confli
+  | ct","message":"Complete earlier response steps first",
+  | "path":"/Joseph-Awaida/actions/2/status","request_id":
+  | "eca25d80f85845e3ae69e290c6990801"}'
+  -
+  Pass  status 409
+  Pass  consistent error body
+  Pass  no internals leaked
+
+-------------------------------------------------------------------
+|                         |          executed |            failed |
+--------------------------+-------------------+--------------------
+|              iterations |                 1 |                 0 |
+--------------------------+-------------------+--------------------
+|                requests |                12 |                 0 |
+--------------------------+-------------------+--------------------
+|            test-scripts |                24 |                 0 |
+--------------------------+-------------------+--------------------
+|      prerequest-scripts |                 0 |                 0 |
+--------------------------+-------------------+--------------------
+|              assertions |                22 |                 0 |
+-------------------------------------------------------------------
+| total run duration: 1156ms                                      |
+-------------------------------------------------------------------
+| total data received: 2kB (approx)                               |
+-------------------------------------------------------------------
+| average response time: 78ms [min: 4ms, max: 310ms, s.d.: 103ms] |
+-------------------------------------------------------------------
+(node:6643) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

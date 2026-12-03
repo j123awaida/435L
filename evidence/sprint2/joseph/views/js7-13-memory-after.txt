@@ -1,0 +1,15 @@
+Read generated memory_profile.txt
+Source: evidence/sprint2/profiling/vulnerabilities/after/memory_profile.txt
+
+Filename: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/vulnerabilities.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    33    66.67 MiB    66.67 MiB          12   @r.get('/search', summary='Search vulnerabilities', description='Exact CVE, severity, asset and lifecycle status filters combine with AND. No matches return an empty array. Results use limit/offset pagination (default 100, maximum 500).', response_model=list[VulnerabilityRecord])
+    34                                         def search(cve_identifier: str | None=None, severity: Severity | None=None, asset_id: int | None=Query(None,gt=0), status: VStatus | None=None, user=Depends(read), limit: int=Query(100,ge=1,le=500), offset: int=Query(0,ge=0)):
+    35    66.67 MiB     0.00 MiB          12       filters = {'cve_identifier': cve_identifier, 'severity': severity, 'asset_id': asset_id, 'status': status}
+    36    66.67 MiB     0.00 MiB          60       filters = {k:v for k,v in filters.items() if v is not None}
+    37    66.67 MiB     0.00 MiB          60       where = ' AND '.join(f'{k}=?' for k in filters) or '1=1'
+    38    66.67 MiB     0.00 MiB          24       with connect() as db:
+    39    66.67 MiB     0.00 MiB        1212           return [dict(x) for x in db.execute(f'SELECT * FROM vulnerabilities WHERE {where} ORDER BY id LIMIT ? OFFSET ?',(*filters.values(),limit,offset))]
+

@@ -1,0 +1,21 @@
+npx newman run Joseph-Sprint2 collection — 2 Service 8 status codes
+Source: evidence/sprint2/joseph/newman-2.json
+
+GET http://127.0.0.1:18008/Joseph-Awaida/notifications/2
+
+HTTP 403
+RESPONSE HEADERS
+{
+  "x-request-id": "3d8374524ef942d2a3f32dc725c2d26f"
+}
+RESPONSE BODY
+{
+  "status": "error",
+  "code": 403,
+  "error": "Forbidden",
+  "message": "Access to another user\u2019s notifications is forbidden",
+  "path": "/Joseph-Awaida/notifications/2",
+  "request_id": "3d8374524ef942d2a3f32dc725c2d26f"
+}
+
+Assertions: PASS status 403, PASS consistent error body, PASS no internals leaked

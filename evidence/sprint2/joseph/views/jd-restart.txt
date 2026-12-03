@@ -1,0 +1,6 @@
+See first line of the recorded Docker log
+Source: evidence/sprint2/joseph/logs/jd-restart.txt
+
+$ docker compose restart vulnerabilities
+ Container joseph-sprint2-vulnerabilities-1  Restarting
+ Container joseph-sprint2-vulnerabilities-1  Started

@@ -1,0 +1,15 @@
+Read generated memory_profile.txt
+Source: evidence/sprint2/profiling/playbooks/after/memory_profile.txt
+
+Filename: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/playbooks.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    28    66.22 MiB    66.22 MiB          40   @r.get('/playbooks/{id}', summary='Retrieve response playbook', description='Returns playbook metadata, ordered actions and append-only execution history.', response_model=PlaybookDetail)
+    29                                         def retrieve(id:int,user=Depends(read)):
+    30    66.22 MiB     0.00 MiB          80       with connect() as db:
+    31    66.22 MiB     0.00 MiB          40           record=get_record(db,'playbooks',id)
+    32    66.22 MiB     0.00 MiB         440           record['actions']=[dict(x) for x in db.execute('SELECT * FROM actions WHERE playbook_id=? ORDER BY step_number',(id,))]
+    33    66.22 MiB     0.00 MiB         440           record['execution_history']=[dict(x) for x in db.execute('SELECT * FROM action_history WHERE playbook_id=? ORDER BY id',(id,))]
+    34    66.22 MiB     0.00 MiB          40           return record
+

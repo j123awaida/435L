@@ -1,0 +1,8 @@
+See first line of the recorded Docker log
+Source: evidence/sprint2/joseph/logs/jd-recreate-container.txt
+
+$ docker compose up -d --no-deps vulnerabilities
+ Container joseph-sprint2-vulnerabilities-1  Creating
+ Container joseph-sprint2-vulnerabilities-1  Created
+ Container joseph-sprint2-vulnerabilities-1  Starting
+ Container joseph-sprint2-vulnerabilities-1  Started

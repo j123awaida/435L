@@ -1,0 +1,9 @@
+See first line of the recorded Docker log
+Source: evidence/sprint2/joseph/logs/jd-persistence.txt
+
+Actual HTTP count before and after container removal
+GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities
+Named volume: joseph-security-sprint2-data
+Before container removal: 3 vulnerabilities
+After recreation: 3 vulnerabilities
+PASS: committed data survived removal of the service container. The volume was retained.

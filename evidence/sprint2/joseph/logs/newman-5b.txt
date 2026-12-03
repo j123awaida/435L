@@ -1,0 +1,70 @@
+newman
+
+Joseph Awaida - Sprint II - Services 7-9
+
+Folder 0 Authentication
+Sub-folder Login as admin
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 324B, 161ms]
+  Pass  status 200
+
+Sub-folder Login as analyst
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 131ms]
+  Pass  status 200
+
+Sub-folder Login as employee
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 327B, 131ms]
+  Pass  status 200
+
+Sub-folder Login as auditor
+  POST http://127.0.0.1:18000/Hassan-Nasrallah/users/login [200 OK, 326B, 129ms]
+  Pass  status 200
+
+Folder 5b Provider recovery
+Sub-folder 200 Recovery after backoff
+  POST http://127.0.0.1:18008/Joseph-Awaida/notifications/deliveries/dispatch [200 OK, 226B, 45ms]
+  -
+  | 'REQUEST  POST http://127.0.0.1:18008/Joseph-Awaida/no
+  | tifications/deliveries/dispatch'
+  | 'RESPONSE 200 OK'
+  | 'BODY     {"attempted":1,"delivered":1,"retrying":0,"f
+  | ailed":0}'
+  -
+  Pass  status 200
+
+Sub-folder 200 Recovered delivery
+  GET http://127.0.0.1:18008/Joseph-Awaida/notifications/7/deliveries [200 OK, 469B, 4ms]
+  -
+  | 'REQUEST  GET http://127.0.0.1:18008/Joseph-Awaida/not
+  | ifications/7/deliveries'
+  | 'RESPONSE 200 OK'
+  | 'BODY     [{"id":6,"notification_id":7,"channel":"emai
+  | l","recipient":"analyst@example.test","status":"Delive
+  | red","attempts":2,"provider_message_id":"msg_ea528ff4b
+  | 4f6","last_error":null,"next_attempt_at":null,"created
+  | _at":"2026-12-03T17:23:48.021756+00:00","updated_at":"
+  | 2026-12-03T17:24:21.761151+00:00"}]'
+  -
+  Pass  status 200
+  Pass  recovered
+
+-------------------------------------------------------------------
+|                         |          executed |            failed |
+--------------------------+-------------------+--------------------
+|              iterations |                 1 |                 0 |
+--------------------------+-------------------+--------------------
+|                requests |                 6 |                 0 |
+--------------------------+-------------------+--------------------
+|            test-scripts |                12 |                 0 |
+--------------------------+-------------------+--------------------
+|      prerequest-scripts |                 0 |                 0 |
+--------------------------+-------------------+--------------------
+|              assertions |                 7 |                 0 |
+-------------------------------------------------------------------
+| total run duration: 713ms                                       |
+-------------------------------------------------------------------
+| total data received: 955B (approx)                              |
+-------------------------------------------------------------------
+| average response time: 100ms [min: 4ms, max: 161ms, s.d.: 55ms] |
+-------------------------------------------------------------------
+(node:6996) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

@@ -1,0 +1,19 @@
+$ docker compose logs --tail 18 worker
+worker-1  |   File "/srv/scripts/notification_worker.py", line 65, in <module>
+worker-1  |     main(once=parser.parse_args().once)
+worker-1  |   File "/srv/scripts/notification_worker.py", line 22, in main
+worker-1  |     initialize()
+worker-1  |   File "/srv/app/db.py", line 26, in initialize
+worker-1  |     db.executescript(Path(__file__).with_name('schema.sql').read_text())
+worker-1  | sqlite3.OperationalError: database is locked
+worker-1  | Traceback (most recent call last):
+worker-1  |   File "<frozen runpy>", line 198, in _run_module_as_main
+worker-1  |   File "<frozen runpy>", line 88, in _run_code
+worker-1  |   File "/srv/scripts/notification_worker.py", line 65, in <module>
+worker-1  |     main(once=parser.parse_args().once)
+worker-1  |   File "/srv/scripts/notification_worker.py", line 22, in main
+worker-1  |     initialize()
+worker-1  |   File "/srv/app/db.py", line 26, in initialize
+worker-1  |     db.executescript(Path(__file__).with_name('schema.sql').read_text())
+worker-1  | sqlite3.OperationalError: database is locked
+worker-1  | Delivered 1 vulnerability alerts through Service 8.
