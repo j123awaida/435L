@@ -24,3 +24,4 @@ data/
 # Generated Sprint II report (rebuilt by scripts/sprint2/build_report.py)
 /docs/sprint2/*.docx
 /docs/sprint2/*.pdf
+!/docs/sprint2/Hasan Nasrallah-Mohamad Nasrallah-Joseph Awaida-Sprint2.docx
