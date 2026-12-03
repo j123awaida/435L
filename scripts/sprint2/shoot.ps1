@@ -11,6 +11,7 @@ param(
     [int]$Cols = 160,
     [int]$Lines = 46,
     [int]$TimeoutSec = 900,
+    [int]$FontHeight = 0,  # pixels; 0 keeps the console's own font (smaller fits more lines on a short screen)
     [string]$OutDir = 'evidence\sprint2\screenshots'
 )
 $ErrorActionPreference = 'Stop'
@@ -21,7 +22,17 @@ $marker = Join-Path $env:TEMP "$title.done"
 Remove-Item $marker -ErrorAction SilentlyContinue
 $out = Join-Path $repo (Join-Path $OutDir "$Name.png")
 
+$font = if ($FontHeight -gt 0) { @"
+Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class ShootFont {
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] public struct Info { public uint Size; public uint Index; public short X; public short Y; public int Family; public int Weight; [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string Face; }
+[DllImport("kernel32.dll")] static extern IntPtr GetStdHandle(int handle);
+[DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool SetCurrentConsoleFontEx(IntPtr handle, bool maximum, ref Info info);
+public static void Set(short height) { var info = new Info(); info.Size = (uint)Marshal.SizeOf(info); info.Y = height; info.Family = 54; info.Weight = 400; info.Face = "Consolas"; SetCurrentConsoleFontEx(GetStdHandle(-11), false, ref info); } }'
+[ShootFont]::Set($FontHeight)
+"@ } else { '' }
+
 $inner = @"
+$font
 `$host.UI.RawUI.WindowTitle = '$title'
 `$ui = `$host.UI.RawUI
 `$buffer = `$ui.BufferSize; `$buffer.Width = $Cols; `$buffer.Height = 9999; `$ui.BufferSize = `$buffer
