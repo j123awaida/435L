@@ -18,11 +18,14 @@ IMAGE        := mohammad/threat-intelligence:2.0.0
 REPOSITORY   := ../..
 COVERAGE     := --cov=app.threats --cov=app.errors --cov=app.sprint456_models
 
+# Quoted: cmd.exe would read ../ as a command. ROOT_PYTHON is for recipes that change to the repository root.
 ifeq ($(OS),Windows_NT)
-PYTHON ?= $(REPOSITORY)/.venv/Scripts/python.exe
+PYTHON ?= "$(REPOSITORY)/.venv/Scripts/python.exe"
+ROOT_PYTHON ?= ".venv/Scripts/python.exe"
 PYB    ?= $(REPOSITORY)/.venv/Scripts/pyb.exe
 else
-PYTHON ?= $(REPOSITORY)/.venv/bin/python
+PYTHON ?= "$(REPOSITORY)/.venv/bin/python"
+ROOT_PYTHON ?= ".venv/bin/python"
 PYB    ?= $(REPOSITORY)/.venv/bin/pyb
 endif
 
@@ -44,13 +47,13 @@ coverage:
 	$(PYTHON) -m pytest -q $(COVERAGE) --cov-branch --cov-report=term-missing --cov-report=html:htmlcov
 
 profile:
-	cd $(REPOSITORY) && $(PYTHON) -m scripts.sprint2.profile_services threats
+	cd $(REPOSITORY) && $(ROOT_PYTHON) -m scripts.sprint2.profile_services threats
 
 package:
 	$(PYB) clean package publish -x run_unit_tests
 
 run:
-	cd $(REPOSITORY) && $(PYTHON) -m uvicorn $(APP_MODULE) --host 127.0.0.1 --port $(PORT)
+	cd $(REPOSITORY) && $(ROOT_PYTHON) -m uvicorn $(APP_MODULE) --host 127.0.0.1 --port $(PORT)
 
 docker-build:
 	docker build -f Dockerfile -t $(IMAGE) $(REPOSITORY)
