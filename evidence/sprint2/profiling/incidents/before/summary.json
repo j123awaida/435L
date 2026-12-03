@@ -1,0 +1,36 @@
+{
+  "service": "incidents",
+  "label": "before",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "memory_gib": 15.7,
+    "threat_rows": 5000,
+    "audit_rows": 50000,
+    "seed": 435,
+    "measured_at": "2026-12-03T10:16:48.167295+00:00",
+    "dataset": {
+      "assets": 1000,
+      "incidents": 20000,
+      "notes": 60000
+    }
+  },
+  "workload_seconds": {
+    "runs": [
+      7.503,
+      6.7684,
+      6.4987,
+      7.5564,
+      6.956
+    ],
+    "median": 6.956,
+    "min": 6.4987
+  },
+  "memory_mib": {
+    "baseline": 62.64,
+    "peak": 65.35,
+    "growth": 2.71
+  }
+}

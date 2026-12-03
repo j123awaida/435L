@@ -1,4 +1,4 @@
-"""Sprint II profiling harness for Services 4-6 (Mohamad Nasrallah).
+"""Sprint II profiling harness for Services 4-6 (Mohamad Nasrallah) and 1-3 (Hasan Nasrallah).
 
 Runs a fixed, repeatable workload through each service's real FastAPI application and
 records CPU (cProfile), line-level (line_profiler) and memory (memory_profiler) measurements.
@@ -6,6 +6,7 @@ records CPU (cProfile), line-level (line_profiler) and memory (memory_profiler) 
     python -m scripts.sprint2.profile_services threats  --label before
     python -m scripts.sprint2.profile_services logs     --label after
     python -m scripts.sprint2.profile_services reports  --label before
+    python -m scripts.sprint2.profile_services users    --label before   (also: assets, incidents)
     python -m scripts.sprint2.profile_services all      --label after
 
 Measurement mode: cProfile and line_profiler only observe the thread they run in, while
@@ -59,6 +60,7 @@ for module in (fastapi.concurrency, fastapi.dependencies.utils, fastapi.routing,
     module.run_in_threadpool = run_inline
 
 from app import db, ratelimit, reporting  # noqa: E402
+from app.auth import hash_password  # noqa: E402
 
 
 class InlineClient:
@@ -88,6 +90,10 @@ OUTPUT = Path('evidence/sprint2/profiling')
 ADMIN = {'Authorization': 'Bearer profiling-admin'}
 SEED = 435
 THREATS, LOGS = 5_000, 50_000
+# Services 1-3 (Hasan Nasrallah): loaded only for these services, so Services 4-6 keep their dataset.
+HASAN_ROWS = {'users': {'users': 20_000}, 'assets': {'assets': 20_000, 'history': 40_000},
+              'incidents': {'assets': 1_000, 'incidents': 20_000, 'notes': 60_000}}
+LOGIN_USERS, LOGIN_PASSWORD = 8, 'Profiling-only-435!'  # throwaway accounts in the temporary database
 SEVERITIES = ['Low', 'Medium', 'High', 'Critical']
 SOURCES = ['Threat feed', 'Firewall logs', 'DNS logs', 'Endpoint agent', 'Malware analysis', 'Network sensor']
 ACTIONS = ['Login', 'Login failed', 'Data modification', 'Permission denied', 'Threat reviewed', 'Report generated']
@@ -119,6 +125,56 @@ def build_database(directory):
             [(rng.choice([1, 2, 3, 4, None]), rng.choice(ACTIONS), f'Event {n}',
               rng.choice(['Information', 'Warning', 'Error', 'Critical']), rng.choice(SERVICES_NAMES),
               (start + timedelta(seconds=n * 100)).isoformat()) for n in range(LOGS)])
+
+
+def seed_hasan(service):
+    """Bulk-load the deterministic Services 1-3 dataset on top of the shared rows (Hasan Nasrallah)."""
+    rows, rng = HASAN_ROWS[service], random.Random(SEED)
+    created = datetime(2026, 9, 1, tzinfo=timezone.utc).isoformat()
+    kinds = ['Server', 'Workstation', 'Database', 'Application', 'Network Device', 'Cloud Resource']
+    departments = ['Finance', 'Engineering', 'Operations', 'Human Resources']
+    with db.connect() as conn:
+        if 'users' in rows:
+            # Accounts that really log in carry a real PBKDF2 hash; the others never authenticate.
+            encoded = hash_password(LOGIN_PASSWORD)
+            ids = range(5, rows['users'] + 1)
+            logins = set(login_accounts())
+            conn.executemany('INSERT INTO users(id,full_name,username,password_hash,role) VALUES(?,?,?,?,?)',
+                             [(n, f'User {n}', f'user{n}', encoded if n in logins else 'unused$unused', 'employee')
+                              for n in ids])
+            conn.executemany('INSERT INTO user_profiles(user_id,email,department,created_at) VALUES(?,?,?,?)',
+                             [(n, f'user{n}@example.test', rng.choice(departments), created) for n in ids])
+        if 'assets' in rows:
+            conn.executemany('INSERT INTO assets(id,name,owner_id) VALUES(?,?,?)',
+                             [(n, f'Asset {n}', 1) for n in range(1, rows['assets'] + 1)])
+            conn.executemany('INSERT INTO asset_profiles(asset_id,asset_type,ip_address,operating_system,department,'
+                             'location,criticality,status,created_at) VALUES(?,?,?,?,?,?,?,?,?)',
+                             [(n, rng.choice(kinds), f'10.{n // 65536}.{n // 256 % 256}.{n % 256}', 'Linux',
+                               rng.choice(departments), 'Beirut', rng.choice(SEVERITIES), 'Active', created)
+                              for n in range(1, rows['assets'] + 1)])
+        if 'history' in rows:
+            def snapshot(asset):
+                return json.dumps({'id': asset, 'name': f'Asset {asset}', 'owner_id': 1, 'asset_type': 'Server',
+                                   'ip_address': '192.0.2.10', 'operating_system': 'Linux', 'department': 'Finance',
+                                   'location': 'Beirut', 'criticality': 'High', 'status': 'Active',
+                                   'created_at': created})
+            conn.executemany('INSERT INTO asset_history(asset_id,actor_id,action,snapshot_json,created_at) VALUES(?,?,?,?,?)',
+                             [(asset, 1, 'Created' if n < rows['assets'] else 'Updated', snapshot(asset), created)
+                              for n in range(rows['history']) for asset in [n % rows['assets'] + 1]])
+        if 'incidents' in rows:
+            conn.executemany('INSERT INTO incidents(id,title,description,category,severity,reporter_id,asset_id,'
+                             'assigned_analyst_id,created_at) VALUES(?,?,?,?,?,?,?,?,?)',
+                             [(n, f'Incident {n}', f'Description of incident {n}', 'Malware', rng.choice(SEVERITIES), 3,
+                               rng.randrange(1, rows['assets'] + 1), 2, created) for n in range(1, rows['incidents'] + 1)])
+            conn.executemany('INSERT INTO investigation_notes(incident_id,analyst_id,content,created_at) VALUES(?,?,?,?)',
+                             [(rng.randrange(1, rows['incidents'] + 1), 2, f'Investigation note {n}', created)
+                              for n in range(rows['notes'])])
+
+
+def login_accounts():
+    ids = range(5, HASAN_ROWS['users']['users'] + 1)
+    step = len(ids) // LOGIN_USERS
+    return list(ids[step - 1::step][:LOGIN_USERS])
 
 
 def generous_limits():
@@ -202,6 +258,73 @@ def reports_workload(client):
             client.get(f'/Mohammad-Nasrallah/reports/{name}', headers=ADMIN)
 
 
+# Services 1-3 (Hasan Nasrallah). Every response status is checked, so a run that silently failed
+# cannot be mistaken for a fast one.
+
+def expect(response, *statuses):
+    if response.status_code not in statuses:
+        raise AssertionError(f'{response.request.method} {response.request.url}: {response.status_code} {response.text}')
+    return response
+
+
+def users_workload(client):
+    """Logins by username and e-mail (real PBKDF2 cost), unknown-account attempts, and profile reads."""
+    rng = random.Random(SEED)
+    url = '/Hassan-Nasrallah/users'
+    for n, account in enumerate(login_accounts()):
+        name = f'user{account}' if n % 2 else f'USER{account}@example.test'
+        expect(client.post(url + '/login', json={'username': name, 'password': LOGIN_PASSWORD}), 200)
+    for n in range(150):  # unknown accounts (typing errors, credential stuffing): no hash to verify
+        expect(client.post(url + '/login', json={'username': f'nobody{n}', 'password': LOGIN_PASSWORD}), 401)
+    for page in range(20):
+        expect(client.get(url, params={'limit': 100, 'offset': page * 900}, headers=ADMIN), 200)
+    for _ in range(100):
+        expect(client.get(f'{url}/user{rng.randrange(5, 20_000)}', headers=ADMIN), 200)
+    for _ in range(40):
+        expect(client.get(url + '/session', headers=ADMIN), 200)
+
+
+def assets_workload(client):
+    """Create, update, read history, retrieve, list and search assets."""
+    rng = random.Random(SEED)
+    url = '/Hassan-Nasrallah/assets'
+    rows = HASAN_ROWS['assets']['assets']
+    for n in range(100):
+        expect(client.post(url, headers=ADMIN, json={
+            'name': f'Workload asset {n}', 'owner_id': 1, 'asset_type': 'Server', 'ip_address': f'192.0.2.{n + 1}',
+            'operating_system': 'Linux', 'department': 'Finance', 'location': 'Beirut', 'criticality': 'High',
+            'status': 'Active'}), 201)
+    for _ in range(40):
+        expect(client.put(f'{url}/{rng.randrange(1, rows)}', json={'location': 'Byblos'}, headers=ADMIN), 200)
+    for _ in range(60):
+        expect(client.get(f'{url}/{rng.randrange(1, rows)}/history', headers=ADMIN), 200)
+    for _ in range(60):
+        expect(client.get(f'{url}/{rng.randrange(1, rows)}', headers=ADMIN), 200)
+    for page in range(10):
+        expect(client.get(url, params={'limit': 100, 'offset': page * 900}, headers=ADMIN), 200)
+    for _ in range(10):
+        expect(client.get(url + '/search', params={'asset_type': 'Server', 'criticality': rng.choice(SEVERITIES)},
+                          headers=ADMIN), 200)
+
+
+def incidents_workload(client):
+    """Report, investigate (notes), retrieve with notes, and list incidents."""
+    rng = random.Random(SEED)
+    url = '/Hassan-Nasrallah/incidents'
+    rows = HASAN_ROWS['incidents']['incidents']
+    for n in range(40):
+        expect(client.post(url, headers=ADMIN, json={
+            'title': f'Workload incident {n}', 'description': 'Profiling incident', 'category': 'Phishing',
+            'severity': rng.choice(SEVERITIES), 'reporter_id': 1, 'asset_id': rng.randrange(1, 1000)}), 201)
+    for n in range(40):
+        expect(client.post(f'{url}/{rng.randrange(1, rows)}/notes', json={'content': f'Workload note {n}'},
+                           headers=ADMIN), 201)
+    for _ in range(200):
+        expect(client.get(f'{url}/{rng.randrange(1, rows)}', headers=ADMIN), 200)
+    for page in range(20):
+        expect(client.get(url, params={'limit': 100, 'offset': page * 900}, headers=ADMIN), 200)
+
+
 # --------------------------------------------------------------------------- measurement
 
 def environment():
@@ -219,6 +342,13 @@ def prepare(service, stack, inline):
             [threats.all_records]
     if service == 'logs':
         return inline(logs.app), logs_workload, [logs.search, logs.by_user, logs.create], [logs.search]
+    if service == 'users':
+        return inline(users.app), users_workload, [users.login, users.list_users, users.retrieve], [users.login]
+    if service == 'assets':
+        return inline(assets.app), assets_workload, [assets.create, assets.asset_history, assets.update], [assets.create]
+    if service == 'incidents':
+        return inline(incidents.app), incidents_workload, [incidents.retrieve, incidents.check_access, incidents.notes], \
+            [incidents.retrieve]
     sources = {'127.0.0.1:8000': users.app, '127.0.0.1:8002': assets.app, '127.0.0.1:8003': incidents.app,
                '127.0.0.1:8004': threats.app, '127.0.0.1:8005': logs.app, '127.0.0.1:8007': vulnerabilities.app}
     transport = InProcessTransport({key: stack(app) for key, app in sources.items()})
@@ -234,6 +364,8 @@ def run(service, label):
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as directory:
         build_database(directory)
+        if service in HASAN_ROWS:
+            seed_hasan(service)
         clients = []
 
         def stack(app):
@@ -296,7 +428,8 @@ def run(service, label):
         for opened in clients:
             opened.__exit__(None, None, None)
 
-    summary = {'service': service, 'label': label, 'environment': environment(),
+    summary = {'service': service, 'label': label,
+               'environment': environment() | ({'dataset': HASAN_ROWS[service]} if service in HASAN_ROWS else {}),
                'workload_seconds': {'runs': [round(t, 4) for t in timings], 'median': round(statistics.median(timings), 4),
                                     'min': round(min(timings), 4)},
                'memory_mib': {'baseline': round(samples[0], 2), 'peak': round(max(samples), 2),
@@ -308,12 +441,15 @@ def run(service, label):
     return summary
 
 
+ALL = ['users', 'assets', 'incidents', 'threats', 'logs', 'reports']
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('service', choices=['threats', 'logs', 'reports', 'all'])
+    parser.add_argument('service', choices=ALL + ['all'])
     parser.add_argument('--label', default='current', help='output folder name, e.g. before or after')
     args = parser.parse_args()
-    for service in (['threats', 'logs', 'reports'] if args.service == 'all' else [args.service]):
+    for service in (ALL if args.service == 'all' else [args.service]):
         run(service, args.label)
 
 
