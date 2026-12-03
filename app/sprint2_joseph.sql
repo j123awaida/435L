@@ -30,3 +30,7 @@ CREATE TABLE IF NOT EXISTS workflow_alerts (
  alerted_at TEXT NOT NULL,
  UNIQUE(action_id, action_status, stalled_since)
 );
+
+-- Profiling confirmed full scans for per-action MAX(recorded_at) and per-playbook history.
+CREATE INDEX IF NOT EXISTS action_history_by_action ON action_history(action_id, recorded_at);
+CREATE INDEX IF NOT EXISTS action_history_by_playbook ON action_history(playbook_id);

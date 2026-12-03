@@ -212,3 +212,21 @@ def test_delivery_status_is_visible_without_secrets(api, alert, provider):
     assert KEY not in listed.text and KEY not in own.text
     assert_error(api.get(URL + '/deliveries', headers=bearer('employee')), 403)
     assert_error(api.get(f'{URL}/{record["id"]}/deliveries', headers=bearer('employee')), 403)
+
+
+def test_notification_pages_preserve_owner_scope(api, alert):
+    ids=[api.post(URL,json=alert(title=f'Notice {n}',severity='Low'),headers=bearer('admin')).json()['id'] for n in range(3)]
+    api.post(URL,json=alert(user_id=3,severity='Low'),headers=bearer('admin'))
+    for path in ('/user/2','/search'):
+        a=api.get(URL+path+'?limit=1',headers=bearer('analyst')).json()
+        b=api.get(URL+path+'?limit=1&offset=1',headers=bearer('analyst')).json()
+        assert [r['id'] for r in a+b] == ids[:2]
+        assert all(r['user_id']==2 for r in a+b)
+    assert_error(api.get(URL+'/user/3?limit=1',headers=bearer('analyst')),403)
+    assert api.get(URL+'/search?limit=1&offset=999',headers=bearer('analyst')).json()==[]
+
+
+@pytest.mark.parametrize('path', ['/user/2','/search'])
+@pytest.mark.parametrize('query', ['limit=0','limit=501','offset=-1'])
+def test_notification_invalid_pagination(api,path,query):
+    assert_error(api.get(URL+path+'?'+query,headers=bearer('admin')),400)

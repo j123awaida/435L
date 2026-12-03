@@ -1,0 +1,35 @@
+{
+  "service": "vulnerabilities",
+  "label": "after",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "logical_cpus": 8,
+    "memory_gib": 8.0,
+    "threat_rows": 5000,
+    "audit_rows": 50000,
+    "seed": 435,
+    "measured_at": "2026-12-03T17:17:01.652726+00:00",
+    "dataset": {
+      "assets": 500,
+      "vulnerabilities": 20000
+    }
+  },
+  "workload_seconds": {
+    "runs": [
+      0.0313,
+      0.0315,
+      0.0327,
+      0.0364,
+      0.0345
+    ],
+    "median": 0.0327,
+    "min": 0.0313
+  },
+  "memory_mib": {
+    "baseline": 66.53,
+    "peak": 66.66,
+    "growth": 0.12
+  }
+}

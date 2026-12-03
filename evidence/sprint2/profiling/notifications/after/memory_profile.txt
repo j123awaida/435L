@@ -1,0 +1,12 @@
+Filename: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/notifications.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    44    66.48 MiB    66.48 MiB          12   @r.get('/user/{user_id}', summary='Retrieve user notifications', description='Analysts and employees may access only their own notifications. Administrators and auditors may read across users. Existing recipients with no alerts return an empty array.', response_model=list[NotificationRecord])
+    45                                         def by_user(user_id: int, request: Request, user=Depends(read), limit: int=Query(100,ge=1,le=500), offset: int=Query(0,ge=0)):
+    46    66.48 MiB     0.00 MiB          12       ownership(user,user_id,request)
+    47    66.48 MiB     0.00 MiB          24       with connect() as db:
+    48    66.48 MiB     0.00 MiB          12           get_record(db,'users',user_id)
+    49    66.48 MiB     0.00 MiB        1212           return [dict(x) for x in db.execute('SELECT * FROM notifications WHERE user_id=? ORDER BY id LIMIT ? OFFSET ?',(user_id,limit,offset))]
+
+

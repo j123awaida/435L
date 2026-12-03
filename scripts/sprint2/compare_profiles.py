@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path('evidence/sprint2/profiling')
 HOT = {'users': 'login', 'assets': 'create', 'incidents': 'retrieve', 'threats': 'search', 'logs': 'search',
-       'reports': 'activity'}
+       'reports': 'activity', 'vulnerabilities': 'search', 'notifications': 'search', 'playbooks': 'scan'}
 
 
 def function_time(service, label, function):

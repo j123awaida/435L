@@ -337,6 +337,9 @@ def environment():
 def prepare(service, stack, inline):
     """Return (client, workload, line targets, memory targets) for one service."""
     from app import logs, reports, threats, users, assets, incidents, vulnerabilities
+    if service in ('vulnerabilities', 'notifications', 'playbooks'):
+        from scripts.sprint2.profile_joseph import prepare as prepare_joseph
+        return prepare_joseph(service, inline)
     if service == 'threats':
         return inline(threats.app), threats_workload, [threats.search, threats.all_records, threats.update], \
             [threats.all_records]
@@ -366,6 +369,9 @@ def run(service, label):
         build_database(directory)
         if service in HASAN_ROWS:
             seed_hasan(service)
+        if service in ('vulnerabilities', 'notifications', 'playbooks'):
+            from scripts.sprint2.profile_joseph import seed
+            seed(service)
         clients = []
 
         def stack(app):
@@ -429,7 +435,9 @@ def run(service, label):
             opened.__exit__(None, None, None)
 
     summary = {'service': service, 'label': label,
-               'environment': environment() | ({'dataset': HASAN_ROWS[service]} if service in HASAN_ROWS else {}),
+               'environment': environment() | ({'dataset': HASAN_ROWS[service]} if service in HASAN_ROWS else
+                   {'dataset': __import__('scripts.sprint2.profile_joseph', fromlist=['ROWS']).ROWS[service]}
+                   if service in ('vulnerabilities', 'notifications', 'playbooks') else {}),
                'workload_seconds': {'runs': [round(t, 4) for t in timings], 'median': round(statistics.median(timings), 4),
                                     'min': round(min(timings), 4)},
                'memory_mib': {'baseline': round(samples[0], 2), 'peak': round(max(samples), 2),
@@ -441,7 +449,7 @@ def run(service, label):
     return summary
 
 
-ALL = ['users', 'assets', 'incidents', 'threats', 'logs', 'reports']
+ALL = ['users', 'assets', 'incidents', 'threats', 'logs', 'reports', 'vulnerabilities', 'notifications', 'playbooks']
 
 
 def main():

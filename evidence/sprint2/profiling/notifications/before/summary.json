@@ -1,0 +1,35 @@
+{
+  "service": "notifications",
+  "label": "before",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "logical_cpus": 8,
+    "memory_gib": 8.0,
+    "threat_rows": 5000,
+    "audit_rows": 50000,
+    "seed": 435,
+    "measured_at": "2026-12-03T17:15:59.933610+00:00",
+    "dataset": {
+      "users": 50,
+      "notifications": 50000
+    }
+  },
+  "workload_seconds": {
+    "runs": [
+      0.2119,
+      0.2109,
+      0.2112,
+      0.2175,
+      0.2132
+    ],
+    "median": 0.2119,
+    "min": 0.2109
+  },
+  "memory_mib": {
+    "baseline": 96.17,
+    "peak": 96.36,
+    "growth": 0.19
+  }
+}

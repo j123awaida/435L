@@ -1,0 +1,38 @@
+         145489 function calls (144769 primitive calls) in 0.121 seconds
+
+   Ordered by: internal time
+   List reduced from 587 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      243    0.022    0.000    0.022    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+      720    0.010    0.000    0.010    0.000 {method 'control' of 'select.kqueue' objects}
+       81    0.009    0.000    0.010    0.000 {built-in method _sqlite3.connect}
+        1    0.004    0.004    0.004    0.004 {method 'fetchall' of 'sqlite3.Cursor' objects}
+       81    0.003    0.000    0.003    0.000 {method 'close' of 'sqlite3.Connection' objects}
+      720    0.002    0.000    0.113    0.000 base_events.py:1970(_run_once)
+       40    0.002    0.000    0.023    0.001 playbooks.py:28(retrieve)
+   160/40    0.001    0.000    0.026    0.001 utils.py:586(solve_dependencies)
+      120    0.001    0.000    0.001    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+      241    0.001    0.000    0.001    0.000 {built-in method posix.stat}
+10849/10769    0.001    0.000    0.002    0.000 {built-in method builtins.isinstance}
+      680    0.001    0.000    0.016    0.000 base.py:101(__call__)
+       40    0.001    0.000    0.001    0.000 decoder.py:351(raw_decode)
+       80    0.001    0.000    0.004    0.000 _urlparse.py:213(urlparse)
+       40    0.001    0.000    0.052    0.001 routing.py:428(app)
+     1000    0.001    0.000    0.100    0.000 {method 'run' of '_contextvars.Context' objects}
+      520    0.001    0.000    0.004    0.000 memory.py:115(receive)
+       40    0.001    0.000    0.001    0.000 {method 'to_json' of 'pydantic_core._pydantic_core.SchemaSerializer' objects}
+     1000    0.001    0.000    0.001    0.000 base_events.py:852(_call_soon)
+     4800    0.001    0.000    0.001    0.000 {method 'get' of 'dict' objects}
+      160    0.001    0.000    0.002    0.000 <frozen importlib._bootstrap_external>:1624(find_spec)
+       81    0.001    0.000    0.001    0.000 {built-in method posix.mkdir}
+        1    0.001    0.001    0.005    0.005 workflow_alerts.py:25(scan)
+      240    0.001    0.000    0.001    0.000 _asyncio.py:422(__enter__)
+     1000    0.000    0.000    0.002    0.000 base_events.py:823(call_soon)
+      720    0.000    0.000    0.011    0.000 selectors.py:540(select)
+      162    0.000    0.000    0.017    0.000 db.py:8(connect)
+     1697    0.000    0.000    0.001    0.000 _urlparse.py:273(<genexpr>)
+      200    0.000    0.000    0.001    0.000 _models.py:144(__init__)
+      280    0.000    0.000    0.019    0.000 _client.py:1717(_send_single_request)
+
+

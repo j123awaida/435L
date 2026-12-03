@@ -1,0 +1,26 @@
+Timer unit: 0.001 s
+
+Total time: 0.162335 s
+File: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/vulnerabilities.py
+Function: search at line 33
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    33                                           @r.get('/search', summary='Search vulnerabilities', description='Exact CVE, severity, asset and lifecycle status filters combine with AND. No matches return an empty array.', response_model=list[VulnerabilityRecord])
+    34                                           def search(cve_identifier: str | None=None, severity: Severity | None=None, asset_id: int | None=Query(None,gt=0), status: VStatus | None=None, user=Depends(read)):
+    35        12          0.1      0.0      0.0      filters = {k:v for k,v in locals().items() if k!='user' and v is not None}
+    36        12          0.0      0.0      0.0      where = ' AND '.join(f'{k}=?' for k in filters) or '1=1'
+    37        24          3.6      0.1      2.2      with connect() as db:
+    38        12        158.7     13.2     97.8          return [dict(x) for x in db.execute(f'SELECT * FROM vulnerabilities WHERE {where} ORDER BY id',tuple(filters.values()))]
+
+Total time: 0 s
+File: /Users/josephawaida/Desktop/435L/project/sprint2-work/app/vulnerabilities.py
+Function: all_records at line 28
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    28                                           @r.get('', summary='List vulnerabilities', description='Administrators, analysts and auditors retrieve records, with limit/offset pagination.', response_model=list[VulnerabilityRecord])
+    29                                           def all_records(user=Depends(read), limit: int=Query(100,ge=1,le=500), offset: int=Query(0,ge=0)):
+    30                                               with connect() as db:
+    31                                                   return [dict(x) for x in db.execute('SELECT * FROM vulnerabilities ORDER BY id LIMIT ? OFFSET ?',(limit,offset))]
+

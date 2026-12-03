@@ -1,0 +1,36 @@
+{
+  "service": "playbooks",
+  "label": "before",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "logical_cpus": 8,
+    "memory_gib": 8.0,
+    "threat_rows": 5000,
+    "audit_rows": 50000,
+    "seed": 435,
+    "measured_at": "2026-12-03T17:16:14.846488+00:00",
+    "dataset": {
+      "playbooks": 2000,
+      "actions": 20000,
+      "action_history": 20000
+    }
+  },
+  "workload_seconds": {
+    "runs": [
+      1.3144,
+      1.314,
+      1.3143,
+      1.3246,
+      1.3154
+    ],
+    "median": 1.3144,
+    "min": 1.314
+  },
+  "memory_mib": {
+    "baseline": 66.16,
+    "peak": 66.31,
+    "growth": 0.16
+  }
+}

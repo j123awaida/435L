@@ -1,0 +1,38 @@
+         58223 function calls (57931 primitive calls) in 0.230 seconds
+
+   Ordered by: cumulative time
+   List reduced from 612 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.002    0.002    0.230    0.230 profile_joseph.py:58(notifications)
+       14    0.000    0.000    0.195    0.014 profile_services.py:76(get)
+       14    0.000    0.000    0.195    0.014 profile_services.py:73(request)
+       14    0.000    0.000    0.195    0.014 base_events.py:689(run_until_complete)
+       14    0.000    0.000    0.195    0.014 base_events.py:678(run_forever)
+      252    0.001    0.000    0.195    0.001 base_events.py:1970(_run_once)
+      350    0.000    0.000    0.190    0.001 events.py:87(_run)
+      350    0.000    0.000    0.190    0.001 {method 'run' of '_contextvars.Context' objects}
+      210    0.000    0.000    0.177    0.001 _tasks.py:322(_run_coro)
+      210    0.000    0.000    0.176    0.001 base.py:144(coro)
+       70    0.000    0.000    0.174    0.002 exceptions.py:47(__call__)
+   140/70    0.000    0.000    0.173    0.002 _exception_handler.py:31(wrapped_app)
+       70    0.000    0.000    0.173    0.002 asyncexitstack.py:15(__call__)
+       70    0.000    0.000    0.173    0.002 routing.py:672(__call__)
+       70    0.000    0.000    0.173    0.002 routing.py:2789(app)
+       70    0.000    0.000    0.173    0.002 routing.py:1835(handle)
+       70    0.000    0.000    0.173    0.002 routing.py:2886(handle)
+       70    0.000    0.000    0.173    0.002 routing.py:1839(_handle_selected)
+       70    0.000    0.000    0.172    0.002 routing.py:1312(handle)
+       70    0.000    0.000    0.172    0.002 routing.py:142(app)
+       70    0.003    0.000    0.172    0.002 routing.py:145(app)
+       14    0.004    0.000    0.168    0.012 routing.py:428(app)
+       56    0.000    0.000    0.139    0.002 profile_services.py:54(run_inline)
+       14    0.000    0.000    0.089    0.006 routing.py:363(run_endpoint_function)
+       14    0.000    0.000    0.089    0.006 _api.py:240(_run_sync_endpoint)
+       14    0.000    0.000    0.066    0.005 routing.py:320(serialize_response)
+        2    0.049    0.024    0.050    0.025 notifications.py:51(search)
+       28    0.000    0.000    0.044    0.002 v2.py:173(validate)
+       28    0.006    0.000    0.044    0.002 type_adapter.py:362(validate_python)
+       12    0.020    0.002    0.039    0.003 notifications.py:44(by_user)
+
+

@@ -1,0 +1,38 @@
+         90141 function calls (89613 primitive calls) in 0.055 seconds
+
+   Ordered by: cumulative time
+   List reduced from 620 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.055    0.055 profile_joseph.py:50(vulnerabilities)
+       16    0.000    0.000    0.053    0.003 profile_services.py:76(get)
+       16    0.000    0.000    0.053    0.003 profile_services.py:73(request)
+       16    0.000    0.000    0.053    0.003 base_events.py:689(run_until_complete)
+       16    0.000    0.000    0.053    0.003 base_events.py:678(run_forever)
+      384    0.001    0.000    0.053    0.000 base_events.py:1970(_run_once)
+      608    0.000    0.000    0.046    0.000 events.py:87(_run)
+      608    0.000    0.000    0.046    0.000 {method 'run' of '_contextvars.Context' objects}
+      416    0.000    0.000    0.032    0.000 _tasks.py:322(_run_coro)
+      416    0.000    0.000    0.031    0.000 base.py:144(coro)
+       80    0.000    0.000    0.026    0.000 exceptions.py:47(__call__)
+   160/80    0.000    0.000    0.026    0.000 _exception_handler.py:31(wrapped_app)
+       80    0.000    0.000    0.026    0.000 asyncexitstack.py:15(__call__)
+       80    0.000    0.000    0.026    0.000 routing.py:672(__call__)
+       80    0.000    0.000    0.026    0.000 routing.py:2789(app)
+       80    0.000    0.000    0.025    0.000 routing.py:1835(handle)
+       80    0.000    0.000    0.025    0.000 routing.py:2886(handle)
+       80    0.000    0.000    0.025    0.000 routing.py:1839(_handle_selected)
+       80    0.000    0.000    0.024    0.000 routing.py:1312(handle)
+       80    0.000    0.000    0.024    0.000 routing.py:142(app)
+       80    0.000    0.000    0.024    0.000 routing.py:145(app)
+       16    0.000    0.000    0.023    0.001 routing.py:428(app)
+       64    0.000    0.000    0.016    0.000 profile_services.py:54(run_inline)
+      128    0.000    0.000    0.013    0.000 _client.py:1485(request)
+    64/16    0.001    0.000    0.011    0.001 utils.py:586(solve_dependencies)
+       16    0.000    0.000    0.009    0.001 routing.py:363(run_endpoint_function)
+       16    0.000    0.000    0.009    0.001 _api.py:240(_run_sync_endpoint)
+      464    0.000    0.000    0.008    0.000 base.py:101(__call__)
+      128    0.000    0.000    0.008    0.000 _client.py:1594(send)
+      128    0.000    0.000    0.008    0.000 _client.py:1645(_send_handling_auth)
+
+

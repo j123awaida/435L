@@ -30,12 +30,13 @@ def all_records(user=Depends(read), limit: int=Query(100,ge=1,le=500), offset: i
     with connect() as db:
         return [dict(x) for x in db.execute('SELECT * FROM vulnerabilities ORDER BY id LIMIT ? OFFSET ?',(limit,offset))]
 
-@r.get('/search', summary='Search vulnerabilities', description='Exact CVE, severity, asset and lifecycle status filters combine with AND. No matches return an empty array.', response_model=list[VulnerabilityRecord])
-def search(cve_identifier: str | None=None, severity: Severity | None=None, asset_id: int | None=Query(None,gt=0), status: VStatus | None=None, user=Depends(read)):
-    filters = {k:v for k,v in locals().items() if k!='user' and v is not None}
+@r.get('/search', summary='Search vulnerabilities', description='Exact CVE, severity, asset and lifecycle status filters combine with AND. No matches return an empty array. Results use limit/offset pagination (default 100, maximum 500).', response_model=list[VulnerabilityRecord])
+def search(cve_identifier: str | None=None, severity: Severity | None=None, asset_id: int | None=Query(None,gt=0), status: VStatus | None=None, user=Depends(read), limit: int=Query(100,ge=1,le=500), offset: int=Query(0,ge=0)):
+    filters = {'cve_identifier': cve_identifier, 'severity': severity, 'asset_id': asset_id, 'status': status}
+    filters = {k:v for k,v in filters.items() if v is not None}
     where = ' AND '.join(f'{k}=?' for k in filters) or '1=1'
     with connect() as db:
-        return [dict(x) for x in db.execute(f'SELECT * FROM vulnerabilities WHERE {where} ORDER BY id',tuple(filters.values()))]
+        return [dict(x) for x in db.execute(f'SELECT * FROM vulnerabilities WHERE {where} ORDER BY id LIMIT ? OFFSET ?',(*filters.values(),limit,offset))]
 
 @r.get('/{id}', summary='Retrieve vulnerability', description='Returns the stored vulnerability or 404. Employees are forbidden.', response_model=VulnerabilityRecord)
 def retrieve(id: int, user=Depends(read)):

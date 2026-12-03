@@ -42,14 +42,14 @@ def create(body: NotificationCreate, idempotency_key: str | None = Header(None, 
         return record
 
 @r.get('/user/{user_id}', summary='Retrieve user notifications', description='Analysts and employees may access only their own notifications. Administrators and auditors may read across users. Existing recipients with no alerts return an empty array.', response_model=list[NotificationRecord])
-def by_user(user_id: int, request: Request, user=Depends(read)):
+def by_user(user_id: int, request: Request, user=Depends(read), limit: int=Query(100,ge=1,le=500), offset: int=Query(0,ge=0)):
     ownership(user,user_id,request)
     with connect() as db:
         get_record(db,'users',user_id)
-        return [dict(x) for x in db.execute('SELECT * FROM notifications WHERE user_id=? ORDER BY id',(user_id,))]
+        return [dict(x) for x in db.execute('SELECT * FROM notifications WHERE user_id=? ORDER BY id LIMIT ? OFFSET ?',(user_id,limit,offset))]
 
 @r.get('/search', summary='Search notifications', description='Filter by user, type, severity and read status. Analysts are restricted to their own records; employees cannot search.', response_model=list[NotificationRecord])
-def search(request: Request, user_id: int | None=Query(None,gt=0), notification_type: NType | None=None, severity: Severity | None=None, status: Literal['Unread','Read'] | None=None, user=Depends(allowed('admin','analyst','auditor'))):
+def search(request: Request, user_id: int | None=Query(None,gt=0), notification_type: NType | None=None, severity: Severity | None=None, status: Literal['Unread','Read'] | None=None, user=Depends(allowed('admin','analyst','auditor')), limit: int=Query(100,ge=1,le=500), offset: int=Query(0,ge=0)):
     if user['role']=='analyst':
         if user_id is not None:
             ownership(user,user_id,request)
@@ -58,7 +58,7 @@ def search(request: Request, user_id: int | None=Query(None,gt=0), notification_
     filters={k:v for k,v in filters.items() if v is not None}
     where=' AND '.join(k+'=?' for k in filters) or '1=1'
     with connect() as db:
-        return [dict(x) for x in db.execute(f'SELECT * FROM notifications WHERE {where} ORDER BY id',tuple(filters.values()))]
+        return [dict(x) for x in db.execute(f'SELECT * FROM notifications WHERE {where} ORDER BY id LIMIT ? OFFSET ?',(*filters.values(),limit,offset))]
 
 # ------------------------------------------------------------------ Sprint II: third-party provider
 

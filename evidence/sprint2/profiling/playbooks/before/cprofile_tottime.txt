@@ -1,0 +1,38 @@
+         145489 function calls (144769 primitive calls) in 1.353 seconds
+
+   Ordered by: internal time
+   List reduced from 587 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    1.225    1.225    1.225    1.225 {method 'fetchall' of 'sqlite3.Cursor' objects}
+      243    0.031    0.000    0.031    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+       40    0.017    0.000    0.046    0.001 playbooks.py:28(retrieve)
+      720    0.010    0.000    0.010    0.000 {method 'control' of 'select.kqueue' objects}
+       81    0.005    0.000    0.006    0.000 {built-in method _sqlite3.connect}
+       81    0.003    0.000    0.003    0.000 {method 'close' of 'sqlite3.Connection' objects}
+      720    0.002    0.000    0.125    0.000 base_events.py:1970(_run_once)
+   160/40    0.001    0.000    0.021    0.001 utils.py:586(solve_dependencies)
+      120    0.001    0.000    0.001    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+10849/10769    0.001    0.000    0.001    0.000 {built-in method builtins.isinstance}
+      241    0.001    0.000    0.001    0.000 {built-in method posix.stat}
+      680    0.001    0.000    0.014    0.000 base.py:101(__call__)
+       40    0.001    0.000    0.001    0.000 decoder.py:351(raw_decode)
+       80    0.001    0.000    0.004    0.000 _urlparse.py:213(urlparse)
+     1000    0.001    0.000    0.112    0.000 {method 'run' of '_contextvars.Context' objects}
+       40    0.001    0.000    0.070    0.002 routing.py:428(app)
+        1    0.001    0.001    1.227    1.227 workflow_alerts.py:25(scan)
+     1000    0.001    0.000    0.001    0.000 base_events.py:852(_call_soon)
+       40    0.001    0.000    0.001    0.000 {method 'to_json' of 'pydantic_core._pydantic_core.SchemaSerializer' objects}
+      520    0.001    0.000    0.003    0.000 memory.py:115(receive)
+      160    0.001    0.000    0.002    0.000 <frozen importlib._bootstrap_external>:1624(find_spec)
+     4800    0.001    0.000    0.001    0.000 {method 'get' of 'dict' objects}
+     1000    0.000    0.000    0.002    0.000 base_events.py:823(call_soon)
+       81    0.000    0.000    0.001    0.000 {built-in method posix.mkdir}
+      240    0.000    0.000    0.001    0.000 _asyncio.py:422(__enter__)
+     1697    0.000    0.000    0.001    0.000 _urlparse.py:273(<genexpr>)
+      800    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:131(_path_join)
+      200    0.000    0.000    0.001    0.000 _models.py:144(__init__)
+     1480    0.000    0.000    0.001    0.000 _models.py:166(encoding)
+      720    0.000    0.000    0.010    0.000 selectors.py:540(select)
+
+

@@ -1,0 +1,38 @@
+         86673 function calls (86145 primitive calls) in 0.406 seconds
+
+   Ordered by: cumulative time
+   List reduced from 622 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.005    0.005    0.406    0.406 profile_joseph.py:50(vulnerabilities)
+       16    0.000    0.000    0.334    0.021 profile_services.py:76(get)
+       16    0.000    0.000    0.334    0.021 profile_services.py:73(request)
+       16    0.000    0.000    0.334    0.021 base_events.py:689(run_until_complete)
+       16    0.000    0.000    0.333    0.021 base_events.py:678(run_forever)
+      384    0.001    0.000    0.333    0.001 base_events.py:1970(_run_once)
+      608    0.000    0.000    0.327    0.001 events.py:87(_run)
+      608    0.000    0.000    0.326    0.001 {method 'run' of '_contextvars.Context' objects}
+      416    0.000    0.000    0.310    0.001 _tasks.py:322(_run_coro)
+      416    0.000    0.000    0.310    0.001 base.py:144(coro)
+       80    0.000    0.000    0.303    0.004 exceptions.py:47(__call__)
+   160/80    0.000    0.000    0.303    0.004 _exception_handler.py:31(wrapped_app)
+       80    0.000    0.000    0.303    0.004 asyncexitstack.py:15(__call__)
+       80    0.000    0.000    0.303    0.004 routing.py:672(__call__)
+       80    0.000    0.000    0.303    0.004 routing.py:2789(app)
+       80    0.000    0.000    0.302    0.004 routing.py:1835(handle)
+       80    0.000    0.000    0.302    0.004 routing.py:2886(handle)
+       80    0.000    0.000    0.302    0.004 routing.py:1839(_handle_selected)
+       80    0.000    0.000    0.302    0.004 routing.py:1312(handle)
+       80    0.000    0.000    0.302    0.004 routing.py:142(app)
+       80    0.006    0.000    0.302    0.004 routing.py:145(app)
+       16    0.007    0.000    0.295    0.018 routing.py:428(app)
+       64    0.000    0.000    0.240    0.004 profile_services.py:54(run_inline)
+       16    0.000    0.000    0.151    0.009 routing.py:363(run_endpoint_function)
+       16    0.000    0.000    0.151    0.009 _api.py:240(_run_sync_endpoint)
+       12    0.145    0.012    0.149    0.012 vulnerabilities.py:33(search)
+       16    0.000    0.000    0.124    0.008 routing.py:320(serialize_response)
+       32    0.000    0.000    0.082    0.003 v2.py:173(validate)
+       32    0.008    0.000    0.082    0.003 type_adapter.py:362(validate_python)
+       48    0.074    0.002    0.074    0.002 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+
+

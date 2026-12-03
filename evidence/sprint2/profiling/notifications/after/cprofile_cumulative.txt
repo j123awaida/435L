@@ -1,0 +1,38 @@
+         62463 function calls (62171 primitive calls) in 0.052 seconds
+
+   Ordered by: cumulative time
+   List reduced from 611 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.052    0.052 profile_joseph.py:58(notifications)
+       14    0.000    0.000    0.050    0.004 profile_services.py:76(get)
+       14    0.000    0.000    0.050    0.004 profile_services.py:73(request)
+       14    0.000    0.000    0.050    0.004 base_events.py:689(run_until_complete)
+       14    0.000    0.000    0.050    0.004 base_events.py:678(run_forever)
+      252    0.001    0.000    0.050    0.000 base_events.py:1970(_run_once)
+      350    0.000    0.000    0.045    0.000 events.py:87(_run)
+      350    0.000    0.000    0.045    0.000 {method 'run' of '_contextvars.Context' objects}
+      210    0.000    0.000    0.032    0.000 _tasks.py:322(_run_coro)
+      210    0.000    0.000    0.032    0.000 base.py:144(coro)
+       70    0.000    0.000    0.029    0.000 exceptions.py:47(__call__)
+   140/70    0.000    0.000    0.029    0.000 _exception_handler.py:31(wrapped_app)
+       70    0.000    0.000    0.029    0.000 asyncexitstack.py:15(__call__)
+       70    0.000    0.000    0.029    0.000 routing.py:672(__call__)
+       70    0.000    0.000    0.029    0.000 routing.py:2789(app)
+       70    0.000    0.000    0.028    0.000 routing.py:1835(handle)
+       70    0.000    0.000    0.028    0.000 routing.py:2886(handle)
+       70    0.000    0.000    0.028    0.000 routing.py:1839(_handle_selected)
+       70    0.000    0.000    0.028    0.000 routing.py:1312(handle)
+       70    0.000    0.000    0.028    0.000 routing.py:142(app)
+       70    0.000    0.000    0.028    0.000 routing.py:145(app)
+       14    0.000    0.000    0.027    0.002 routing.py:428(app)
+       56    0.000    0.000    0.021    0.000 profile_services.py:54(run_inline)
+       14    0.000    0.000    0.013    0.001 routing.py:363(run_endpoint_function)
+       14    0.000    0.000    0.013    0.001 _api.py:240(_run_sync_endpoint)
+       98    0.000    0.000    0.012    0.000 _client.py:1485(request)
+       12    0.002    0.000    0.011    0.001 notifications.py:44(by_user)
+       68    0.011    0.000    0.011    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+    56/14    0.001    0.000    0.011    0.001 utils.py:586(solve_dependencies)
+       98    0.000    0.000    0.008    0.000 _client.py:1594(send)
+
+
