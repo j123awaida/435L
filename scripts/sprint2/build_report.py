@@ -10,6 +10,7 @@ Output: docs/sprint2/Hasan Nasrallah-Mohamad Nasrallah-Joseph Awaida-Sprint2.doc
 import json
 import re
 import xml.etree.ElementTree as ElementTree
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 
@@ -33,6 +34,12 @@ SERVICES = {
     's6': ('Service 6', 'Security Reports', 'services/security_reports', 'reports', 8006, 18006),
 }
 MISSING = []
+# A teammate whose own builder can write his sections straight into this report. His script
+# reuses the Report class below and reads ME and SHOTS when it writes a caption, so
+# authored_by() swaps both around each section and every figure keeps one running number.
+TEAMMATE_SHOTS = {'Hasan Nasrallah': Path('evidence/sprint2/screenshots/hasan')}
+_DROP_NEXT_H1 = False
+_HEADING_SHIFT = 0
 
 
 # --------------------------------------------------------------------------- evidence readers
@@ -102,7 +109,7 @@ class Report:
         styles = self.doc.styles
         styles['Normal'].font.name = 'Calibri'
         styles['Normal'].font.size = Pt(10.5)
-        for name, size in (('Heading 1', 16), ('Heading 2', 13), ('Heading 3', 11.5)):
+        for name, size in (('Heading 1', 16), ('Heading 2', 13), ('Heading 3', 11.5), ('Heading 4', 10.5)):
             styles[name].font.size = Pt(size)
             styles[name].font.color.rgb = RGBColor(0x1F, 0x3A, 0x5F)
         styles['Caption'].font.size = Pt(9)
@@ -114,6 +121,14 @@ class Report:
         footer.runs[0].font.size = Pt(8)
 
     def heading(self, text, level=1):
+        global _DROP_NEXT_H1
+        if _DROP_NEXT_H1 and level == 1:
+            _DROP_NEXT_H1 = False  # this report already wrote the shared numbered heading
+            return None
+        if _HEADING_SHIFT:
+            if level == 1:
+                text = re.sub(r'^\d+\.\s+', '', text)  # their numbering, inside one of my sections
+            level += _HEADING_SHIFT
         return self.doc.add_heading(text, level)
 
     def para(self, text, bold_prefix=None, italic=False):
@@ -212,8 +227,65 @@ class Report:
 
     def teammate_placeholder(self, section):
         for name, services in (('Hasan Nasrallah', 'Services 1-3'), ('Joseph Awaida', 'Services 7-9')):
+            content = teammate_sections().get((name, section))
+            if content is not None:
+                # His function opens with the same level-2 heading this placeholder would write.
+                with authored_by(name, TEAMMATE_SHOTS[name], drop_first_heading=True):
+                    content(self)
+                continue
             self.heading(f'{section} - {services} ({name})', 2)
             self.para(f'[{name} inserts the {section.lower()} evidence for {services} here.]', italic=True)
+
+
+# --------------------------------------------------------------------------- teammate sections
+
+def hasan():
+    """Hasan Nasrallah's own section builder (Services 1-3), imported on first use.
+
+    Importing it rebinds this module's ME and SHOTS - that is how it renders his sections under his
+    own name - so both are put back here; authored_by() sets them again around each section.
+    """
+    global ME, SHOTS
+    saved = (ME, SHOTS)
+    try:
+        from scripts.sprint2 import build_hasan_report
+        return build_hasan_report
+    finally:
+        ME, SHOTS = saved
+
+
+@contextmanager
+def authored_by(name, shots, drop_first_heading=False, heading_shift=0):
+    """Render a teammate's section into this report: their name on every caption they write, their
+    screenshot folder, and their own level-1 heading dropped (this report already wrote the shared
+    one) or demoted (their enhancement sits inside one of mine)."""
+    global ME, SHOTS, _DROP_NEXT_H1, _HEADING_SHIFT
+    saved = (ME, SHOTS, _DROP_NEXT_H1, _HEADING_SHIFT)
+    ME, SHOTS, _DROP_NEXT_H1, _HEADING_SHIFT = name, shots, drop_first_heading, heading_shift
+    try:
+        yield
+    finally:
+        ME, SHOTS, _DROP_NEXT_H1, _HEADING_SHIFT = saved
+
+
+def teammate_sections():
+    """Which teammate section belongs in which placeholder of this report."""
+    h = hasan()
+    return {('Hasan Nasrallah', 'Sprint II overview'): h.overview,
+            ('Hasan Nasrallah', 'PyBuilder and Makefile'): h.build_section,
+            ('Hasan Nasrallah', 'Pytest'): h.testing_section,
+            ('Hasan Nasrallah', 'Docker'): h.docker_section,
+            ('Hasan Nasrallah', 'Profiling'): h.profiling_section,
+            ('Hasan Nasrallah', 'HTTP status codes'): h.http_section,
+            ('Hasan Nasrallah', 'Limitations and lessons learned'): h.limitations}
+
+
+def teammate_enhancement(r, number):
+    """The teammates' own enhancement `number`, inside my enhancement section of the same number."""
+    with authored_by('Hasan Nasrallah', TEAMMATE_SHOTS['Hasan Nasrallah'], heading_shift=2):
+        getattr(hasan(), f'enhancement{number}')(r)
+    ordinal = {1: 'first', 2: 'second', 3: 'third'}[number]
+    r.para(f'[Joseph Awaida inserts his {ordinal} enhancement here.]', italic=True)
 
 
 # --------------------------------------------------------------------------- content
@@ -693,7 +765,7 @@ def enhancements(r):
            'breaker); the database fallback couples Service 6 to the other services\' tables and can be disabled.',
            italic=True)
     r.heading('Other students\' Enhancement 1', 2)
-    r.para('[Hasan Nasrallah and Joseph Awaida insert their first enhancement here.]', italic=True)
+    teammate_enhancement(r, 1)
 
     r.heading('10. Professional Enhancement 2 - Rate Limiting and Throttling', 1)
     r.para(f'Owner: {ME}. Targets: Service 6 report generation; Service 5 log ingestion (POST /logs) and log search.')
@@ -723,7 +795,7 @@ def enhancements(r):
     r.para('Limitations: counters are in process memory, so each replica enforces its own budget; a shared store such '
            'as Redis would be needed for one global budget across horizontally scaled instances.', italic=True)
     r.heading('Other students\' Enhancement 2', 2)
-    r.para('[Hasan Nasrallah and Joseph Awaida insert their second enhancement here.]', italic=True)
+    teammate_enhancement(r, 2)
 
     r.heading('11. Professional Enhancement 3 - Database Indexing', 1)
     r.para(f'Owner: {ME}. Targets: Service 4 (threats table) and Service 5 (audit_logs table).')
@@ -761,7 +833,7 @@ def enhancements(r):
            'entries); ANALYZE is deliberately not run at start-up so statistics from an empty table cannot mislead the '
            'planner later.', italic=True)
     r.heading('Other students\' Enhancement 3', 2)
-    r.para('[Hasan Nasrallah and Joseph Awaida insert their third enhancement here.]', italic=True)
+    teammate_enhancement(r, 3)
 
 
 def closing(r):
@@ -798,6 +870,9 @@ def closing(r):
                'M. Nygard, Release It!, 2nd ed. (circuit breaker pattern); M. Fowler, "CircuitBreaker", martinfowler.com',
                'RFC 9110 HTTP Semantics (status codes, Retry-After); RFC 6585 (429 Too Many Requests)',
                'Sprint I project repository and report (tag sprint1-final), ' + REPO_URL])
+    r.heading('Additional references - Services 1-3 (Hasan Nasrallah)', 2)
+    with authored_by('Hasan Nasrallah', TEAMMATE_SHOTS['Hasan Nasrallah'], drop_first_heading=True):
+        hasan().references(r)
 
 
 def git_history(r):
@@ -821,6 +896,9 @@ def git_history(r):
             r.shot(name, 'Services 4-6', 'Git history', operation, explanation)
         else:
             r.para(f'[{name}.png: GitHub history screenshot, added after the Sprint II branch is pushed.]', italic=True)
+    r.heading('Git history - Services 1-3 (Hasan Nasrallah)', 2)
+    with authored_by('Hasan Nasrallah', TEAMMATE_SHOTS['Hasan Nasrallah'], drop_first_heading=True):
+        hasan().appendix(r)
 
 
 def main():

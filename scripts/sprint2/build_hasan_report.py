@@ -320,7 +320,7 @@ def enhancement_facts(r, target, design, implementation):
     r.heading(f'Demonstration and evidence ({ME})', 2)
 
 
-def enhancements(r):
+def enhancement1(r):
     req = 'Enhancement 1 Multi-Factor Authentication'
     r.heading('9. Professional Enhancement 1 - Multi-Factor Authentication', 1)
     enhancement_facts(r, S1, [
@@ -348,6 +348,8 @@ def enhancements(r):
     r.para('Limitations: the secret is stored unencrypted in the database, because the server must compute codes; there are no recovery codes; and failed codes are audited but not '
            'rate limited. Encryption with an external key, recovery codes and a lockout would be the next steps.', italic=True)
 
+
+def enhancement2(r):
     req = 'Enhancement 2 Health and Readiness Checks'
     r.heading('10. Professional Enhancement 2 - Health and Readiness Checks', 1)
     enhancement_facts(r, ALL, [
@@ -368,6 +370,8 @@ def enhancements(r):
     r.para('Result: Docker and any load balancer can distinguish "running" from "able to serve", and an operator sees which dependency is the problem.')
     r.para('Limitations: a long write by another service can fail one probe, so three failures are required; the probe does not test other services over HTTP; Docker alone marks a container unhealthy but does not restart it.', italic=True)
 
+
+def enhancement3(r):
     req = 'Enhancement 3 Saved Investigations / Favorites'
     r.heading('11. Professional Enhancement 3 - Saved Investigations / Favorites', 1)
     enhancement_facts(r, S3, [
@@ -388,7 +392,13 @@ def enhancements(r):
            'bookmarks cannot be shared or put into folders.', italic=True)
 
 
-def closing(r):
+def enhancements(r):
+    enhancement1(r)
+    enhancement2(r)
+    enhancement3(r)
+
+
+def limitations(r):
     r.heading('12. Limitations and Lessons Learned', 1)
     r.heading(f'Limitations and lessons learned - Services 1-3 ({ME})', 2)
     r.bullets([
@@ -398,6 +408,9 @@ def closing(r):
         'Liveness and readiness answer different questions; a locked database showed a process that was alive and not ready.',
         'Writing the audit entry after releasing the transaction matters in SQLite: otherwise the audit connection waits for the lock of its own request.',
         'All services share one SQLite file, so one exclusive lock affects all of them. A server database would remove this limit.'])
+
+
+def references(r):
     r.heading('13. References', 1)
     r.bullets(['RFC 6238, TOTP: Time-Based One-Time Password Algorithm; RFC 4226, HOTP',
                'RFC 9110, HTTP Semantics (status codes, Retry-After)',
@@ -409,9 +422,18 @@ def closing(r):
                'SQLite query planner, https://www.sqlite.org/queryplanner.html',
                'Docker HEALTHCHECK, https://docs.docker.com/reference/dockerfile/#healthcheck',
                'Postman and Newman, https://learning.postman.com/docs/collections/using-newman-cli/'])
+
+
+def appendix(r):
     r.heading('Appendix - Git history', 1)
     r.shot('hgit-01-branch-and-history', ALL, 'Git history', 'my Sprint II branch and commits',
            'The commits on hasan/sprint-2-evidence on top of sprint2, followed by my commits in the repository.')
+
+
+def closing(r):
+    limitations(r)
+    references(r)
+    appendix(r)
 
 
 def main():
