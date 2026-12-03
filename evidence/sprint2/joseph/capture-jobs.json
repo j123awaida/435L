@@ -776,9 +776,58 @@
     "operation": "200 Same record through v2",
     "source": "evidence/sprint2/joseph/newman-4.json",
     "content": "GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities/2\n\nHTTP 200\nRESPONSE HEADERS\n{\n  \"x-request-id\": \"e1ad393b8ec840ec8edfcdcec8c5b007\",\n  \"api-version\": \"2\"\n}\nRESPONSE BODY\n{\n  \"api_version\": \"2\",\n  \"data\": {\n    \"id\": 2,\n    \"title\": \"Sprint II vulnerability\",\n    \"description\": \"Controlled API demonstration\",\n    \"cve\": \"CVE-2026-98765\",\n    \"cvss\": {\n      \"score\": 9.8,\n      \"severity\": \"Critical\",\n      \"risk_band\": \"critical\"\n    },\n    \"asset_id\": 1,\n    \"status\": \"Open\",\n    \"discovered_by\": \"Postman\",\n    \"created_at\": \"2026-12-03T17:23:45.908850+00:00\",\n    \"resolved_at\": null\n  }\n}\n\nAssertions: PASS status 200, PASS v2 shape",
-    "explanation": "Newman executed this Postman request against the actual Docker HTTP endpoint. The request, response status, body and assertions are exported from that execution. Authorization headers and login exchanges are omitted.",
+    "explanation": "The same stored record (ID 2) is shown side by side through the actual v1 and v2 responses. The CVE and score values agree while field names and nesting differ. v1 deprecation headers and v2 API-Version are retained.",
     "command": "npx newman run Joseph-Sprint2 collection \u2014 4 API versioning",
-    "file": "evidence/sprint2/screenshots/joseph/jh-4-04-200-same-record-through-v2.png"
+    "file": "evidence/sprint2/screenshots/joseph/jh-4-04-200-same-record-through-v2.png",
+    "comparison": [
+      {
+        "name": "200 Same record through v1",
+        "method": "GET",
+        "url": "http://127.0.0.1:18007/Joseph-Awaida/v1/vulnerabilities/2",
+        "request_body": "",
+        "status": 200,
+        "response_headers": {
+          "x-request-id": "0f2378e1a5ce4bdc9b36eff29e94ee55",
+          "api-version": "1",
+          "deprecation": "true",
+          "sunset": "Wed, 30 Jun 2027 23:59:59 GMT",
+          "link": "</Joseph-Awaida/v2/vulnerabilities>; rel=\"successor-version\""
+        },
+        "response_body": "{\"title\":\"Sprint II vulnerability\",\"description\":\"Controlled API demonstration\",\"cve_identifier\":\"CVE-2026-98765\",\"cvss_score\":9.8,\"severity\":\"Critical\",\"asset_id\":1,\"discovery_source\":\"Postman\",\"id\":2,\"status\":\"Open\",\"created_at\":\"2026-12-03T17:23:45.908850+00:00\",\"resolution_date\":null}",
+        "assertions": [
+          {
+            "name": "status 200",
+            "passed": true
+          },
+          {
+            "name": "deprecation headers",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "200 Same record through v2",
+        "method": "GET",
+        "url": "http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities/2",
+        "request_body": "",
+        "status": 200,
+        "response_headers": {
+          "x-request-id": "e1ad393b8ec840ec8edfcdcec8c5b007",
+          "api-version": "2"
+        },
+        "response_body": "{\"api_version\":\"2\",\"data\":{\"id\":2,\"title\":\"Sprint II vulnerability\",\"description\":\"Controlled API demonstration\",\"cve\":\"CVE-2026-98765\",\"cvss\":{\"score\":9.8,\"severity\":\"Critical\",\"risk_band\":\"critical\"},\"asset_id\":1,\"status\":\"Open\",\"discovered_by\":\"Postman\",\"created_at\":\"2026-12-03T17:23:45.908850+00:00\",\"resolved_at\":null}}",
+        "assertions": [
+          {
+            "name": "status 200",
+            "passed": true
+          },
+          {
+            "name": "v2 shape",
+            "passed": true
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "jh-4-05-200-v2-filtered-sorted-next-page",
@@ -786,7 +835,7 @@
     "group": "Enhancement API versioning",
     "operation": "200 v2 filtered sorted next page",
     "source": "evidence/sprint2/joseph/newman-4.json",
-    "content": "GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1\n\nHTTP 200\nRESPONSE HEADERS\n{\n  \"x-request-id\": \"ae23106aa87144af920b8d8cc8a8ad29\",\n  \"api-version\": \"2\"\n}\nRESPONSE BODY (excerpt; full body in linked JSON)\n{\n  \"api_version\": \"2\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"title\": \"Sprint II vulnerability\",\n      \"description\": \"Controlled API demonstration\",\n      \"cve\": \"CVE-2026-98765\",\n      \"cvss\": {\n        \"score\": 9.8,\n        \"severity\": \"Critical\",\n        \"risk_band\": \"critical\"\n      },\n      \"asset_id\": 1,\n      \"status\": \"Open\",\n      \"discovered_by\": \"Postman\",\n      \"created_at\": \"2026-12-03T17:23:36.070349+00:00\",\n      \"resolved_at\": null\n    }\n  ],\n[...]\n\nAssertions: PASS status 200, PASS next page",
+    "content": "GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1\n\nHTTP 200\nRESPONSE HEADERS\n{\n  \"x-request-id\": \"ae23106aa87144af920b8d8cc8a8ad29\",\n  \"api-version\": \"2\"\n}\nRESPONSE BODY\n{\n  \"api_version\": \"2\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"title\": \"Sprint II vulnerability\",\n      \"description\": \"Controlled API demonstration\",\n      \"cve\": \"CVE-2026-98765\",\n      \"cvss\": {\n        \"score\": 9.8,\n        \"severity\": \"Critical\",\n        \"risk_band\": \"critical\"\n      },\n      \"asset_id\": 1,\n      \"status\": \"Open\",\n      \"discovered_by\": \"Postman\",\n      \"created_at\": \"2026-12-03T17:23:36.070349+00:00\",\n      \"resolved_at\": null\n    }\n  ],\n  \"pagination\": {\n    \"limit\": 1,\n    \"offset\": 0,\n    \"total\": 3,\n    \"next\": \"http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1&offset=1\"\n  }\n}\n\nAssertions: PASS status 200, PASS next page",
     "explanation": "Newman executed this Postman request against the actual Docker HTTP endpoint. The request, response status, body and assertions are exported from that execution. Authorization headers and login exchanges are omitted.",
     "command": "npx newman run Joseph-Sprint2 collection \u2014 4 API versioning",
     "file": "evidence/sprint2/screenshots/joseph/jh-4-05-200-v2-filtered-sorted-next-page.png"
@@ -797,7 +846,7 @@
     "group": "Enhancement API versioning",
     "operation": "200 Follow v2 next link",
     "source": "evidence/sprint2/joseph/newman-4.json",
-    "content": "GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1&offset=1\n\nHTTP 200\nRESPONSE HEADERS\n{\n  \"x-request-id\": \"151a82c1d6ff454d8f89a6177e9221a5\",\n  \"api-version\": \"2\"\n}\nRESPONSE BODY (excerpt; full body in linked JSON)\n{\n  \"api_version\": \"2\",\n  \"data\": [\n    {\n      \"id\": 2,\n      \"title\": \"Sprint II vulnerability\",\n      \"description\": \"Controlled API demonstration\",\n      \"cve\": \"CVE-2026-98765\",\n      \"cvss\": {\n        \"score\": 9.8,\n        \"severity\": \"Critical\",\n        \"risk_band\": \"critical\"\n      },\n      \"asset_id\": 1,\n      \"status\": \"Open\",\n      \"discovered_by\": \"Postman\",\n      \"created_at\": \"2026-12-03T17:23:45.908850+00:00\",\n      \"resolved_at\": null\n    }\n  ],\n[...]\n\nAssertions: PASS status 200",
+    "content": "GET http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1&offset=1\n\nHTTP 200\nRESPONSE HEADERS\n{\n  \"x-request-id\": \"151a82c1d6ff454d8f89a6177e9221a5\",\n  \"api-version\": \"2\"\n}\nRESPONSE BODY\n{\n  \"api_version\": \"2\",\n  \"data\": [\n    {\n      \"id\": 2,\n      \"title\": \"Sprint II vulnerability\",\n      \"description\": \"Controlled API demonstration\",\n      \"cve\": \"CVE-2026-98765\",\n      \"cvss\": {\n        \"score\": 9.8,\n        \"severity\": \"Critical\",\n        \"risk_band\": \"critical\"\n      },\n      \"asset_id\": 1,\n      \"status\": \"Open\",\n      \"discovered_by\": \"Postman\",\n      \"created_at\": \"2026-12-03T17:23:45.908850+00:00\",\n      \"resolved_at\": null\n    }\n  ],\n  \"pagination\": {\n    \"limit\": 1,\n    \"offset\": 1,\n    \"total\": 3,\n    \"next\": \"http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1&offset=2\"\n  }\n}\n\nAssertions: PASS status 200",
     "explanation": "Newman executed this Postman request against the actual Docker HTTP endpoint. The request, response status, body and assertions are exported from that execution. Authorization headers and login exchanges are omitted.",
     "command": "npx newman run Joseph-Sprint2 collection \u2014 4 API versioning",
     "file": "evidence/sprint2/screenshots/joseph/jh-4-06-200-follow-v2-next-link.png"

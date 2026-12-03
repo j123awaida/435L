@@ -1,0 +1,758 @@
+[
+  {
+    "id": "js7-01-make-help",
+    "file": "evidence/sprint2/screenshots/joseph/js7-01-make-help.png",
+    "captured_at": "2026-12-03T17:31:21.402Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-02-make-build",
+    "file": "evidence/sprint2/screenshots/joseph/js7-02-make-build.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-04-make-clean",
+    "file": "evidence/sprint2/screenshots/joseph/js7-04-make-clean.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-06-make-test",
+    "file": "evidence/sprint2/screenshots/joseph/js7-06-make-test.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-07-make-coverage",
+    "file": "evidence/sprint2/screenshots/joseph/js7-07-make-coverage.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-05-pytest-verbose-top",
+    "file": "evidence/sprint2/screenshots/joseph/js7-05-pytest-verbose-top.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-03-build-artifacts",
+    "file": "evidence/sprint2/screenshots/joseph/js7-03-build-artifacts.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-10-cprofile-before",
+    "file": "evidence/sprint2/screenshots/joseph/js7-10-cprofile-before.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-12-line-before",
+    "file": "evidence/sprint2/screenshots/joseph/js7-12-line-before.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-13-memory-before",
+    "file": "evidence/sprint2/screenshots/joseph/js7-13-memory-before.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-11-cprofile-after",
+    "file": "evidence/sprint2/screenshots/joseph/js7-11-cprofile-after.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-12-line-after",
+    "file": "evidence/sprint2/screenshots/joseph/js7-12-line-after.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-13-memory-after",
+    "file": "evidence/sprint2/screenshots/joseph/js7-13-memory-after.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-14-compare",
+    "file": "evidence/sprint2/screenshots/joseph/js7-14-compare.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js7-09-make-profile",
+    "file": "evidence/sprint2/screenshots/joseph/js7-09-make-profile.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-01-make-help",
+    "file": "evidence/sprint2/screenshots/joseph/js8-01-make-help.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-02-make-build",
+    "file": "evidence/sprint2/screenshots/joseph/js8-02-make-build.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-04-make-clean",
+    "file": "evidence/sprint2/screenshots/joseph/js8-04-make-clean.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-06-make-test",
+    "file": "evidence/sprint2/screenshots/joseph/js8-06-make-test.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-07-make-coverage",
+    "file": "evidence/sprint2/screenshots/joseph/js8-07-make-coverage.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-05-pytest-verbose-top",
+    "file": "evidence/sprint2/screenshots/joseph/js8-05-pytest-verbose-top.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-03-build-artifacts",
+    "file": "evidence/sprint2/screenshots/joseph/js8-03-build-artifacts.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-10-cprofile-before",
+    "file": "evidence/sprint2/screenshots/joseph/js8-10-cprofile-before.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-12-line-before",
+    "file": "evidence/sprint2/screenshots/joseph/js8-12-line-before.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-13-memory-before",
+    "file": "evidence/sprint2/screenshots/joseph/js8-13-memory-before.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-11-cprofile-after",
+    "file": "evidence/sprint2/screenshots/joseph/js8-11-cprofile-after.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-12-line-after",
+    "file": "evidence/sprint2/screenshots/joseph/js8-12-line-after.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-13-memory-after",
+    "file": "evidence/sprint2/screenshots/joseph/js8-13-memory-after.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-14-compare",
+    "file": "evidence/sprint2/screenshots/joseph/js8-14-compare.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js8-09-make-profile",
+    "file": "evidence/sprint2/screenshots/joseph/js8-09-make-profile.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-01-make-help",
+    "file": "evidence/sprint2/screenshots/joseph/js9-01-make-help.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-02-make-build",
+    "file": "evidence/sprint2/screenshots/joseph/js9-02-make-build.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-04-make-clean",
+    "file": "evidence/sprint2/screenshots/joseph/js9-04-make-clean.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-06-make-test",
+    "file": "evidence/sprint2/screenshots/joseph/js9-06-make-test.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-07-make-coverage",
+    "file": "evidence/sprint2/screenshots/joseph/js9-07-make-coverage.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-05-pytest-verbose-top",
+    "file": "evidence/sprint2/screenshots/joseph/js9-05-pytest-verbose-top.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-03-build-artifacts",
+    "file": "evidence/sprint2/screenshots/joseph/js9-03-build-artifacts.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-10-cprofile-before",
+    "file": "evidence/sprint2/screenshots/joseph/js9-10-cprofile-before.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-12-line-before",
+    "file": "evidence/sprint2/screenshots/joseph/js9-12-line-before.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-13-memory-before",
+    "file": "evidence/sprint2/screenshots/joseph/js9-13-memory-before.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-11-cprofile-after",
+    "file": "evidence/sprint2/screenshots/joseph/js9-11-cprofile-after.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-12-line-after",
+    "file": "evidence/sprint2/screenshots/joseph/js9-12-line-after.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-13-memory-after",
+    "file": "evidence/sprint2/screenshots/joseph/js9-13-memory-after.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-14-compare",
+    "file": "evidence/sprint2/screenshots/joseph/js9-14-compare.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "js9-09-make-profile",
+    "file": "evidence/sprint2/screenshots/joseph/js9-09-make-profile.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-1-01-201-create-vulnerability",
+    "file": "evidence/sprint2/screenshots/joseph/jh-1-01-201-create-vulnerability.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-1-02-400-cvss-exceeds-ten",
+    "file": "evidence/sprint2/screenshots/joseph/jh-1-02-400-cvss-exceeds-ten.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-1-03-401-missing-bearer-token",
+    "file": "evidence/sprint2/screenshots/joseph/jh-1-03-401-missing-bearer-token.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-1-04-403-employee-cannot-read-vulnerabilities",
+    "file": "evidence/sprint2/screenshots/joseph/jh-1-04-403-employee-cannot-read-vulnerabilities.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-1-05-404-vulnerability-does-not-exist",
+    "file": "evidence/sprint2/screenshots/joseph/jh-1-05-404-vulnerability-does-not-exist.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-1-06-409-cannot-skip-lifecycle-step",
+    "file": "evidence/sprint2/screenshots/joseph/jh-1-06-409-cannot-skip-lifecycle-step.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-1-07-200-bounded-vulnerability-search",
+    "file": "evidence/sprint2/screenshots/joseph/jh-1-07-200-bounded-vulnerability-search.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-2-01-201-queue-critical-notification",
+    "file": "evidence/sprint2/screenshots/joseph/jh-2-01-201-queue-critical-notification.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-2-02-400-invalid-recipient",
+    "file": "evidence/sprint2/screenshots/joseph/jh-2-02-400-invalid-recipient.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-2-03-401-missing-bearer-token",
+    "file": "evidence/sprint2/screenshots/joseph/jh-2-03-401-missing-bearer-token.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-2-04-403-another-user-notification",
+    "file": "evidence/sprint2/screenshots/joseph/jh-2-04-403-another-user-notification.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-2-05-404-notification-does-not-exist",
+    "file": "evidence/sprint2/screenshots/joseph/jh-2-05-404-notification-does-not-exist.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-2-06-409-idempotency-payload-conflict",
+    "file": "evidence/sprint2/screenshots/joseph/jh-2-06-409-idempotency-payload-conflict.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-2-07-200-bounded-own-notification-page",
+    "file": "evidence/sprint2/screenshots/joseph/jh-2-07-200-bounded-own-notification-page.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-3-01-201-create-playbook",
+    "file": "evidence/sprint2/screenshots/joseph/jh-3-01-201-create-playbook.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-3-02-201-add-unassigned-first-step",
+    "file": "evidence/sprint2/screenshots/joseph/jh-3-02-201-add-unassigned-first-step.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-3-03-201-add-assigned-second-step",
+    "file": "evidence/sprint2/screenshots/joseph/jh-3-03-201-add-assigned-second-step.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-3-04-400-cannot-start-without-assignee",
+    "file": "evidence/sprint2/screenshots/joseph/jh-3-04-400-cannot-start-without-assignee.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-3-05-401-missing-bearer-token",
+    "file": "evidence/sprint2/screenshots/joseph/jh-3-05-401-missing-bearer-token.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-3-06-403-employee-cannot-read-playbooks",
+    "file": "evidence/sprint2/screenshots/joseph/jh-3-06-403-employee-cannot-read-playbooks.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-3-07-404-playbook-does-not-exist",
+    "file": "evidence/sprint2/screenshots/joseph/jh-3-07-404-playbook-does-not-exist.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-3-08-409-earlier-response-step-incomplete",
+    "file": "evidence/sprint2/screenshots/joseph/jh-3-08-409-earlier-response-step-incomplete.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-4-01-201-version-one-still-accepts-writes",
+    "file": "evidence/sprint2/screenshots/joseph/jh-4-01-201-version-one-still-accepts-writes.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-4-02-201-second-v1-record",
+    "file": "evidence/sprint2/screenshots/joseph/jh-4-02-201-second-v1-record.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-4-03-200-same-record-through-v1",
+    "file": "evidence/sprint2/screenshots/joseph/jh-4-03-200-same-record-through-v1.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-4-04-200-same-record-through-v2",
+    "file": "evidence/sprint2/screenshots/joseph/jh-4-04-200-same-record-through-v2.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-4-05-200-v2-filtered-sorted-next-page",
+    "file": "evidence/sprint2/screenshots/joseph/jh-4-05-200-v2-filtered-sorted-next-page.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-4-06-200-follow-v2-next-link",
+    "file": "evidence/sprint2/screenshots/joseph/jh-4-06-200-follow-v2-next-link.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-4-07-400-invalid-v2-sort",
+    "file": "evidence/sprint2/screenshots/joseph/jh-4-07-400-invalid-v2-sort.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-01-200-provider-mode-normal",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-01-200-provider-mode-normal.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-02-201-queue-critical-notification",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-02-201-queue-critical-notification.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-03-200-dispatch-due-deliveries",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-03-200-dispatch-due-deliveries.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-04-200-inspect-delivery-status",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-04-200-inspect-delivery-status.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-05-200-provider-received-messages",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-05-200-provider-received-messages.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-06-201-low-severity-notification",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-06-201-low-severity-notification.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-07-200-low-severity-not-queued",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-07-200-low-severity-not-queued.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-08-200-provider-mode-unavailable",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-08-200-provider-mode-unavailable.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-09-201-queue-during-provider-outage",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-09-201-queue-during-provider-outage.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-10-200-outage-schedules-retry",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-10-200-outage-schedules-retry.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-11-200-retry-includes-backoff",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-11-200-retry-includes-backoff.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5-12-200-provider-mode-normal",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5-12-200-provider-mode-normal.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5b-01-200-recovery-after-backoff",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5b-01-200-recovery-after-backoff.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5b-02-200-recovered-delivery",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5b-02-200-recovered-delivery.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5c-01-201-queue-critical-notification",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5c-01-201-queue-critical-notification.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5c-02-200-rejected-key-fails-immediately",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5c-02-200-rejected-key-fails-immediately.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5c-03-200-http-401-recorded",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5c-03-200-http-401-recorded.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-5d-01-503-provider-not-configured",
+    "file": "evidence/sprint2/screenshots/joseph/jh-5d-01-503-provider-not-configured.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-6-01-201-create-playbook",
+    "file": "evidence/sprint2/screenshots/joseph/jh-6-01-201-create-playbook.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-6-02-201-assigned-workflow-step-one",
+    "file": "evidence/sprint2/screenshots/joseph/jh-6-02-201-assigned-workflow-step-one.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-6-03-201-assigned-workflow-step-two",
+    "file": "evidence/sprint2/screenshots/joseph/jh-6-03-201-assigned-workflow-step-two.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-6b-01-200-scan-stale-actions",
+    "file": "evidence/sprint2/screenshots/joseph/jh-6b-01-200-scan-stale-actions.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-6b-02-200-scan-again-without-duplicates",
+    "file": "evidence/sprint2/screenshots/joseph/jh-6b-02-200-scan-again-without-duplicates.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-6b-03-200-analyst-sees-own-workflow-alerts",
+    "file": "evidence/sprint2/screenshots/joseph/jh-6b-03-200-analyst-sees-own-workflow-alerts.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-6b-04-403-employee-cannot-see-workflow-alerts",
+    "file": "evidence/sprint2/screenshots/joseph/jh-6b-04-403-employee-cannot-see-workflow-alerts.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-6b-05-200-advance-first-workflow-action",
+    "file": "evidence/sprint2/screenshots/joseph/jh-6b-05-200-advance-first-workflow-action.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-6c-01-200-new-alert-after-progress",
+    "file": "evidence/sprint2/screenshots/joseph/jh-6c-01-200-new-alert-after-progress.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-6c-02-200-delivered-workflow-notifications",
+    "file": "evidence/sprint2/screenshots/joseph/jh-6c-02-200-delivered-workflow-notifications.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-7-01-500-service-7-controlled-internal-failure",
+    "file": "evidence/sprint2/screenshots/joseph/jh-7-01-500-service-7-controlled-internal-failure.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-7-02-500-service-8-controlled-internal-failure",
+    "file": "evidence/sprint2/screenshots/joseph/jh-7-02-500-service-8-controlled-internal-failure.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-7-03-500-service-9-controlled-internal-failure",
+    "file": "evidence/sprint2/screenshots/joseph/jh-7-03-500-service-9-controlled-internal-failure.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-8-01-503-service-7-database-locked",
+    "file": "evidence/sprint2/screenshots/joseph/jh-8-01-503-service-7-database-locked.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-8-02-503-service-8-database-locked",
+    "file": "evidence/sprint2/screenshots/joseph/jh-8-02-503-service-8-database-locked.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jh-8-03-503-service-9-database-locked",
+    "file": "evidence/sprint2/screenshots/joseph/jh-8-03-503-service-9-database-locked.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-compose-ps",
+    "file": "evidence/sprint2/screenshots/joseph/jd-compose-ps.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-environment",
+    "file": "evidence/sprint2/screenshots/joseph/jd-environment.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-final-health",
+    "file": "evidence/sprint2/screenshots/joseph/jd-final-health.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-images",
+    "file": "evidence/sprint2/screenshots/joseph/jd-images.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-js7-make-docker-build",
+    "file": "evidence/sprint2/screenshots/joseph/jd-js7-make-docker-build.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-js8-make-docker-build",
+    "file": "evidence/sprint2/screenshots/joseph/jd-js8-make-docker-build.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-js9-make-docker-build",
+    "file": "evidence/sprint2/screenshots/joseph/jd-js9-make-docker-build.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-network",
+    "file": "evidence/sprint2/screenshots/joseph/jd-network.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-notification-logs",
+    "file": "evidence/sprint2/screenshots/joseph/jd-notification-logs.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-persistence",
+    "file": "evidence/sprint2/screenshots/joseph/jd-persistence.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-recreate-container",
+    "file": "evidence/sprint2/screenshots/joseph/jd-recreate-container.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-remove-container",
+    "file": "evidence/sprint2/screenshots/joseph/jd-remove-container.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-restart",
+    "file": "evidence/sprint2/screenshots/joseph/jd-restart.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-start",
+    "file": "evidence/sprint2/screenshots/joseph/jd-start.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-stop",
+    "file": "evidence/sprint2/screenshots/joseph/jd-stop.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-volume",
+    "file": "evidence/sprint2/screenshots/joseph/jd-volume.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jd-worker-logs",
+    "file": "evidence/sprint2/screenshots/joseph/jd-worker-logs.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  },
+  {
+    "id": "jgit-history",
+    "file": "evidence/sprint2/screenshots/joseph/jgit-history.png",
+    "captured_at": "2026-12-03T17:31:21.403Z",
+    "source": "Unedited browser screenshot of real generated execution evidence"
+  }
+]

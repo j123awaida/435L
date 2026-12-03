@@ -9,7 +9,7 @@ RESPONSE HEADERS
   "x-request-id": "151a82c1d6ff454d8f89a6177e9221a5",
   "api-version": "2"
 }
-RESPONSE BODY (excerpt; full body in linked JSON)
+RESPONSE BODY
 {
   "api_version": "2",
   "data": [
@@ -30,6 +30,12 @@ RESPONSE BODY (excerpt; full body in linked JSON)
       "resolved_at": null
     }
   ],
-[...]
+  "pagination": {
+    "limit": 1,
+    "offset": 1,
+    "total": 3,
+    "next": "http://127.0.0.1:18007/Joseph-Awaida/v2/vulnerabilities?cve=CVE-2026-98765&sort=-cvss&limit=1&offset=2"
+  }
+}
 
 Assertions: PASS status 200
