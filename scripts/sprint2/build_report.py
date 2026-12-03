@@ -37,7 +37,11 @@ MISSING = []
 # A teammate whose own builder can write his sections straight into this report. His script
 # reuses the Report class below and reads ME and SHOTS when it writes a caption, so
 # authored_by() swaps both around each section and every figure keeps one running number.
-TEAMMATE_SHOTS = {'Hasan Nasrallah': Path('evidence/sprint2/screenshots/hasan')}
+JOSEPH = 'Joseph Awaida'
+TEAMMATE_SHOTS = {
+    'Hasan Nasrallah': Path('evidence/sprint2/screenshots/hasan'),
+    JOSEPH: Path('evidence/sprint2/screenshots/joseph'),
+}
 _DROP_NEXT_H1 = False
 _HEADING_SHIFT = 0
 
@@ -226,7 +230,7 @@ class Report:
         self.doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
     def teammate_placeholder(self, section):
-        for name, services in (('Hasan Nasrallah', 'Services 1-3'), ('Joseph Awaida', 'Services 7-9')):
+        for name, services in (('Hasan Nasrallah', 'Services 1-3'), (JOSEPH, 'Services 7-9')):
             content = teammate_sections().get((name, section))
             if content is not None:
                 # His function opens with the same level-2 heading this placeholder would write.
@@ -270,6 +274,8 @@ def authored_by(name, shots, drop_first_heading=False, heading_shift=0):
 
 def teammate_sections():
     """Which teammate section belongs in which placeholder of this report."""
+    from scripts.sprint2 import build_joseph_report as j
+
     h = hasan()
     return {('Hasan Nasrallah', 'Sprint II overview'): h.overview,
             ('Hasan Nasrallah', 'PyBuilder and Makefile'): h.build_section,
@@ -277,15 +283,24 @@ def teammate_sections():
             ('Hasan Nasrallah', 'Docker'): h.docker_section,
             ('Hasan Nasrallah', 'Profiling'): h.profiling_section,
             ('Hasan Nasrallah', 'HTTP status codes'): h.http_section,
-            ('Hasan Nasrallah', 'Limitations and lessons learned'): h.limitations}
+            ('Hasan Nasrallah', 'Limitations and lessons learned'): h.limitations,
+            (JOSEPH, 'Sprint II overview'): j.overview,
+            (JOSEPH, 'PyBuilder and Makefile'): j.build_section,
+            (JOSEPH, 'Pytest'): j.tests_section,
+            (JOSEPH, 'Docker'): j.docker_section,
+            (JOSEPH, 'Profiling'): j.profiling_section,
+            (JOSEPH, 'HTTP status codes'): j.http_section,
+            (JOSEPH, 'Limitations and lessons learned'): j.lessons_section}
 
 
 def teammate_enhancement(r, number):
     """The teammates' own enhancement `number`, inside my enhancement section of the same number."""
     with authored_by('Hasan Nasrallah', TEAMMATE_SHOTS['Hasan Nasrallah'], heading_shift=2):
         getattr(hasan(), f'enhancement{number}')(r)
-    ordinal = {1: 'first', 2: 'second', 3: 'third'}[number]
-    r.para(f'[Joseph Awaida inserts his {ordinal} enhancement here.]', italic=True)
+    from scripts.sprint2 import build_joseph_report as j
+
+    with authored_by(JOSEPH, TEAMMATE_SHOTS[JOSEPH]):
+        getattr(j, f'enhancement{number}')(r)
 
 
 # --------------------------------------------------------------------------- content
@@ -873,6 +888,10 @@ def closing(r):
     r.heading('Additional references - Services 1-3 (Hasan Nasrallah)', 2)
     with authored_by('Hasan Nasrallah', TEAMMATE_SHOTS['Hasan Nasrallah'], drop_first_heading=True):
         hasan().references(r)
+    r.heading(f'Additional references - Services 7-9 ({JOSEPH})', 2)
+    from scripts.sprint2 import build_joseph_report as j
+
+    j.references(r)
 
 
 def git_history(r):
@@ -899,6 +918,11 @@ def git_history(r):
     r.heading('Git history - Services 1-3 (Hasan Nasrallah)', 2)
     with authored_by('Hasan Nasrallah', TEAMMATE_SHOTS['Hasan Nasrallah'], drop_first_heading=True):
         hasan().appendix(r)
+    r.heading(f'Git history - Services 7-9 ({JOSEPH})', 2)
+    r.para('Five commits on joseph/sprint-2-evidence cover the engineering baseline, profiling and '
+           'optimization, Docker and Newman demonstrations, report evidence, and the teammate handoff. '
+           'The branch is based on Sprint II commit e4f4857. Review and commit history: '
+           + REPO_URL + '/pull/1.')
 
 
 def main():

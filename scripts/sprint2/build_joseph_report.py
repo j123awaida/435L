@@ -27,15 +27,20 @@ def metrics(profile):
 
 
 def figure_jobs(r,predicate):
-    jobs=json.loads((E/'capture-jobs.json').read_text())
+    jobs=json.loads((E/'capture-jobs.json').read_text(encoding='utf-8'))
     for j in jobs:
         if not predicate(j):continue
         service=f'Service {j["service"]} ({SERVICES[j["service"]][0]})'
         r.shot(j['id'],service,j['group'],j['operation'],j['explanation'])
 
 
+def section_heading(r, title):
+    r.heading(title, 1)
+    r.heading(f'{title} - Services 7-9 (Joseph Awaida)', 2)
+
+
 def overview(r):
-    r.heading('Sprint II overview',1)
+    section_heading(r, 'Sprint II overview')
     r.para('I completed the Sprint II engineering and demonstration work for Service 7 Vulnerability Management, '
            'Service 8 Notification and Alert Management, and Service 9 Security Playbooks. The work adds measured '
            'performance improvements and reproducible evidence for the existing versioned API, external notification '
@@ -44,7 +49,7 @@ def overview(r):
     r.para('The three pre-existing service suites initially passed 36, 23 and 19 tests. After adding pagination '
            'regressions, the final service suites pass 41, 30 and 19 tests. All twelve targeted legacy service and '
            'integration tests also pass. Detailed results below are read from generated JUnit and coverage XML.')
-    summary=json.loads((E/'newman-summary.json').read_text())
+    summary=json.loads((E/'newman-summary.json').read_text(encoding='utf-8'))
     r.para(f'The live Docker demonstrations completed {summary["requests"]} requests and {summary["assertions"]} '
            f'assertions across {summary["runs"]} Newman runs, with {summary["failed_assertions"]} failed assertions. '
            'Repeated authentication requests are included in these totals but excluded from public exchanges to protect credentials.')
@@ -54,7 +59,7 @@ def overview(r):
 
 
 def build_section(r):
-    r.heading('PyBuilder and Makefile',1)
+    section_heading(r, 'PyBuilder and Makefile')
     r.para('Each service has an independent build.py, Makefile, runtime requirements and development requirements. '
            'PyBuilder stages only its required modules plus the SQL schemas into the generated source tree, runs pytest '
            'with branch coverage, and publishes a source distribution and wheel. All three real builds ended BUILD SUCCESSFUL. '
@@ -64,7 +69,7 @@ def build_section(r):
 
 
 def tests_section(r):
-    r.heading('Pytest',1)
+    section_heading(r, 'Pytest')
     r.para('The shared services/testing_support.py fixture creates a different throwaway SQLite file for each test, '
            'initializes the actual schemas and inserts four known roles and hashed session tokens. In-memory rate limiter '
            'and circuit state are reset around tests. TestClient exercises the actual FastAPI handlers; exceptions are '
@@ -85,7 +90,7 @@ def tests_section(r):
 
 
 def docker_section(r):
-    r.heading('Docker',1)
+    section_heading(r, 'Docker')
     r.para('Each assigned service has its own Dockerfile and image. Images use Python 3.11 slim, install dependencies '
            'before copying code to reuse layers, run as the non-root secsvc user and expose an HTTP health check. '
            'The six-container demonstration includes the real identity service, Services 7–9, the mock provider and '
@@ -105,8 +110,8 @@ def docker_section(r):
 
 
 def profiling_section(r):
-    r.heading('Profiling',1)
-    env=json.loads((ROOT/'evidence/sprint2/profiling/vulnerabilities/after/summary.json').read_text())['environment']
+    section_heading(r, 'Profiling')
+    env=json.loads((ROOT/'evidence/sprint2/profiling/vulnerabilities/after/summary.json').read_text(encoding='utf-8'))['environment']
     r.para(f'The measurements ran on {env["platform"]}, Python {env["python"]}, {env["logical_cpus"]} logical CPUs '
            f'and {env["memory_gib"]} GiB RAM. Each before/after run creates a new temporary SQLite database with seed '
            '435, warms the same workload once and times five repetitions. cProfile plus pstats provides function costs; '
@@ -127,8 +132,8 @@ def profiling_section(r):
            'so the correlated history queries execute without creating alerts or growing the dataset between repetitions.')
     rows=[['Service','Change','Median before','Median after','Change percent','Peak RSS before and after']]
     for n,(_,_,profile) in SERVICES.items():
-        b=json.loads((ROOT/f'evidence/sprint2/profiling/{profile}/before/summary.json').read_text())
-        a=json.loads((ROOT/f'evidence/sprint2/profiling/{profile}/after/summary.json').read_text())
+        b=json.loads((ROOT/f'evidence/sprint2/profiling/{profile}/before/summary.json').read_text(encoding='utf-8'))
+        a=json.loads((ROOT/f'evidence/sprint2/profiling/{profile}/after/summary.json').read_text(encoding='utf-8'))
         bt,at=b['workload_seconds']['median'],a['workload_seconds']['median']
         rows.append([str(n),'Bound search pages' if n==7 else 'Bound user and search pages' if n==8 else 'History indexes',
                      f'{bt:.4f} s',f'{at:.4f} s',f'{(at-bt)/bt*100:+.1f}%',f'{b["memory_mib"]["peak"]:.2f} / {a["memory_mib"]["peak"]:.2f} MiB'])
@@ -148,7 +153,7 @@ def profiling_section(r):
 
 
 def http_section(r):
-    r.heading('HTTP status codes',1)
+    section_heading(r, 'HTTP status codes')
     r.para('All three services install the common error policy. Invalid schemas, query values and malformed input '
            'return 400; missing/invalid/expired sessions return 401; insufficient role or ownership returns 403; '
            'missing records return 404; skipped lifecycle/step transitions and idempotency payload conflicts return '
@@ -167,9 +172,8 @@ def http_section(r):
     figure_jobs(r,lambda j:j['group']=='Requirement 5')
 
 
-def enhancements_section(r):
-    r.heading('Enhancements',1)
-    r.heading('API versioning Service 7 Joseph Awaida',2)
+def enhancement1(r):
+    r.heading('API versioning - Service 7 (Joseph Awaida)', 2)
     r.para('The original /Joseph-Awaida/vulnerabilities route and the explicit /Joseph-Awaida/v1/vulnerabilities alias '
            'remain writable v1 endpoints. v2 provides a read API with cve, nested cvss.score/severity/risk_band, '
            'discovered_by and resolved_at, plus API-Version, filtering, validated sort options, pagination totals and '
@@ -181,7 +185,10 @@ def enhancements_section(r):
            'v2 writes are outside this enhancement. The new bounded v1 search default is documented separately as '
            'a performance-related behavior change; the unchanged resource shape and existing write routes preserve compatibility.')
     figure_jobs(r,lambda j:j['group']=='Enhancement API versioning')
-    r.heading('Third party notification provider Service 8 Joseph Awaida',2)
+
+
+def enhancement2(r):
+    r.heading('Third-party notification provider - Service 8 (Joseph Awaida)', 2)
     r.para('Creating a High or Critical notification transactionally queues one external email delivery; Low/Medium '
            'notifications remain in-app unless the configured threshold changes. An administrator dispatches due '
            'deliveries. The provider is a local HTTP mock implementing bearer-key authentication, idempotent message '
@@ -197,7 +204,10 @@ def enhancements_section(r):
            'next attempt; already Failed deliveries need an explicit operational retry decision, since the current '
            'API has no retry-failed endpoint. The provider’s in-memory received-message list is lost on restart.')
     figure_jobs(r,lambda j:j['group']=='Enhancement Notification provider')
-    r.heading('Incomplete workflow alerts Service 9 Joseph Awaida',2)
+
+
+def enhancement3(r):
+    r.heading('Incomplete workflow alerts - Service 9 (Joseph Awaida)', 2)
     r.para('An administrator scans Pending/In Progress actions whose latest immutable history timestamp is older '
            'than WORKFLOW_STALE_MINUTES. The responsible recipient is the assigned qualified user, or the creator '
            'when no assignee exists. The scan inserts a unique (action, status, stalled_since) receipt and a '
@@ -210,8 +220,15 @@ def enhancements_section(r):
     figure_jobs(r,lambda j:j['group']=='Enhancement Workflow alerts')
 
 
+def enhancements_section(r):
+    r.heading('Enhancements', 1)
+    enhancement1(r)
+    enhancement2(r)
+    enhancement3(r)
+
+
 def lessons_section(r):
-    r.heading('Limitations and lessons learned',1)
+    section_heading(r, 'Limitations and lessons learned')
     r.para('Small isolated service builds make failures easier to locate and avoid running unnecessary containers '
            'on a memory-limited laptop. Profiling the actual handler thread matters: otherwise a thread wait can '
            'look like application work. Pagination gave substantial gains by bounding response size, while indexing '
@@ -221,12 +238,10 @@ def lessons_section(r):
            'writers can still contend and receive 503. The provider dispatcher is an explicit administrator operation; '
            'scheduling, multi-worker delivery claiming, production secrets management, full-load testing and '
            'deployment hardening remain future work. The public examples contain no real passwords, tokens or provider keys.')
-    r.para('My changes are isolated on joseph/sprint-2-evidence. The Sprint I report, main branch and sprint1-final '
-           'tag were not edited. Existing teammate code and report sections are retained. Mohamad can review and '
-           'merge this branch and insert these eight sections into the common report, then refresh its contents '
-           'and check the final merged submission. No teammate message or Moodle upload is claimed.')
     figure_jobs(r,lambda j:j['group']=='Requirement 6')
-    r.heading('References',2)
+
+
+def references(r):
     for text in ['PyBuilder documentation https://pybuilder.io/documentation',
                  'pytest documentation https://docs.pytest.org/',
                  'coverage.py documentation https://coverage.readthedocs.io/',
@@ -250,6 +265,8 @@ def main():
     r.para('Standalone sections for insertion into the common Sprint II report. The evidence covers only my assigned services and their integration dependencies.')
     with shared.authored_by('Joseph Awaida',ROOT/'evidence/sprint2/screenshots/joseph'):
         for fn in (overview,build_section,tests_section,docker_section,profiling_section,http_section,enhancements_section,lessons_section):fn(r)
+        r.heading('References', 2)
+        references(r)
     if shared.MISSING:raise RuntimeError('Missing screenshots: '+str(shared.MISSING))
     # Remove the default Word Title border; keep a plain black title.
     for root in (r.doc.element,r.doc.styles.element):
